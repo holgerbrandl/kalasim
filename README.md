@@ -17,3 +17,5 @@ In contrast to many other simulation tools, `kalasim` is neither low-code nor no
 <!--### >> [kalasim user guide](https://holgerbrandl.github.io/kalasim) <<-->
 All docs are hosted under <http://www.kalasim.org/>
 
+For an industrial application area, see the article [What Can You Predict in a Wafer Fab?](docs/userguide/docs/articles/2026-10-05-simulation-in-semiconductor-manufacturing.md) about simulation in semiconductor manufacturing.
+

@@ -373,7 +373,7 @@ A packing station is a simple case of a common pattern: limited capacity, uncert
 
 Published work shows different parts of the pattern:
 
-* **Semiconductor manufacturing.** In a [panel at the Winter Simulation Conference 2025](https://www.informs-sim.org/wsc25papers/inv161.pdf), experts describe how simulation moved from offline studies towards near-real-time decisions, such as the production schedule for the next four hours, with data pulled automatically from factory systems.
+* **Semiconductor manufacturing.** In a [panel at the Winter Simulation Conference 2025](https://www.informs-sim.org/wsc25papers/inv161.pdf), experts describe how simulation moved from offline studies towards near-real-time decisions, such as the production schedule for the next four hours, with data pulled automatically from factory systems. [What Can You Predict in a Wafer Fab?](2026-10-05-simulation-in-semiconductor-manufacturing.md) looks at published results.
 * **Emergency departments.** [Planas et al. (2026)](https://doi.org/10.1007/978-3-032-29924-6_55) use a digital twin, calibrated with historical data from a hospital, to predict overload and search for a better staffing. For a simulated surge of 30 patients, they found that two to three hours remain to act. The benefit was shown in simulation, not in the running hospital.
 * **Production and transport.** [Li and Li (2026)](https://arxiv.org/abs/2608.09343) let a language model improve scheduling heuristics by analyzing traces of the worst simulated runs. In a single simulated case, the median improvement over conventional methods was about 14 to 15 points on a scale of 100.
 
