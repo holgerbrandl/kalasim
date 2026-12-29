@@ -2,11 +2,8 @@ package org.kalasim.explore.examples
 
 import org.kalasim.Component
 import org.kalasim.createSimulation
-import org.kalasim.explore.ExplorationRuntime
-import org.kalasim.explore.enableExploration
-import org.kalasim.explore.crac.ExploreLauncher
+import org.kalasim.explore.*
 import org.kalasim.explore.crac.WorkerRun
-import java.nio.file.Path
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.minutes
 
@@ -16,14 +13,11 @@ data class TripEvaluation(
     val fuelLitres: Double
 )
 
-object HelloExploreModel {
+object HelloExploreModel : ExplorableModel {
 
     @JvmStatic
     fun main(args: Array<String>) {
-        val launch = WorkerRun.open(
-            HelloExploreModel::class.java.name,
-            args
-        )
+        val launch = WorkerRun.open(this, args)
 
         lateinit var runtime: ExplorationRuntime
         lateinit var selected: TripEvaluation
@@ -79,15 +73,11 @@ object HelloExploreLauncher {
 
     @JvmStatic
     fun main(args: Array<String>) {
-        ExploreLauncher.launch(
-            workerMainClass = HelloExploreModel::class,
-            parallelism = 4,
-            runsDirectory = Path.of(
-//                System.getProperty("user.home"),
-                "/mnt/c/Users/holger.brandl/",
-                "kalasim-hello-runs"
-            ),
-            prefix = "hello-explore-"
-        )
+        HelloExploreModel.launch()
     }
+}
+
+object HelloExploreReplay {
+    @JvmStatic
+    fun main(args: Array<String>) = HelloExploreModel.latestRun().replay()
 }

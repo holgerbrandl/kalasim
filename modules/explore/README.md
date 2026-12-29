@@ -33,13 +33,14 @@ branch-aware conditions in application components.
 
 ```bash
 ./gradlew :modules:explore:test
-./gradlew :modules:explore:runProductionDemo --args='--parallelism 4'
-./gradlew :modules:explore:runParcelHubDemo --args='--prefix parcel-hub-'
 ```
 
-The normal tests require no CRaC engine. The examples require Linux and an
-Azul Warp-capable CRaC JDK supporting nested restores and checkpoints. Replay
-is a debugging backend, not yet a full exploration engine. Use
-`kalasim.replay.segment=first`, `root`, or a positive segment number. The
-shared launcher auto-detects Warp or accepts `--jdk` / `CRAC_JAVA_HOME`.
-See the user guide for IntelliJ setup and branch-specific replay examples.
+
+The normal tests require no CRaC engine. The exploration examples require
+Linux and a Warp-capable Azul CRaC JDK. Run their `*Launcher.main()` entry
+points using the module's test classpath. Each worker implements
+`ExplorableModel`; its history lives under `$KALASIM_EXPLORE_ROOT/<model-id>`
+(default root `~/kalasim-explore-runs`). Debug the corresponding `*Replay.main()`
+entry point in a standard JVM, or use `model.latestRun().replay(ReplayTarget.ROOT)`
+and `ReplayTarget.segment(id)`. The existing low-level CLI and replay properties
+remain supported. See the user guide for setup, history and segment selection.

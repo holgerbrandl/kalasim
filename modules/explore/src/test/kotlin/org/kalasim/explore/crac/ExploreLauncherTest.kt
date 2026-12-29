@@ -27,7 +27,8 @@ class ExploreLauncherTest {
                 "SEED" to "9",
                 "HORIZON" to "60"
             ),
-            userHome = Path.of("home")
+            userHome = Path.of("home"),
+            rootOverride = null
         )
 
         assertEquals("example.ModelKt", options.worker)

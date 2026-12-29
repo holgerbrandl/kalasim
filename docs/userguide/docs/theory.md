@@ -29,7 +29,19 @@ There are several main DES paradigms:
 
 `kalasim` implements the process-oriented paradigm. Its vocabulary is described in the chapter about [process interaction](component.md#process-interaction).
 
-<!--todo meremaid figure here-->
+To illustrate the difference, consider a customer who is served by a clerk. In an event-oriented model, the behavior is split into separate event handlers:
+
+```mermaid
+flowchart LR
+    E1["Arrival handler"] -.->|schedules| E2["Service start handler"] -.->|schedules| E3["Service end handler"]
+```
+
+In a process-oriented model, it is written down as a single process:
+
+```mermaid
+flowchart LR
+    P1["Customer arrives"] --> P2["request(clerk)"] --> P3["hold(5.minutes)"] --> P4["Customer leaves"]
+```
 
 
 ## Applications of discrete event simulation

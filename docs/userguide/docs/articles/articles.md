@@ -7,4 +7,6 @@
 
 News, articles, and tutorials centering simulation best practices, success stories from industries, and technical deep dives. 
 
-We've just started this section, so please be a bit patient in here :-)
+## Latest article
+
+[Predict the Impact of Operational Decisions in Hours, Not Months](2026-12-20-predict-operational-decisions.md) (December 2026): How AI agents turn requirements into validated simulation models. For operations managers, planners and simulation professionals: what changes, what looking ahead is worth in a complete example, and how to check a model with your own data.

@@ -43,6 +43,24 @@ Reducing the capacity below the currently claimed quantity does not revoke any c
 
 Any [component](component.md) can [`request`](component.md#request) from a resource in its [process definition](component.md#process-definition). The process continues once the requested quantity is available. It is also possible to request from [several resources](#multiple-resources) at once.
 
+In the following example, two customers compete for a single clerk. The second customer remains `REQUESTING` until the first one has released its claim:
+
+```mermaid
+sequenceDiagram
+    participant A as Customer 1
+    participant R as Clerk (capacity 1)
+    participant B as Customer 2
+    A->>R: request
+    R-->>A: honored
+    Note over A: hold for service
+    B->>R: request
+    Note over B: REQUESTING
+    A->>R: release
+    R-->>B: honored
+    Note over B: hold for service
+    B->>R: release
+```
+
 Both `requesters` and `claimers` are [queues](collections.md#queue). They are maintained by the engine and should not be modified, but are very useful for analysis.
 
 Notes

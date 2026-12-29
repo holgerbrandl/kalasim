@@ -37,11 +37,22 @@ class JournalWriter(private val directory: Path, header: JournalHeader) {
 class ReplayJournal(path: Path) {
     private val file = path.toAbsolutePath().normalize()
     private val directory = file.parent
+
+    /** Recorded physical segments in ID order, including scheduled segments without an event. */
+    fun segments(): List<JournalSegment> = Files.list(directory).use { paths ->
+        paths.filter { Files.isDirectory(it) && it.fileName.toString().matches(Regex("segment-[1-9][0-9]*")) }
+            .filter { Files.isRegularFile(it.resolve("replay.json")) }
+            .map { readSegment(it.fileName.toString().removePrefix("segment-").toInt()) }
+            .toList().sortedBy { it.id }
+    }
+
     val header = Wire.read<JournalHeader>(file).also {
         require(it.version == JOURNAL_VERSION && it.protocolVersion == PROTOCOL_VERSION) {
             "Unsupported replay journal/protocol version"
         }
     }
+
+    fun plan(target: ReplayTarget): ReplayPlan = plan(target.value)
 
     /** first = initial segment; root = entire completed committed trajectory; number = exact segment. */
     fun plan(target: String): ReplayPlan = when (target) {
@@ -208,6 +219,7 @@ class ReplayBackend(private val plan: ReplayPlan, private val strictResults: Boo
         ReplayDebug.reset()
     }
 }
+
 
 /** Backend and explicit model inputs for a normal, debugger-controlled JVM. */
 data class ReplayRun(val backend: ReplayBackend, val settings: Map<String, String>) {

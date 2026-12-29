@@ -16,6 +16,7 @@ dependencies {
     api("com.fasterxml.jackson.module:jackson-module-kotlin:2.19.2")
     implementation("org.crac:crac:1.5.0")
     testImplementation(kotlin("test"))
+    testImplementation(project(":modules:kravisutil")) // figures of the packing example
 }
 
 tasks.test { useJUnitPlatform() }

@@ -7,8 +7,24 @@
     <link href="https://kalasim.org/" rel="self" />
     <link href="https://kalasim.org/" />
     <id>urn:uuid:5c32a224-9258-48d2-90d1-3fef0d8345ab</id>
-    <updated>2021-11-27T18:00:00Z</updated>
+    <updated>2026-12-20T09:00:00Z</updated>
 
+
+    <entry>
+        <title>Predict the Impact of Operational Decisions in Hours, Not Months</title>
+        <link href="https://kalasim.org/articles/2026-12-20-predict-operational-decisions/"/>
+        <id>urn:uuid:c5b09cd4-92cc-4a9e-a18f-9c959ad875fa</id>
+        <updated>2026-12-20T09:00:00Z</updated>
+        <summary>How AI agents turn requirements into validated simulation models</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>For operations managers, planners and simulation professionals: what changes, what looking ahead is worth, and how to check a model with your own data.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
 
     <entry>
         <title>Kalasim v0.7 Released</title>

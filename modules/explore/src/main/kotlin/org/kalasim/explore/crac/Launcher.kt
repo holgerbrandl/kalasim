@@ -8,6 +8,7 @@ import java.nio.file.Path
 import java.util.concurrent.ExecutorCompletionService
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import kotlin.time.Clock
 import java.util.concurrent.atomic.AtomicInteger
 
 /** A target is the logical continuation that must eventually produce a result. */
@@ -162,13 +163,26 @@ class Launcher(
 
     fun run(): JsonNode {
         val journal = JournalWriter(runDir, JournalHeader(workerMainClass, modelSettings))
-        val summary = TreeSupervisor(runDir, parallelism, maxDepth, maxSegments, journal = journal, execute = ::executeSegment).run()
-        Wire.write(runDir.resolve("summary.json"), summary)
-        println("COMPLETE: $summary")
-        println("Peak concurrent process segments: ${peak.get()}")
-        println("Artifacts: $runDir")
-        println("Replay journal: ${runDir.resolve("journal.json")}")
-        return summary
+        try {
+            val summary = TreeSupervisor(runDir, parallelism, maxDepth, maxSegments, journal = journal, execute = ::executeSegment).run()
+            Wire.write(runDir.resolve("summary.json"), summary)
+            println("COMPLETE: $summary")
+            println("Peak concurrent process segments: ${peak.get()}")
+            println("Artifacts: $runDir")
+            println("Replay journal: ${runDir.resolve("journal.json")}")
+            return summary
+        } catch (e: Exception) {
+            // The journal remains replayable even if a worker never emitted an event.
+            try {
+                Wire.write(runDir.resolve("failure.json"), mapOf(
+                    "type" to e.javaClass.name, "message" to e.message,
+                    "recordedAt" to Clock.System.now().toString()
+                ))
+            } catch (recordingFailure: Exception) {
+                e.addSuppressed(recordingFailure)
+            }
+            throw e
+        }
     }
 
     private fun executeSegment(segment: Segment): SegmentOutcome {

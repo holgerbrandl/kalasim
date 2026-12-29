@@ -284,7 +284,7 @@ The same options work in an IntelliJ Application configuration or with `java -cp
 | `--worker` | Required fully qualified worker main class (a top-level `main` in `MyModel.kt` becomes `MyModelKt`). |
 | `--jdk` | Optional Linux Warp-capable JDK home or `bin/java` executable. |
 | `--parallelism` | Maximum concurrent worker segments; default 4. |
-| `--runs-dir` | Parent directory for fresh run directories; default `~/kalasim-explore-runs`. |
+| `--runs-dir` | Parent directory for fresh run directories; defaults to `kalasim.explore.root`, `KALASIM_EXPLORE_ROOT` or `~/kalasim-explore-runs`, in this order. |
 | `--prefix` | Run directory prefix; default `run-`. |
 | `--setting NAME=VALUE` | Explicit model setting to record; repeat for additional settings. |
 | `--env-setting NAME=DEFAULT` | Record a named environment variable, or the supplied default if it is absent. Repeat as needed. An explicit `--setting` wins. |
@@ -327,7 +327,64 @@ IntelliJ's WSL run target allows compiling a Windows-hosted project with a norma
 5. Leave CRaC-specific **VM options** empty: the launcher sets the correct checkpoint and restore flags for each worker. In **Shorten command line**, prefer `none` where the platform permits it, so `java.class.path` contains the real application paths. The launcher's child processes must be able to access those files using Linux paths. If IDE staging or classpath mapping is unreliable, run the Gradle task from the WSL terminal using a checkout on the Linux filesystem.
 6. Use **Run** (Shift+F10) to execute the experiment. Keep the generated `journal.json` and segment records. For normal source debugging, create a second Application configuration for deterministic replay (see below). In **Settings → Build Tools → Gradle → Build and run using**, select **IntelliJ IDEA** if Gradle delegation prevents a normal Application debugger from attaching.
 
-Store checkpoints and run directories on the native WSL filesystem, not `/mnt/c`, for predictable Linux file semantics and performance. If IntelliJ stages many dependencies under `/tmp`, monitor its available space. Do not remove staging files during an active run or while planning to restore a native image. Do not inject a JDWP agent into the checkpointed workers; replay uses the standard JVM debugger instead.
+Prefer the native WSL filesystem over `/mnt/c` for checkpoints and run directories, for predictable Linux file semantics and performance. [Sharing runs between Windows and WSL2](#windows-development-with-wsl2) describes how to access them from Windows, and when a shared Windows directory is an acceptable trade-off. If IntelliJ stages many dependencies under `/tmp`, monitor its available space. Do not remove staging files during an active run or while planning to restore a native image. Do not inject a JDWP agent into the checkpointed workers; replay uses the standard JVM debugger instead.
+
+#### Windows development with WSL2
+
+A worker object that implements `ExplorableModel` can be launched with `model.launch()` and replayed with `model.latestRun().replay()`, without copying run paths. Its recordings are stored in `<exploration root>/<modelId>`. The exploration root is resolved in this order:
+
+1. JVM property `kalasim.explore.root`
+2. Environment variable `KALASIM_EXPLORE_ROOT`
+3. `kalasim-explore-runs` in the user's home directory
+
+On Windows, a common workflow runs `model.launch()` in a Linux JVM under WSL2 (for CRaC/Warp) and `model.latestRun().replay()` in a standard Windows JVM under the IntelliJ debugger. The two JVMs have different home directories and path syntax, so their default roots differ. `latestRun()` only finds the recordings if both roots refer to the same physical directory.
+
+```mermaid
+flowchart TD
+    E[Explore in WSL2] --> L[Root as Linux path]
+    D[Debug in Windows] --> W[Root as Windows path]
+    L --> R[Same physical exploration root]
+    W --> R
+    R --> M[Model-specific directory]
+    M --> J[Recorded runs and journals]
+```
+
+The root is resolved in the current JVM. `kalasim` neither translates WSL paths nor supports a separate checkpoint root. Set `KALASIM_EXPLORE_ROOT` in both run configurations, using one of these layouts (paths assume the default drive mounts and an `Ubuntu` distribution):
+
+| Storage location | WSL2 JVM (exploration) | Windows JVM (replay) | Suitable for |
+| --- | --- | --- | --- |
+| Windows drive | `/mnt/c/kalasim-explore-runs` | `C:\kalasim-explore-runs` | Convenient setup, small experiments |
+| WSL filesystem | `/home/user/kalasim-explore-runs` | `\\wsl.localhost\Ubuntu\home\user\kalasim-explore-runs` | I/O-intensive experiments |
+
+Set the shared **root**, not the directory of an individual model, because `ExplorableModel` appends its `modelId`. Remove any conflicting `-Dkalasim.explore.root=...` option. `ExploreLauncher`'s command line writes directly to the root or to `--runs-dir`, without a model directory; open such runs with `model.openRun(...)`.
+
+!!! warning "Checkpoint I/O on a Windows drive"
+    WSL2 accesses `/mnt/c` more slowly than its native filesystem, and CRaC/Warp can generate substantial checkpoint I/O. Before using a Windows drive for large experiments, benchmark your model and verify that checkpoint and restore work there. See [Microsoft's filesystem performance guidance](https://learn.microsoft.com/en-us/windows/wsl/filesystems#file-storage-and-performance-across-file-systems).
+
+**Keep runs on the WSL filesystem.** Windows can read the journals through a UNC path, while the checkpoints stay on the native filesystem. Determine the Windows path inside WSL:
+
+```bash
+export KALASIM_EXPLORE_ROOT="$HOME/kalasim-explore-runs"
+mkdir -p "$KALASIM_EXPLORE_ROOT"
+wslpath -w "$KALASIM_EXPLORE_ROOT"   # use the output as Windows replay root
+```
+
+**Share a Windows directory.** When launching WSL from Windows, `WSLENV` can translate the path automatically. In PowerShell:
+
+```powershell
+$env:KALASIM_EXPLORE_ROOT = 'C:\kalasim-explore-runs'
+$entries = @($env:WSLENV -split ':' | Where-Object {
+    $_ -and $_ -notmatch '^KALASIM_EXPLORE_ROOT(/.*)?$'
+})
+$env:WSLENV = ($entries + 'KALASIM_EXPLORE_ROOT/p') -join ':'
+wsl.exe -- printenv KALASIM_EXPLORE_ROOT
+```
+
+The last command should print `/mnt/c/kalasim-explore-runs`. The `/p` flag translates the path between Windows and WSL. To persist the setup, save both variables as Windows user environment variables, preserving other `WSLENV` entries, and restart IntelliJ. If the IDE does not forward them to the WSL target, set the variable explicitly in both run configurations. See [Microsoft's WSL interoperability guide](https://learn.microsoft.com/en-us/windows/wsl/filesystems#share-environment-variables-between-windows-and-wsl-with-wslenv).
+
+**Copy a recording.** Without a shared root, copy `journal.json` and all `segment-N/replay.json` files to a Windows directory, preserving the directory layout, and open the copy with `model.openRun(...)`. Replay does not require the CRaC images.
+
+In all cases, the model code and its external inputs must be compatible with the replay environment. See [Execution journal and deterministic replay](#7-execution-journal-and-deterministic-replay).
 
 ```mermaid
 flowchart LR
@@ -569,7 +626,7 @@ These artifacts support inspection and deterministic replay. Replay is a standar
 For example, to debug S6 in the graph above, replay runs the root to S1, enters alternative A to reconstruct S2, substitutes the results of A0 and A1, then continues with S6. It does not need to execute B, A0 or A1 or load any image files.
 
 ```mermaid
-flowchart LR
+flowchart TD
     J["Journal + segment ID S6"] --> P["Resolve ancestry S1 → S2 → S6"]
     P --> M["Recreate model and run to root fork"]
     M --> E["EVALUATE A"]
@@ -597,7 +654,7 @@ The target is a **physical execution segment**, except that `root` is a convenie
 
 1. Run the desired experiment with `ExploreLauncher`. Copy the printed run directory. The run must contain `journal.json` and the relevant `segment-N/replay.json` files. For `root` retain all the segment records so the completed root can be found. `images/`, `event.json`, `instruction.json` and `results.json` are not needed by replay itself.
 2. Create a separate **Application** configuration in **Run → Edit Configurations**. Use the **worker** class from `journal.json`, not `ExploreLauncher`. For the parcel-hub example this is `org.kalasim.explore.examples.parcels.CounterfactualParcelHubKt`; for production it is `org.kalasim.explore.examples.ProductionDemoKt`. Select the test classpath of `modules:explore` for these examples, a regular Java 25 JDK, and leave **Program arguments** empty. No Warp JVM arguments, `CRAC_JAVA_HOME` or remote JDWP attachment are required.
-3. Select a JVM that can read the journal's path. Run locally on Windows with a Windows-accessible copy of the journal and all `segment-N/replay.json` files (preserving directory names), or select the WSL target and a Linux JDK to read the original Linux path. For example, enter these **VM options** for a WSL replay:
+3. Select a JVM that can read the journal's path. Run locally on Windows with a Windows-accessible copy of the journal and all `segment-N/replay.json` files (preserving directory names), or select the WSL target and a Linux JDK to read the original Linux path. To avoid copying, [share the exploration root](#windows-development-with-wsl2) between both environments. For example, enter these **VM options** for a WSL replay:
 
     ```text
     -Dkalasim.exploration.backend=replay
@@ -646,7 +703,7 @@ jq -s -r '
 If this prints `10`, inspect `cat "$RUN/segment-10/replay.json"` and change only the target VM option to `-Dkalasim.replay.segment=10`. If it prints another number, use that number. The replay path reconstructs the original root to its failure, enters the outer THROTTLE lambda, reaches the nested decision, and executes the 10-minute repair trial. Set a breakpoint on the inner `Repair(hub, repairMinutes)`, in `ParcelHub.sort()` or `ParcelHub.induct()`, or on `hub.outcome(before, strategy, repairMinutes)`. The controller never reaches the actual committed repair in this leaf replay: it ends when the speculative `Outcome` is returned.
 
 ```mermaid
-flowchart LR
+flowchart TD
     J["Select leaf by journal ancestry"] --> A["Recreate root to failure at t=10"]
     A --> B["EVALUATE THROTTLE"]
     B --> C["Reach nested explore repair durations"]

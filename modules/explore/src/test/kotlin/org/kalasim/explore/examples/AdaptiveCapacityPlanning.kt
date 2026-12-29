@@ -5,7 +5,6 @@ import org.kalasim.explore.crac.*
 
 import org.kalasim.Component
 import org.kalasim.createSimulation
-import java.nio.file.Path
 import java.util.Random
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -88,10 +87,10 @@ class DecisionMaker(
 }
 
 /** Worker entry point for CRaC execution and deterministic replay. */
-object AdaptiveCapacityPlanning {
+object AdaptiveCapacityPlanning : ExplorableModel {
     @JvmStatic
     fun main(args: Array<String>) {
-        val launch = WorkerRun.open(AdaptiveCapacityPlanning::class.java.name, args)
+        val launch = WorkerRun.open(this, args)
         val state = WorkloadState()
         val probe = launch.setting("EXPLORATION_PROBE_MS").toLong()
         require(probe in 0..60_000)
@@ -120,18 +119,14 @@ object AdaptiveCapacityPlanning {
 object AdaptiveCapacityPlanningLauncher {
     @JvmStatic
     fun main(args: Array<String>) {
-        ExploreLauncher.launch(
-            workerMainClass = AdaptiveCapacityPlanning::class,
-            parallelism = 4,
-            modelSettings = mapOf(
-                "EXPLORATION_CYCLES" to (System.getenv("EXPLORATION_CYCLES") ?: "1"),
-                "EXPLORATION_PROBE_MS" to (System.getenv("EXPLORATION_PROBE_MS") ?: "0")
-            ),
-            runsDirectory = Path.of(
-                System.getProperty("user.home"),
-                "kalasim-capacity-runs"
-            ),
-            prefix = "capacity-"
-        )
+        AdaptiveCapacityPlanning.launch(modelSettings = mapOf(
+            "EXPLORATION_CYCLES" to (System.getenv("EXPLORATION_CYCLES") ?: "1"),
+            "EXPLORATION_PROBE_MS" to (System.getenv("EXPLORATION_PROBE_MS") ?: "0")
+        ))
     }
+}
+
+object AdaptiveCapacityPlanningReplay {
+    @JvmStatic
+    fun main(args: Array<String>) = AdaptiveCapacityPlanning.latestRun().replay()
 }

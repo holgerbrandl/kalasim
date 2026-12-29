@@ -112,6 +112,23 @@ wait(doorOpen, true)
 
 Once the `doorOpen` state is `true`, the component will be scheduled for process continuation. If it is `true` already, the component continues without delay.
 
+In contrast to a claimed [resource](resource.md), a state is not used up by the components waiting for it. A single change of its value resumes all components whose condition is met:
+
+```mermaid
+sequenceDiagram
+    participant A as Person 1
+    participant B as Person 2
+    participant S as State doorOpen
+    participant D as Doorman
+    Note over S: value is false
+    A->>S: wait for true
+    B->>S: wait for true
+    Note over A,B: WAITING
+    D->>S: set value to true
+    S-->>A: resume
+    S-->>B: resume
+```
+
 As with [`request`](component.md#request), it is possible to set a timeout with `failAt` or `failDelay`:
 
 ```kotlin

@@ -9,6 +9,9 @@ data class WorkerRun(val backend: ExplorationBackend, val settings: Map<String, 
     fun setting(name: String): String = settings.getValue(name)
 
     companion object {
+        fun open(model: ExplorableModel, args: Array<String>): WorkerRun =
+            open(model::class.java.name, args)
+
         fun open(workerMainClass: String, args: Array<String>): WorkerRun =
             when (val mode = System.getProperty("kalasim.exploration.backend", "crac")) {
                 "crac" -> {

@@ -256,9 +256,17 @@ private class ProductionController(
     }
 }
 
-/** Worker entry point: use org.kalasim.explore.examples.ProductionDemoKt in Launcher.workerMainClass. */
-fun main(args: Array<String>) {
-    val launch = WorkerRun.open("org.kalasim.explore.examples.ProductionDemoKt", args)
+object ProductionDemo : ExplorableModel {
+    @JvmStatic
+    fun main(args: Array<String>) = runProduction(WorkerRun.open(this, args))
+}
+
+/** Legacy entry point for existing recordings and low-level launcher clients. */
+fun main(args: Array<String>) = runProduction(WorkerRun.open(
+    "org.kalasim.explore.examples.ProductionDemoKt", args
+))
+
+private fun runProduction(launch: WorkerRun) {
     val scale = launch.setting("PRODUCTION_SCALE").toInt()
     val cycles = launch.setting("PRODUCTION_CYCLES").toInt()
     val horizonMinutes = launch.setting("PRODUCTION_HORIZON_MINUTES").toInt()
@@ -302,28 +310,19 @@ fun main(args: Array<String>) {
             "decisions" to controller.decisions, "metrics" to actual)
     }
 }
-//
-///** Separate IDE/CLI entry point; reuses the existing parallel tree supervisor. */
-//object ProductionDemoLauncher {
-//    @JvmStatic fun main(args: Array<String>) {
-//        require(System.getProperty("os.name").contains("Linux", ignoreCase = true))
-//        val home = args.getOrNull(0) ?: System.getenv("CRAC_JAVA_HOME")
-//            ?: error("Usage: ProductionDemoLauncher <Azul CRaC JDK home> [parallelism] [runs directory]")
-//
-//        val java = Path.of(home).toAbsolutePath().normalize().resolve("bin/java")
-//        val parallelism = args.getOrNull(1)?.toInt() ?: 4
-//        val base = Path.of(args.getOrNull(2) ?: "${System.getProperty("user.home")}/kalasim-production-runs")
-//            .toAbsolutePath().normalize()
-//        Files.createDirectories(base)
-//
-//        val runDir = Files.createTempDirectory(base, "production-")
-//        // Preserve the working controller's classpath (including IDE target mapping).
-//        // For reliable checkpoint reuse, prefer the installed Linux distribution.
-//        Launcher(java, System.getProperty("java.class.path"), runDir, parallelism,
-//            workerMainClass = "org.kalasim.explore.examples.ProductionDemoKt",
-//            modelSettings = productionSettings()).run()
-//    }
-//}
+
+object ProductionDemoLauncher {
+    @JvmStatic
+    fun main(args: Array<String>) {
+        ProductionDemo.launch(modelSettings = productionSettings())
+    }
+}
+
+object ProductionDemoReplay {
+    @JvmStatic
+    fun main(args: Array<String>) = ProductionDemo.latestRun().replay()
+}
+
 
 private fun productionSettings(): Map<String, String> = mapOf(
     "PRODUCTION_SCALE" to "2", "PRODUCTION_CYCLES" to "2",

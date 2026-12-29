@@ -136,6 +136,22 @@ A component is always in one of the following states, modeled by `org.kalasim.Co
 * `INTERRUPTED` - The component was [interrupted](#interrupt)
 * `DATA` - The component has no process, or its process has ended or was cancelled
 
+The following diagram shows how a component typically moves between these states while executing its process definition. For all possible transitions, including timeouts, `standby`, `cancel` and `interrupt`, see [process interaction](#process-interaction).
+
+```mermaid
+stateDiagram-v2
+    [*] --> SCHEDULED: created with process
+    SCHEDULED --> CURRENT: scheduled time reached
+    CURRENT --> SCHEDULED: hold
+    CURRENT --> PASSIVE: passivate
+    PASSIVE --> SCHEDULED: activate
+    CURRENT --> REQUESTING: request
+    REQUESTING --> SCHEDULED: request honored
+    CURRENT --> WAITING: wait
+    WAITING --> CURRENT: condition met
+    CURRENT --> DATA: process end
+```
+
 The current state is available as `component.componentState`. Its history is tracked with a [level monitor](monitors.md#level-monitors) named `component.stateTimeline`, unless disabled in the [tracking configuration](advanced.md#continuous-simulation).
 
 The timeline can be used to check how long a component has been in a particular state, or to look up its state at a given time:

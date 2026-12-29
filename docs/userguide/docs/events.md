@@ -20,6 +20,17 @@ For simple messages, `log("some text")` can be used without defining an event ty
 
 The event bus can be consumed with one or multiple `org.kalasim.EventListener`s, following the classical publish-subscribe pattern. Consumers can easily route events into arbitrary sinks such as consoles, files, rest-endpoints and databases, or perform in-place analytics.
 
+```mermaid
+flowchart LR
+    C[Components] --> B((Event bus))
+    R[Resources] --> B
+    S[States] --> B
+    B --> L["Custom listeners"]
+    B --> E["Event collector"]
+    B --> G["Event log"]
+    B --> T["Component logger"]
+```
+
 An event handler is registered with `addEventListener()`. Typically, listeners do not want to consume all events, but just those of a specific type. This is supported by providing the type of interest:
 
 ```kotlin

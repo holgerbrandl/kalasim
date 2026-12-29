@@ -1,5 +1,7 @@
 package org.kalasim.explore.crac
 
+import org.kalasim.explore.explorationRoot
+import org.kalasim.explore.resolveExplorationRoot
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.reflect.KClass
@@ -31,7 +33,7 @@ object ExploreLauncher {
         workerMainClass: KClass<*>,
         parallelism: Int = 4,
         modelSettings: Map<String, String> = emptyMap(),
-        runsDirectory: Path = defaultRunsDirectory(),
+        runsDirectory: Path = explorationRoot(),
         prefix: String = "run-",
         jdk: Path? = null,
         classpath: String = System.getProperty("java.class.path")
@@ -55,7 +57,7 @@ object ExploreLauncher {
         workerMainClass: String,
         parallelism: Int = 4,
         modelSettings: Map<String, String> = emptyMap(),
-        runsDirectory: Path = defaultRunsDirectory(),
+        runsDirectory: Path = explorationRoot(),
         prefix: String = "run-",
         jdk: Path? = null,
         classpath: String = System.getProperty("java.class.path")
@@ -135,12 +137,13 @@ object ExploreLauncher {
             fun parse(
                 args: Array<String>,
                 environment: Map<String, String> = System.getenv(),
-                userHome: Path = Path.of(System.getProperty("user.home"))
+                userHome: Path = Path.of(System.getProperty("user.home")),
+                rootOverride: String? = System.getProperty("kalasim.explore.root")
             ): LaunchOptions {
                 var worker: String? = null
                 var jdk: Path? = null
                 var parallelism = 4
-                var runsDirectory = defaultRunsDirectory(userHome)
+                var runsDirectory = resolveExplorationRoot(userHome, environment, rootOverride)
                 var prefix = "run-"
 
                 val explicitSettings = mutableMapOf<String, String>()

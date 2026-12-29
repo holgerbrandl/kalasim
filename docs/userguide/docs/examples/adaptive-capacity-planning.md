@@ -149,9 +149,8 @@ The snippet omits the original regression assertions and optional wall-clock ove
 The committed simulation and speculative alternatives have independent timelines. At the first decision (minute 10.5), an outer branch advances to minute 15.5 and evaluates its inner alternatives through minute 45.5. Once their results have been collected, the outer branch resumes at minute 15.5 and advances only to minute 20.5. The root then resumes at minute 10.5.
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph ROOT[Committed trajectory]
-        direction LR
         R0[0: initialize] --> R1[10.5: explore]
         R1 -->|Return at 10.5| R2[Commit capacity]
         R2 --> R3[20.5: next decision if enabled]
@@ -159,14 +158,12 @@ flowchart LR
     end
 
     subgraph OUTER[One outer alternative]
-        direction LR
         O1[10.5: set capacity and seed] -->|Hold 5 min| O2[15.5: nested explore]
         O2 -->|Return at 15.5| O3[Apply best adjustment]
         O3 -->|Hold 5 min| O4[20.5: outer result]
     end
 
     subgraph INNER[One inner alternative]
-        direction LR
         I1[15.5: apply adjustment] -->|Hold 30 min| I2[45.5: inner result]
     end
 
