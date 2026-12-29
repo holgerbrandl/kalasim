@@ -26,13 +26,14 @@ fun main() {
 
         println(
             "rho is ${rho}. With rho>1 the system would be unstable, " +
-                    "because there are more history then the atm can serve."
+                    "because there are more arrivals than the ATM can serve."
         )
 
         val atm = Resource("atm", 1)
 
         class Customer : Component() {
-            val ed = exponential(mu).minutes
+            // mu is a rate, whereas exponential() expects a mean
+            val ed = exponential(1 / mu).minutes
 
             override fun process() = sequence {
 
@@ -43,7 +44,7 @@ fun main() {
             }
         }
 
-        ComponentGenerator(iat = exponential(lambda).minutes) { Customer() }
+        ComponentGenerator(iat = exponential(1 / lambda).minutes) { Customer() }
 
         run(1.week)
 
@@ -62,7 +63,7 @@ class AtmCustomer(
     val mu: Double,
     val atm: Resource,
 ) : Component() {
-    val ed = exponential(mu).minutes
+    val ed = exponential(1 / mu).minutes
 
     override fun process() = sequence {
         request(atm) {
@@ -75,7 +76,7 @@ class AtmQueue(val lambda: Double, val mu: Double) : Environment() {
     val atm = dependency { Resource("atm", 1) }
 
     init {
-        ComponentGenerator(iat = exponential(lambda).minutes) {
+        ComponentGenerator(iat = exponential(1 / lambda).minutes) {
             AtmCustomer(mu, atm)
         }
     }
@@ -99,7 +100,7 @@ object WhatIf {
             it to it.get<Resource>().statistics.requesters.lengthStats.mean!!.roundAny(2)
         }.toList()
             .toDataFrame()
-            .unfoldPropertiesOf<AtmQueue>("first", listOf("rho", "lambda"))
+            .unfoldPropertiesOf<AtmQueue>("first", listOf("lambda", "mu"))
             .rename("second" to "mean_queue_length")
     }
 }

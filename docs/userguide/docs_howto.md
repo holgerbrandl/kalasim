@@ -7,7 +7,7 @@ Kalasim documentation is build with [mkdocs](https://www.mkdocs.org/).
 #pip install mkdocs-material
 cd  /c/brandl_data/projects/scheduling/kalasim/docs/userguide
 
-#pip install markdown-include
+pip install markdown-include
 #pip install pymdown-extensions # not needed  
 
 # workaround for  https://github.com/mkdocs/mkdocs/issues/2469
@@ -52,6 +52,9 @@ Online Editor <https://mermaid-js.github.io/mermaid-live-editor>
 ## How to build markdown from jupyter notebooks?
 
 ```bash
+# optionally install python
+winget install -e --id Python.Python.3.13
+
 export KALASIM_HOME=/d/projects/scheduling/kalasim
 cd ${KALASIM_HOME}/docs/userguide/docs/examples
 

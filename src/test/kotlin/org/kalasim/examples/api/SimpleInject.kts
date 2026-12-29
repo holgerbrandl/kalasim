@@ -1,5 +1,6 @@
 //SimpleInject.kts
 import org.kalasim.*
+import kotlin.time.Duration.Companion.minutes
 
 data class Counter(var value: Int)
 
@@ -13,5 +14,5 @@ createSimulation {
     dependency { Counter(0) }
     dependency { Something(get()) }
 
-    run(10)
+    run(10.minutes)
 }

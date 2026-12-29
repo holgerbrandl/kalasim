@@ -56,7 +56,7 @@ Because of the great variety rooms, we observe a lot of setup steps to prepare s
 
 ## Process Optimization
 
-The idea for model above was orginally formulated by [Kramer et al. in 2019](todo reference) : 
+The idea for model above was orginally formulated by Kramer et al. in 2019 : 
 > Other relevant applications arise in the context of health-care, where, for example, patients have to be assigned to surgery rooms that must be
 equipped by considering the type (i.e., the family) of surgery to
 be performed. In such cases, the weight usually models a level of

@@ -65,13 +65,15 @@ nav:
 
   - Articles:
       - Overview: articles/articles.md
+      - 2026:
+          - Predict the Impact of Operational Decisions in Hours, Not Months: articles/2026-12-20-predict-operational-decisions.md
       - 2022:
           - WSC22: articles/2022-11-25-kalasim-at-wsc22.md
           - Kalasim v0.8: articles/2022-09-27-kalasim-v08.md
           - Lunar Mining: animation/lunar_mining.md
       - 2021:
           - Kalasim v0.7: articles/2021-11-27-kalasim-v07.md
-          - Kalasim v0:6: changes/#v06
+          - Kalasim v0.6: https://www.kalasim.org/changes/#v06
 
   - Examples:
     - Overview: examples.md
@@ -88,15 +90,23 @@ nav:
     - Dining Philosophers: examples/dining_philosophers.md
     - Office Tower: examples/office_tower.md
     - The Ferryman: examples/ferryman.md
-    - Emergyency Room: examples/emergency_room.md
+    - Emergency Room: examples/emergency_room.md
     - Lunar Mining: animation/lunar_mining.md
     - Call Center: examples/callcenter.md
+    - Adaptive Capacity Planning: examples/adaptive-capacity-planning.md
+    - Parcel Hub: examples/parcel_hub.md
 
   - Advanced:
     - advanced.md
+    - Speculative Exploration: exploration.md
 
   - About:
     - about.md
+
+# drafts and superseded pages
+not_in_nav: |
+  /examples/emergency_room_old.md
+  /examples/shipyard/
 
 extra:
   social:
@@ -110,7 +120,6 @@ extra:
 # adopted from https://github.com/squidfunk/mkdocs-material/issues/748
 extra_css:
   - 'stylesheets/extra.css'
-  -
 markdown_extensions:
   - markdown_include.include:
 #      base_path: examples/kotlin
@@ -124,9 +133,8 @@ markdown_extensions:
       custom_fences:
         - name: mermaid
           class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_div_format
+          format: !!python/name:pymdownx.superfences.fence_code_format
 
-            #extra_css:
-          #  - https://unpkg.com/mermaid@7.1.2/dist/mermaid.css
+# mermaid itself is loaded by the material theme, so it must not be added here
 extra_javascript:
-  - https://unpkg.com/mermaid@8.8.4/dist/mermaid.min.js
+  - javascripts/mermaid-arrowheads.js

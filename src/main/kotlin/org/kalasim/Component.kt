@@ -237,6 +237,16 @@ open class Component(
 ) : SimulationEntity(name, envProvider) {
 
 
+    /** Evaluate isolated speculative continuations from the current process event.
+     * Results are returned in alternative order; the parent clock and state are preserved.
+     * Requires an exploration provider registered in this component's environment.
+     */
+    suspend inline fun <P, reified R : Any> SequenceScope<Component>.explore(
+        alternatives: Iterable<P>,
+        noinline branch: suspend SequenceScope<Component>.(P) -> R
+    ): List<ExplorationResult<P, R>> =
+        exploreWithProvider(this@Component, alternatives, typeOf<R>(), branch)
+
     private var oneOfRequest: Boolean = false
 
     internal val requests = mutableMapOf<Resource, RequestContext>()

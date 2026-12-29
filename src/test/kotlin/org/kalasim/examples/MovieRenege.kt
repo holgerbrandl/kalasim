@@ -27,7 +27,7 @@ fun main() {
         class Cineast(val movie: Movie, val numTickets: Int) : Component() {
             override fun process() = sequence {
                 request(theater.counter) {
-                    request(theater.tickets[movie]!! withQuantity numTickets, failAt = 0.simTime)
+                    request(theater.tickets[movie]!! withQuantity numTickets, failDelay = 0.minutes)
                     if(failed) {
                         theater.numReneged.merge(movie, 1, Int::plus)
                     }

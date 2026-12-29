@@ -1,31 +1,36 @@
 <!--# Examples-->
 
-There's nothing more intriguing than a good example. To provide guidance we tried to categorize our examples by difficulty. Categorization is opinionated and just tries to pave an entry path into `kalasim` API.
+There's nothing more intriguing than a good example. To provide an entry path into the `kalasim` API, the examples below are grouped by difficulty. This categorization is opinionated, so feel free to start with whatever topic interests you most.
 
 Simple
 
-* [Car](examples/car.md) - A single car, a driver, and red traffic light in the middle of the night. The thrilling landing page example but this time fully documented with an extensive code-walkthrough.  
-* [Traffic](examples/traffic.md) - Car navigate through a simple traffic model with crossings and traffic-lights. Clearly, they need to refill, but there is just a limited number of slots as the gas station.
-* [Bank Office with 1 clerk](examples/bank_office.md#simple-bank-office-1-clerk) - A classic queue, where customers arrive at a bank and need to be serviced
-* [Bridge Game](examples/bridge_game.md) - A survival analysis of murderous game in Netflix' famous Squid Games series. 
+* [Car](examples/car.md) - A single car, a driver, and a red traffic light in the middle of the night. The best place to start, with an extensive code walkthrough.
+* [Traffic](examples/traffic.md) - Cars need to pass a traffic light to refill at a gas station with a limited number of pumps. Shows how states, resources and dependency injection work together.
+* [Bank Office with 1 clerk](examples/bank_office.md#simple-bank-office-1-clerk) - A classic queue, where customers arrive at a bank and are served by a single clerk.
+* [Bridge Game](examples/bridge_game.md) - A survival analysis of the deadly glass bridge game from the Netflix series Squid Game.
 
 Moderate
 
-* [Movie Theater](examples/movie_theater.md) - A big cinema, great movies. How long does it take before tickets are sold out?
-* [Car Wash](examples/car_wash.md) - A car wash with limited throughput, and a continuous stream of new customers
-* [Machine Parts](examples/machine_parts.md) - A small shop-floor with multi-part machines, where all parts must be functional to avoid tool downtime
-* [Machine Shop](examples/machine_shop.md) - A day in a life of a busy maintenance engineer. Tools break and need to be repaired before they can continue operation
-* [The Ferryman](examples/ferryman.md) - A wild river, one boat only, and a patient ferryman transporting batches of passengers across the body of water
+* [Movie Theater](examples/movie_theater.md) - One ticket counter, three movies, and a limited number of seats. Customers leave the queue once their movie is sold out.
+* [Car Wash](examples/car_wash.md) - A car wash with a limited number of machines, and a continuous stream of new customers.
+* [Machine Parts](examples/machine_parts.md) - Machines consist of multiple parts that may fail, and work only if all of them are operational. Demonstrates stacked interrupts.
+* [Machine Shop](examples/machine_shop.md) - A day in the life of a busy repairman. Broken machines need to be repaired first, while less important tasks have to wait. Demonstrates interrupts and preemptive resources.
+* [The Ferryman](examples/ferryman.md) - A wild river, one boat only, and a patient ferryman transporting passengers across the water. Demonstrates how to consume a queue in batches.
 
 Elaborate
 
-* [ATM](examples/atm_queue.md) - The canonical queue model. Here, illustrated with a cash machine that needs to serve customers.
-* [Gas Station](examples/gas_station.md) - A gas-station again, but this time the focus is on the station itself and how it struggls to get new petrol to serve hungry customers.
-* [Bank Office](examples/bank_office.md#bank-office-with-resources) - A classical queue problem where customers need to be served. Here solved 4 times in different ways using different `kalasim` models.
-* [Dining Philosophers](examples/dining_philosophers.md) -  Philosophers sit at a round table with bowls of spaghetti and try to eat. It ain't easy...
-* [Office Tower](examples/office_tower.md) - A busy office building, where workers need to get from floor to floor using a limited number of elevators.
-* [Call Center](examples/office_tower.md) - A support center sizing analysis to figure the correct number of support technicians before failing the business in real life.
+* [ATM Queue](examples/atm_queue.md) - The canonical M/M/1 queue model, illustrated with a cash machine. Also shows how to compare different configurations by running multiple simulations in parallel.
+* [Gas Station](examples/gas_station.md) - This time, the focus is on the station itself. Its pumps share a single fuel tank, which needs to be refilled in time to keep serving customers. Demonstrates depletable resources.
+* [Bank Office](examples/bank_office.md#bank-office-with-resources) - The bank again, but now with multiple clerks and impatient customers. The same problem is solved in different ways using resources, states and standby.
+* [Dining Philosophers](examples/dining_philosophers.md) - Philosophers sit at a round table with bowls of spaghetti, but need to share their forks to eat. A classic synchronization problem from computer science.
+* [Office Tower](examples/office_tower.md) - A busy office building, where people need to get from floor to floor using a limited number of elevators.
+* [Call Center](examples/callcenter.md) - How many agents does a support hotline need? A resource planning analysis to find out before the real customers do.
+* [Emergency Room](examples/emergency_room.md) - Patients arrive unpredictably, injuries differ in severity, and doctors and operating rooms are limited. Who should be treated first, and which room should be prepared?
+* [Lunar Mining](animation/lunar_mining.md) - A fleet of autonomous robots searches the moon for water deposits, and ships the water to a base with very thirsty astronauts. Includes a process animation.
 
+Speculative Exploration
 
+These examples use the experimental [exploration](exploration.md) module to evaluate alternative futures from within a running simulation.
 
-
+* [Parcel Hub](examples/parcel_hub.md) - A parcel sorting hub, whose circular conveyor may become congested. What would happen if we made a different decision right now?
+* [Adaptive Capacity Planning](examples/adaptive-capacity-planning.md) - A controller periodically adjusts processing capacity under stochastic demand. Nested exploration allows it to anticipate its own next decision.

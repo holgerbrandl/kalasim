@@ -10,14 +10,14 @@ Parameters
 * Number of elevators
 * Capacity of each elevator
 * Number of floors
-* Times for moving between floors, for opening/closing doors, and for passenger to move or out a car
+* Times for moving between floors, for opening/closing doors, and for passengers to move in or out of a car
 
 
 ## Implementation
 
 See [`Elevator.kt`](https://github.com/holgerbrandl/kalasim/blob/master/src/main/kotlin/org/kalasim/examples/elevator/Elevator.kt) for the implementation.
 
-The implementation is adopted from [salabim's elevator](https://github.com/salabim/salabim/blob/master/sample%20models/Elevator.py) example.
+The implementation is adapted from [salabim's elevator](https://github.com/salabim/salabim/blob/master/sample%20models/Elevator.py) example.
 
 
 ## Model
@@ -27,7 +27,7 @@ The following diagram shows the key players of the model. The diagram was automa
 ![](office_tower_model.svg)
 
 
-The simulation [environment](../basics.md#simulation-environment) is modelled in `Elevator`. Multiple `VisitorGenerator`s produce `Visitor`s at different rates.  Each visitor has a target `Floor`, which defines the button (up or down) she is pressing to request a car. `Car`s - i.e. the elevator cabins - are the workhorse of the model. They have a fixed capacity, a current occupancy, a current floor and a [state](../state.md) for the door. The cars and the visitors have associated [process](../component.md#process-definition) definitions to drive the dynamics of the model.
+The simulation [environment](../basics.md#simulation-environment) is modelled in `Elevator`. Multiple `VisitorGenerator`s produce `Visitor`s at different rates.  Each visitor has a target `Floor`, which defines the button (up or down) they are pressing to request a car. `Car`s - i.e. the elevator cabins - are the workhorse of the model. They have a fixed capacity, a current occupancy, a current floor and a [state](../state.md) for the door. The cars and the visitors have associated [process](../component.md#process-definition) definitions to drive the dynamics of the model.
 
 
 ## Process Animation

@@ -21,7 +21,7 @@ class Clerk : Component() {
                 standby()
 
             val customer = waitingLine.poll()
-            hold(32.minutes) // bearbeitungszeit
+            hold(32.minutes) // service time
             customer.activate()
         }
     }
@@ -36,7 +36,7 @@ fun main() {
 
         repeat(3) { Clerk() }
 
-        ComponentGenerator(uniform(5, 15).seconds) { Customer(get()) }
+        ComponentGenerator(uniform(5, 15).minutes) { Customer(get()) }
     }
 
     env.run(500.minutes)

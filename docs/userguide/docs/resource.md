@@ -1,15 +1,15 @@
 # Resources
 
-Resources are a powerful way of process interaction. Next to [process definitions](component.md#process-definition), resources are usually the most important elements of a simulation. Resources allow modeling rate-limits which are omnipresent in every business process.
+Resources are a powerful way of process interaction. Next to [process definitions](component.md#process-definition), they are usually the most important elements of a simulation. Resources model limited capacities, such as staff, machines, or storage space, which are omnipresent in business processes.
 
-A resource has always a capacity (which can be zero and even negative). This capacity will be specified at time of creation, but can be changed later with `r.capacity = newCapacity`. Note that this may lead to requesting components to be honored if possible.
+A resource always has a capacity, which can be zero but not negative. It is specified when creating the resource, and can be changed later with `r.capacity = newCapacity`. Increasing the capacity may allow pending requests to be honored right away.
 
 <!--see org.kalasim.test.RequestTests#`it should reevaluate requests upon capacity changes`-->
 
-There are two of types resources:
+There are two types of resources:
 
-* [*Claimable resources*](#claimable-resources), where each claim is associated with a component (the claimer). It is not necessary that the claimed quantities are integer.
-* [*Depletable resources*](#depletable-resources), where only the claimed quantity is registered. This is most useful for dealing with levels, lengths, etc.
+* [*Claimable resources*](#claimable-resources), where each claim is associated with a component (the claimer), and is given back when it is released. Claimed quantities do not need to be integers.
+* [*Depletable resources*](#depletable-resources), where only the fill level is tracked. This is most useful for modeling tanks, stocks and other quantities that are consumed and refilled.
 
 <!-- todo consider to add a dedicated container type instead of anonymous resources https://simpy.readthedocs.io/en/latest/topical_guides/resources.html#containers-->
 
@@ -21,40 +21,56 @@ Claimable resources are declared with:
 val clerks = Resource("clerks", capacity = 3)
 ```
 
-Claimable resources have several attributes to query their status
+The capacity defaults to `1`. Claimable resources have several properties to query their status
 
 ```kotlin
-clerks.claimed // currently claimed quantity
-clerks.available // currently available quantity
+clerks.capacity   // current capacity
+clerks.claimed    // currently claimed quantity
+clerks.available  // currently available quantity
+clerks.occupancy  // claimed / capacity
 
-clerks.capacity // current capacity
-
-clerks.occupancy // calculated by claimedQuantity / capacity
-
-clerks.requesters  // components currently requesting it 
-clerks.claimers // components currently claiming it 
+clerks.requesters // components waiting for their request to be honored
+clerks.claimers   // components currently claiming from the resource
 ```
-All these attributes are read-only, except for the capacity of the resource, which can be adjusted dynamically
+
+All these properties are read-only, except for the capacity which can be adjusted dynamically
 
 ```kotlin
-clerks.capacity  = 3 // set capacity to 3
+clerks.capacity = 5.0
 ```
 
-Any [component](component.md) can `request` from a resource in its [process method](component.md#process-definition). The user must not use [`request`](component.md#request) outside of a component's process definition.
+Reducing the capacity below the currently claimed quantity does not revoke any claims. New requests are honored once enough claims have been released.
 
-`request` has the effect that the component will check whether the requested quantity from a resource is available. It is possible to check for multiple availability of a certain quantity from several resources.
+Any [component](component.md) can [`request`](component.md#request) from a resource in its [process definition](component.md#process-definition). The process continues once the requested quantity is available. It is also possible to request from [several resources](#multiple-resources) at once.
 
-Claimable resources have a [queue](collections.md#queue) called `requesters` containing all components trying to claim from the resource. In addition, there is a [list](collections.md#list) `claimers` containing all components claiming from the resource. Both queues can not be modified but are very useful for analysis.
+In the following example, two customers compete for a single clerk. The second customer remains `REQUESTING` until the first one has released its claim:
+
+```mermaid
+sequenceDiagram
+    participant A as Customer 1
+    participant R as Clerk (capacity 1)
+    participant B as Customer 2
+    A->>R: request
+    R-->>A: honored
+    Note over A: hold for service
+    B->>R: request
+    Note over B: REQUESTING
+    A->>R: release
+    R-->>B: honored
+    Note over B: hold for service
+    B->>R: release
+```
+
+Both `requesters` and `claimers` are [queues](collections.md#queue). They are maintained by the engine and should not be modified, but are very useful for analysis.
 
 Notes
 
-* `request` is not allowed for data components or main.
-* If to be used for the current component (which will be nearly always the case), use `yield (request(...))`.
-* If the same resource is specified more that once, the quantities are summed.
-* The requested quantity may exceed the current capacity of a resource.
-* The parameter `failed` will be reset by a calling `request` or `wait`.
+* A component can only `request` for itself, and only within its process definition. Requests are not possible for data components or main.
+* By default, a request must not exceed the capacity of a resource. See [capacity limit modes](#capacity-limit-modes) for alternatives.
+* The property `failed` is reset with every `request`. It is `true` if the request was not honored in time, see [`request`](component.md#request).
+* List each resource just once per request. To claim more than one unit, provide a [quantity](#quantity).
 
-Some Examples
+Some examples
 
 * [Bank Office with Resources](examples/bank_office.md#bank-office-with-resources)
 * [Car Wash](examples/car_wash.md)
@@ -64,35 +80,47 @@ Some Examples
 
 ## Depletable Resources
 
-For depletable (which are also sometimes referred to as _anonymous_) resources, it may be not allowed to exceed the capacity and have a component wait for enough (claimed) capacity to be available. That may be accomplished by using a negative quantity in the `Component.request()` call. However, to clarify the semantics of resource depletion, the API includes a dedicated `DepletableResource`.
+Depletable resources (sometimes also referred to as _anonymous_ resources) have a fill level. In contrast to claimable resources, components do not claim and release them, but consume and refill them.
 
-* A depletable resource can be consumed with `Component.take()`.
-* A depletable resource can refilled/recharged with `Component.put()`.
+* A depletable resource can be consumed with [`take()`](component.md#request). The component will wait until the resource contains the required quantity.
+* A depletable resource can be refilled with [`put()`](component.md#request). The component will wait until there is enough space left in the resource.
 
-!!!info
-
-    Both `put()` and `take` are just typesafe wrappers around [`request()`](#resources). With `put()` quantities of resources are negated before calling `Component.request()` internally.
-
-To create a depletable resource we do
+To create a depletable resource, we specify its capacity and its initial fill level. The latter is optional and defaults to the capacity of the resource.
 
 ```kotlin
 val tank = DepletableResource(capacity = 10, initialLevel = 3)
+
+object : Component("tank truck") {
+    override fun process() = sequence {
+        put(tank, quantity = 5)
+    }
+}
+
+object : Component("car") {
+    override fun process() = sequence {
+        // wait until the tank truck has refilled the tank
+        take(tank, quantity = 6)
+    }
+}
 ```
 
-We can declare its maximum capacity and its initial fill level. The latter is optional and defaults to the capacity of the resource.
-
-In addition to the `Resource` attributes, depletable resources have the following attributes to streamline model
+In addition to the `Resource` properties, depletable resources have the following properties to streamline model
 building
 
-* `level` - Indicates the current level of the resource
-* `isDepleted` - Indicates if depletable resource is depleted (level==0)
-* `isFull` - Indicates if depletable resource is at full capacity
+* `level` - The current fill level of the resource
+* `isDepleted` - `true` if the resource is empty (that is `level == 0`)
+* `isFull` - `true` if the resource is filled up to its capacity
 
-The model below illustrates the use of `take` and `put`. See the [Gas Station](examples/gas_station.md) simulation for a living example.
+When changing the capacity of a depletable resource, its level is preserved.
+
+!!! info
+
+    Both `put()` and `take()` are typesafe wrappers around [`request()`](component.md#request). Internally, `put()` is a request with a negated quantity. Quantities provided to `put()` and `take()` must not be negative.
 
 Examples using depletable resources
-* [Shipyard](https://github.com/holgerbrandl/kalasim/blob/master/src/test/kotlin/org/kalasim/scratch/shipyard/ShipyardRequest.kt)
-* [Lunar Mining](https://github.com/holgerbrandl/kalasim/tree/master/simulations/lunar-mining) which models deposits as depletable resource
+
+* [Shipyard](https://github.com/holgerbrandl/kalasim/blob/master/modules/notebook/src/test/kotlin/org/kalasim/scratch/shipyard/ShipyardRequest.kt)
+* [Lunar Mining](animation/lunar_mining.md) which models water deposits as depletable resources
 * [Gas Station](examples/gas_station.md) where the central fuel storage is modeled as depletable resource
 
 
@@ -106,13 +134,13 @@ The recommended `request` usage pattern for resources is the _request scope_ whi
 
 ```kotlin
 request(clerks) { //1
-    hold(1, description = "doing something") //2
+    hold(1.minutes, description = "doing something") //2
 } //3
 ```
 
 In the example, `kalasim` will release the clerks automatically at the end of the request scope.
 
-When requesting from a single resource in a nested way, claims are merged.
+When requesting from the same resource in a nested way, the claims are merged. At the end of the inner scope, just the quantity of the inner request is released.
 
 ## Unscoped Usage
 
@@ -122,67 +150,70 @@ with `release()`.
 ```kotlin
 request(clerks)
 
-hold(1, description = "doing something")
+hold(1.minutes, description = "doing something")
 
-release(clerks) 
+release(clerks)
 ```
 
-Typically, this is only needed when releasing a defined quantity (other than the default quantity `1`) from a resource with `c.release()`, e.g.
+Typically, this is only needed when claims need to be released step by step, or by another component.
 
 ```kotlin
-customer.release(clerks)  // releases all claimed quantity from r
-customer.release(clerks, 2)  // release quantity 2 from r
+customer.release(clerks)     // releases the entire quantity claimed from clerks
+customer.release(clerks, 2)  // releases a quantity of 2 from clerks
 ```
 
-After a release, all other requesting components will be checked whether their claims can be honored.
+After a release, all other requesting components will be checked whether their requests can be honored. When a process ends, all its remaining claims are released automatically.
 
 ## Quantity
 
-Some requests may request more than 1 unit from a resource. The number of requested resource units is called _request quantity_. Quantities are strictly positive, and kalasim also supports non-integer quantities. To request more than one unit from a resource, the user can use the follow API:
+Some requests may need more than 1 unit from a resource. The number of requested resource units is called _request quantity_. Quantities must not be negative, but may be non-integer.
 
 ```kotlin
-// request 1 from clerks 
+// request 1 from clerks
 request(clerks)
 
-// request 2 elements from clerks
+// request 2 from clerks
 request(clerks, quantity = 2)
 
 // also, an infix version is supported
 request(clerks withQuantity 2)
 
-
-// request can be decimals
+// quantities can be decimals
 request(clerks, quantity = 1.234)
 
-// quantities must be positive. This will FAIL with an error
-request(clerks, quantity = -3) // will throw exception!
+// quantities must not be negative
+request(clerks, quantity = -3) // will throw an exception!
 ```
 
 ## Request Honor Policies
 
-When requesting, it may (and will) happen that a resource is currently fully claimed, and the request can not be honored right away. Requests may even queue up, if a resource is under more demand than it can serve. To resolve competing requests in an orderly fashion, kalasim supports different _honor policies_. An honor policy defines the order in which competing requests are honored.
+When requesting, it may (and will) happen that a resource is currently fully claimed, and the request can not be honored right away. Requests may even queue up, if a resource is under more demand than it can serve. To resolve competing requests in an orderly fashion, `kalasim` supports different _honor policies_. An honor policy defines the order in which competing requests are honored.
 
-Honor policies are applied to both [claimable](resource.md#claimable-resources) and also [depletable resources](#depletable-resources).
+Honor policies can be set for both [claimable](#claimable-resources) and [depletable resources](#depletable-resources).
 
+```kotlin
+val mechanics = Resource("mechanics", capacity = 5, honorPolicy = RequestHonorPolicy.SQF)
+```
 
-Policy implementations extend `org.kalasim.RequestHonorPolicy`.The following policies are supported:
+The following policies are provided by `org.kalasim.RequestHonorPolicy`:
 
-* **Strict first come, first serve** (`StrictFCFS`, default). This policy will honor request in order of appearance. So, it actually will wait to honor "big" requests, even if smaller requests that could be honored already are queueing up already. This is the default policy in kalasim, as we assume this being the most intuitive behavior in most situations.
-* **Relaxed first come, first serve** (`RelaxedFCFS`): This policy will honor claimable requests first. It will honor small requests even if larger requests are already waiting longer in line. FCFS is used as secondary order scheme in situations where multiple concurrent requests of the same quantity are waiting in line.
-* **Smallest Quantity First** (`SQF`) This policy tries to maximize "customer" throughput. Also this policy will fall back to an FCFS to resolve ambiguities. It will maximize the total number of requests being honored, whereas large requests may need to wait for a long time. For depletable resources, just imagine a resource that is constantly low on supply. When new supply becomes available, the resource could serve as many requesters as possible. Also, for regular resources this concept applies, e.g. in customer support, where customers require one or multiple mechanics, and the company decides to serve the least staffing-intense requests first.
-* **Weighted FCFS** (`WeightedFCSC`): Here the user can supply a weight `α` that is used to compute an ordering based on `α * time_since_insert / quantity`. This will progressively weigh the time since the request against request quantity. The policy will prefer smaller requests, but will ensure that also larger request are finally be honored.
-* **Random Order** (`RandomOrder`): This honor policy will honor requests in a random order. Sometimes real world processes lack a structured policy to resolve concurrent demand, so it may help understanding the current situation, before working out a better planning strategy.
+* **Strict first come, first serve** (`StrictFCFS`, default): Honors requests in order of appearance. A "big" request at the head of the queue blocks all later requests, even if these are small enough to be honored already. This is the default policy, as we assume it to be the most intuitive behavior in most situations.
+* **Relaxed first come, first serve** (`RelaxedFCFS`): Honors requests in order of appearance, but skips those which can not be honored at the moment. Hence, small requests may overtake larger ones that are waiting longer in line.
+* **Smallest quantity first** (`SQF`): Honors requests by increasing quantity. This policy maximizes the number of honored requests, whereas large requests may need to wait for a long time. An example is a customer support, where jobs require one or multiple mechanics, and the company decides to serve the least staffing-intense requests first.
+* **Weighted first come, first serve** (`WeightedFCFS`): Orders requests by `alpha * waiting time / quantity`, where the waiting time is measured in whole minutes. The policy prefers smaller requests, but ensures that larger requests are honored eventually. The impact of waiting time and quantity can be limited with the optional parameters `capTimeDiffAt` and `capQuantityAt`. The weight is configured with `WeightedFCFS(alpha = 0.4)`. Since it scales all requests equally, its actual value does not affect their order.
+* **Random order** (`RANDOM`): Honors requests in a random order. Sometimes real world processes lack a structured policy to resolve concurrent demand, so it may help to understand the current situation, before working out a better planning strategy.
 
-As of now, the user can not provide custom `RequestHonorPolicy` implementations. To realize more sophisticated resource request regimes, she must implement their business specific request mechanism separately.
+See [`HonorPolicy.kts`](https://github.com/holgerbrandl/kalasim/blob/master/src/test/kotlin/org/kalasim/examples/api/HonorPolicy.kts) for an example to compare the different policies.
 
+It is not possible to provide custom `RequestHonorPolicy` implementations. More sophisticated request regimes need to be implemented as part of the model.
 
-!!!important
+!!! important
 
-    [Priorities](#request-priority) always take precedence over the honor policy set for a resource. If a user sets a request priority, it will be respected first. That is, it does always try honoring by priority first, and only once all requests at the highest priority level are honored, it will climb down the ladder. Within a priority-level the selected honor policy is applied.
+    [Priorities](#request-priority) always take precedence over the honor policy of a resource. Requests with a higher priority are considered first. The honor policy defines the order of requests with the same priority.
 
-!!!note 
-    
-    A SQF policy could also be realized by using the negated quantity as request priority. However, for sake of clarity is recommended to use priorities to actually reflect business/domain needs, and use the provided SQL as baseline policy.
+!!! note
+
+    A smallest quantity first policy could also be realized by using the negated quantity as request priority. However, for sake of clarity it is recommended to use priorities to reflect actual business/domain needs, and to use the provided `SQF` as honor policy.
 
 
 ## Request Priority
@@ -192,159 +223,160 @@ As multiple components may request the same resource, it is important to priorit
 ```kotlin
 request(clerks, priority = IMPORTANT)
 
-// or equivalently using the dsl-request-builder syntax
-request(clerks withPriority IMPORTANT) 
+// or equivalently using the infix syntax
+request(clerks withPriority IMPORTANT)
 ```
 
-Irrespective of the used [honor policy](#request-honor-policies), kalasim will always honor requests on a resource sorted by priority.
+Irrespective of the used [honor policy](#request-honor-policies), requests with a higher priority are considered first.
 
-There are different predefined priorities which correspond to the following sort-levels
+The following priorities are predefined in `org.kalasim.Priority`
 
-* `LOWEST` (-20)
-* `LOW` (-10)
-* `NORMAL` (0, Default)
-* `IMPORTANT` (10)
-* `CRITICAL` (20)
+| Priority    | Value       |
+|-------------|-------------|
+| `LOWEST`    | -20         |
+| `LOW`       | -10         |
+| `NORMAL`    | 0 (default) |
+| `IMPORTANT` | 20          |
+| `CRITICAL`  | 30          |
 
-The user can also create more fine-grained priorities with `Priority(23)`
+More fine-grained priorities can be created with `Priority(23)`.
 
 ## Capacity Limit Modes
 
-It may happen that `request()` (regular resources), `take()` or `put()` (depletable resources) would fail because the request quantity exceeds a resource's `capacity`. A `CapacityLimitMode` can be configured to handle such situations gracefully:
+It may happen that the quantity of a `request()`, `take()` or `put()` exceeds the capacity of a resource, so that it could never be honored. The `capacityLimitMode` of a request defines how to handle such situations:
 
-1. `FAIL`- Fail with a `CapacityLimitException` if request size exceeds resource capacity. (Default)
-2. `SCHEDULE` - Schedule request even the current `capacity` won't ever honor the request, hoping for a later capacity increase.
-3. `CAP` - [Depletable resources](#depletable-resources) also support capping `put` requests at capacity level
+1. `FAIL` - Fail with a `CapacityLimitException`. This is the default.
+2. `SCHEDULE` - Queue the request anyway, hoping for a later capacity increase.
+3. `CAP` - Fill up the resource to its capacity, and discard the remaining quantity. This mode is supported for `put()` only.
 
-Resources can specify a default mode with `Resource(capacity=10,defaultLimitMode=CapacityLimitMode.SCHEDULE)
+```kotlin
+put(tank, quantity = 100, capacityLimitMode = CapacityLimitMode.CAP)
+```
+
+Claimable resources can also define a default mode for all their requests with `Resource(capacity = 10, defaultLimitMode = CapacityLimitMode.SCHEDULE)`.
+
+A `put()` that is smaller than the capacity but larger than the space left will simply wait until enough has been taken from the resource.
 
 ## Multiple resources
 
-It is also possible to request for more resources at once. To enable this functionality in a typed manner, we provide a small builder API containing  `withPriority`, `withQuantity`, and `andPriority`. In the following examples, we request 1 quantity from `clerks` **AND** 2 quantities from `assistance`.
+It is also possible to request several resources at once. To do so in a typed manner, there is a small builder API consisting of `withQuantity`, `withPriority`, and `andPriority`. The following request is honored once 10 units from `fireBrigade` **AND** 1 from `ambulance` **AND** 3 from `police` are available.
 
 ```kotlin
 request(
     fireBrigade withQuantity 10,
     ambulance withPriority IMPORTANT,
     police withQuantity 3 andPriority IMPORTANT
-) 
+) {
+    hold(2.hours, "rescue")
+}
 ```
 
-Another method to query from a pool of resources are group requests. These are simply achieved by grouping resources in a `List` before requesting from it using `oneOf=true`.
+If just one of multiple resources is needed, we can use `oneOf = true`. The following request is honored once 1 unit from `r1` **OR** 3 units from `r2` are available.
+
+```kotlin
+request(r1 withQuantity 1, r2 withQuantity 3, oneOf = true) {
+    // ...
+}
+```
+
+The resources can also be provided as a `List`.
 
 ```kotlin
 //{!api/ResourceGroups.kts!}
 ```
 
-Typical use cases are staff models, where certain colleagues have similar but not identical qualification. In case of the same qualification, a single resource with a `capacity` equal to the staff size, would be usually the better/correct solution.
+Typical use cases are staff models, where certain colleagues have similar but not identical qualification. In case of the same qualification, a single resource with a `capacity` equal to the staff size is usually the better solution.
 
 ## Resource Selection
-
-To request alternative resources, the user can set the parameter `request(r1, r2 withQuantity 3, oneOf=true)`, which will would result in requesting 1 quantity from `r1` **OR** 3 quantities from `r2`. With `oneOf=true`, we express to the simulation engine, that fulfilling one claim only is sufficient.
-
 
 <!--https://r-simmer.org/reference/select.html-->
 <!--Equivalent of simmer::select (See Ucar2019,p12) with multiple select policies-->
 
-To also enable more controlled resource selection scenarios, there is a special mechanism to select resources
-dynamically. With `selectResource()` a resource can be selected from a list of resources using a policy. There are several policies provided via `ResourceSelectionPolicy`:
+With `oneOf = true` a component will take whatever resource becomes available first. For more control, `selectResource()` selects a resource from a list of resources using a `ResourceSelectionPolicy`:
 
-* `ShortestQueue`: The resource with the shortest queue, i.e. the least busy resource is selected.
-* `RoundRobin`: Resources will be selected in a cyclical order.
-* `FirstAvailable`: The first available resource is selected.
-* `RandomAvailable`: An available resource is randomly selected.
-* `Random`: A resource is randomly selected.
+* `ShortestQueue`: The resource with the shortest queue of requesters is selected.
+* `RoundRobin`: Resources are selected in a cyclical order.
+* `FirstAvailable`: The first available resource is selected. If all resources are in use, the component waits for one to become available.
+* `RandomAvailable`: An available resource is selected randomly. An error is raised if all resources are in use.
+* `RandomOrder` (default): A resource is selected randomly, irrespective of its availability.
 
-The `RandomAvailable` and `FirstAvailable` policies check for resource availability i.e. whether the current capacity is sufficient to honor the requested quantity (defaulting to `1`). Resources that do not meet this requirement will not be considered for selection. When using these policies, an error will be raised if all resources are unavailable.
+The policies `FirstAvailable` and `RandomAvailable` consider a resource as available if it can provide the requested `quantity` (defaulting to `1`).
 
 !!! warning
 
-    With `selectResource`, a resource will be only selected. It won't actually [request](component.md#request) it.
+    Currently, `FirstAvailable` just works if a resource has _more_ than the requested quantity available. If the available quantity matches exactly, e.g. when requesting `1` from a resource with a capacity of `1`, the selection fails with a `NoSuchElementException`.
 
-Example
+`selectResource` just selects a resource. It won't actually [request](component.md#request) it.
 
 ```kotlin
 //{!api/ResourceSelection.kts!}
 ```
 
-An alternative more direct approach to achieve round-robin resource selection (e.g. for nested calls) could also be implemented ([example](https://github.com/holgerbrandl/kalasim/blob/master/src/test/kotlin/org/kalasim/examples/api/ResourceSelectionClassic.kts))
-with an iterator.
-
-<!--A simple round-robin selector could also be achieved with a simple iterator-->
-<!--```kotlin-->
-<!--val resources = List(3) { Resource() }-->
-<!--val resIter = resources.repeat().iterator()-->
-<!--//...-->
-<!--while(true) {-->
-<!--    request(resIter.next())-->
-<!--}-->
-<!--```-->
+Round-robin selection can also be [implemented](https://github.com/holgerbrandl/kalasim/blob/master/src/test/kotlin/org/kalasim/examples/api/ResourceSelectionClassic.kts) more directly with an iterator.
 
 ## Events
 
-Resources will log all changes with 2 event types
+Resources log their changes with 2 [event](events.md) types, both of which are located in the package `org.kalasim.analysis`.
 
 ### Resource Event
 
-Events of type `org.kalasim.ResourceEvent` will indicate changes as they occur. The following fields are included in each event
+A `ResourceEvent` indicates a change of a resource as it occurs. It includes the following fields
 
-* `requestId: Long` - A unique id, that allows to trace requests in time
 * `time: SimTime`
-* `curComponent: Component?`
-* `requester: SimulationEntity`
+* `type: ResourceEventType` - Either `REQUESTED`, `CLAIMED`, `RELEASED`, `PUT` or `TAKE`
+* `requestId: Long` - A unique id, that allows tracing requests over time
+* `requester: Component`
 * `resource: Resource`
-* `type: ResourceEventType` - Either `REQUESTED`, `CLAIMED`, `RELEASED`, `PUT` or `TAKE`.
-* `quantity: Double` 
+* `amount: Double` - The quantity of the request
+* `priority: Priority?`
+* `bumpedBy: Component?` - The component that caused the release of a [pre-emptive resource](#pre-emptive-resources)
+* `current: Component?` - The component that was current when the event was created
 
+In addition, it provides the state of the resource at the time of the event with `capacity`, `claimed`, `occupancy`, and the number of `requesters` and `claimers`.
 
 ### Resource Activity Event
 
-Events of type `org.kalasim.ResourceActivityEvent` will be logged at the end of a [scoped request](#request-scope) block. The following fields are included in each event
+A `ResourceActivityEvent` is logged at the end of a [request scope](#request-scope). It includes the following fields
 
 * `requested: SimTime`
 * `honored: SimTime`
 * `released: SimTime`
 * `requester: Component`
 * `resource: Resource`
-* `activity: String`
+* `activity: String?` - The `description` of the request
 * `quantity: Double`
 
 ## Activity Log
 
-Resources have a `activities` attribute that provides a history of [scoped requests](#request-scope) as a `List<ResourceActivityEvent>`
+The property `activities` of a resource provides a history of [scoped requests](#request-scope) as a `List<ResourceActivityEvent>`. It can be visualized with the extension function `display()`, which is provided by the [visualization](visualization.md) modules. The equivalent plot could also be created with `kravis`:
 
 ```kotlin
 r1.activities
-    .plot(y = { resource.name }, yend = { resource.name }, x = { start }, xend = { end }, color = { activity })
+    .plot(
+        y = { resource.name }, yend = { resource.name },
+        x = { honored }, xend = { released },
+        color = { activity }
+    )
     .geomSegment(size = 10.0)
     .yLabel("Resource")
 ```
 
 ![](resource_timeline.png)
 
-This visualization is also provided by a built-in `display()` extension for the activity log.
-
 There's also a [notebook](https://github.com/holgerbrandl/kalasim/blob/master/simulations/notebooks/ResourceTimeline.ipynb) with a complete example.
 
 ## Timeline
 
-The `timeline` attribute of a resource reports the progression of all its major metrics. The `timeline` provides a changelog of a resource in terms of:
+The property `timeline` of a resource reports the progression of its major metrics as a `List<ResourceTimelineSegment>`. It covers the entire lifespan of the resource as step functions per `ResourceMetric`:
 
-* `claimed` capacity
-* `capacity` of the resource
-* `availability` of the resource
-* `occupancy` of the resource
-* `# requesters` in the queue of the resource at a given time
-* `# claimers` claiming from the resource at a given time
+* `Capacity` - The capacity of the resource
+* `Claimed` - The claimed quantity
+* `Occupancy` - The claimed quantity divided by the capacity
+* `Requesters` - The number of components waiting for the resource
+* `Claimers` - The number of components claiming from the resource
+* `Availability` - The available quantity. Currently, this metric mistakenly reports the occupancy, so use the `availabilityTimeline` [monitor](#monitors) instead.
 
-For convenience also 2 inferrable attributes are also included:
-
-* `availability`
-* `occupancy`
-
-Technically, the `timeline` is a `List<ResourceTimelineSegment>` that covers the entire lifespan of the resource as step functions per metric.
-
-Example (from [example notebook](https://github.com/holgerbrandl/kalasim/blob/master/simulations/notebooks/ResourceTimeline.ipynb)) that illustrates how the `timeline` can be used to visualize some aspects of the resource utilization over time.
+The timeline can also be visualized with `display()`. To visualize selected metrics only, we can simply filter it. Example (from the [example notebook](https://github.com/holgerbrandl/kalasim/blob/master/simulations/notebooks/ResourceTimeline.ipynb)):
 
 ```kotlin
 r.timeline
@@ -356,62 +388,108 @@ r.timeline
 
 ![](timeline_example.png)
 
-This visualization is also provided by a built-in `display()` extension for the timeline attribute.
-
 ## Monitors
 
-Resources have a number of monitors:
+Resources have a number of [monitors](monitors.md):
 
-* claimers
-    * `queueLength`
-    * `lengthOfStay`
-* requesters
-    * `queueLength`
-    * `lengthOfStay`
+* `requesters` and `claimers`, each with
+    * `queueLengthTimeline`
+    * `lengthOfStayStatistics`
+* `capacityTimeline`
 * `claimedTimeline`
 * `availabilityTimeline`
-* `capacityTimeline`
-* `occupancyTimeline`  (= claimed quantity / capacity)
+* `occupancyTimeline`
+* `levelTimeline` (depletable resources only)
 
 By default, all monitors are enabled.
 
-With `r.printStatistics()` the key statistics of these all monitors are printed. E.g.
+The mean occupancy of a resource can be obtained with
+
+```kotlin
+r.occupancyTimeline.statistics().mean
+```
+
+If the capacity changes over time, it is recommended to weigh the occupancy by capacity:
+
+```kotlin
+r.claimedTimeline.statistics().mean!! / r.capacityTimeline.statistics().mean!!
+```
+
+While the capacity of a resource is `0`, its occupancy is not a finite number, so the first method does not provide a meaningful mean.
+
+A summary of the current state, including all requesters and claimers, is printed with `r.printSummary()`:
+
+```json
+{
+  "requestedBy": [
+    {
+      "component": "Customer.290",
+      "quantity": 1
+    },
+    {
+      "component": "Customer.291",
+      "quantity": 1
+    }
+  ],
+  "claimedQuantity": 3,
+  "creationTime": "1970-01-01T00:00:00Z",
+  "now": "1970-01-03T02:00:00Z",
+  "name": "clerks",
+  "claimedBy": [
+    {
+      "first": "Customer.287",
+      "second": null
+    },
+    {
+      "first": "Customer.288",
+      "second": null
+    },
+    {
+      "first": "Customer.289",
+      "second": null
+    }
+  ],
+  "capacity": 3
+}
+```
+
+The key statistics of all monitors are printed with `r.printStatistics()`. The following output was created by running a model with 3 clerks, a service time of 30 minutes, and a new customer arriving every 5 to 15 minutes:
 
 ```json
 {
   "availableQuantity": {
-    "duration": 3000,
+    "duration": "2d 2h",
     "min": 0,
     "max": 3,
-    "mean": 0.115,
-    "standard_deviation": 0.332
+    "mean": 0.125,
+    "standard_deviation": 0.377
   },
   "claimedQuantity": {
-    "duration": 3000,
+    "duration": "2d 2h",
     "min": 0,
     "max": 3,
-    "mean": 2.885,
-    "standard_deviation": 0.332
+    "mean": 2.875,
+    "standard_deviation": 0.377
   },
   "occupancy": {
-    "duration": 3000,
+    "duration": "2d 2h",
     "min": 0,
     "max": 1,
-    "mean": 0.962,
-    "standard_deviation": 0.111
+    "mean": 0.958,
+    "standard_deviation": 0.126
   },
   "name": "clerks",
   "requesterStats": {
     "queue_length": {
       "all": {
-        "duration": 3000,
+        "duration": "2d 2h",
         "min": 0,
         "max": 3,
         "mean": 0.564,
         "standard_deviation": 0.727
       },
       "excl_zeros": {
-        "duration": 1283.1906989415463,
+        "duration": "21h 23m 11.441936551s",
         "min": 1,
         "max": 3,
         "mean": 1.319,
@@ -421,137 +499,108 @@ With `r.printStatistics()` the key statistics of these all monitors are printed.
     "name": "requesters of clerks",
     "length_of_stay": {
       "all": {
-        "entries": 290,
-        "ninety_pct_quantile": 15.336764014133065,
-        "median": 6.97,
-        "mean": 5.771,
-        "ninetyfive_pct_quantile": 17.9504616361896,
-        "standard_deviation": 6.97
+        "entries": 289,
+        "median": 6.402,
+        "mean": 5.791,
+        "ninety_pct_quantile": 16.461,
+        "standard_deviation": 6.402,
+        "ninetyfive_pct_quantile": 18.345
       },
       "excl_zeros": {
         "entries": 205,
-        "ninety_pct_quantile": 17.074664209460025,
-        "median": 7.014,
+        "median": 6.196,
         "mean": 8.163,
-        "ninetyfive_pct_quantile": 19.28443602612993,
-        "standard_deviation": 7.014
+        "ninety_pct_quantile": 17.752,
+        "standard_deviation": 6.196,
+        "ninetyfive_pct_quantile": 19.747
       }
     },
-    "type": "QueueStatistics"
+    "type": "QueueStatisticsSnapshot",
+    "timestamp": "1970-01-03T02:00:00Z"
   },
   "type": "ResourceStatistics",
-  "timestamp": 3000,
+  "timestamp": "1970-01-03T02:00:00Z",
   "claimerStats": {
     "queue_length": {
       "all": {
-        "duration": 3000,
+        "duration": "2d 2h",
         "min": 0,
         "max": 3,
-        "mean": 2.885,
-        "standard_deviation": 0.332
+        "mean": 2.875,
+        "standard_deviation": 0.377
       },
       "excl_zeros": {
-        "duration": 3000,
+        "duration": "2d 1h 47m 43.461791980s",
         "min": 1,
         "max": 3,
-        "mean": 2.885,
-        "standard_deviation": 0.332
+        "mean": 2.887,
+        "standard_deviation": 0.329
       }
     },
     "name": "claimers of clerks",
     "length_of_stay": {
       "all": {
-        "entries": 287,
-        "ninety_pct_quantile": 30,
+        "entries": 286,
         "median": 0,
         "mean": 30,
-        "ninetyfive_pct_quantile": 30,
-        "standard_deviation": 0
+        "ninety_pct_quantile": 30,
+        "standard_deviation": 0,
+        "ninetyfive_pct_quantile": 30
       },
       "excl_zeros": {
-        "entries": 287,
-        "ninety_pct_quantile": 30,
+        "entries": 286,
         "median": 0,
         "mean": 30,
-        "ninetyfive_pct_quantile": 30,
-        "standard_deviation": 0
+        "ninety_pct_quantile": 30,
+        "standard_deviation": 0,
+        "ninetyfive_pct_quantile": 30
       }
     },
-    "type": "QueueStatistics"
+    "type": "QueueStatisticsSnapshot",
+    "timestamp": "1970-01-03T02:00:00Z"
   },
   "capacity": {
-    "duration": 3000,
+    "duration": "2d 2h",
     "min": 3,
     "max": 3,
     "mean": 3,
     "standard_deviation": 0
   }
 }
-
 ```
 
-With `println(r)` a summary of the contents of the queues can be printed. E.g.:
+!!! note
 
-```json
-{
-  "claimedQuantity": 3,
-  "requestingComponents": [
-    {
-      "component": "Customer.292",
-      "quantity": 1
-    },
-    {
-      "component": "Customer.291",
-      "quantity": 1
-    }
-  ],
-  "creationTime": 0,
-  "name": "clerks",
-  "claimedBy": [
-    {
-      "first": "Customer.288",
-      "second": null
-    },
-    {
-      "first": "Customer.289",
-      "second": null
-    },
-    {
-      "first": "Customer.290",
-      "second": null
-    }
-  ],
-  "capacity": 3
-}
-```
-
-Querying of the capacity, claimed quantity, available quantity and occupancy can be done with:
-`r.capacity`, `r.claimedQuantity`, `r.availableQuantity` and `r.occupancy`. All quantities are tracked by corresponding level monitors to provide statistics.
-
-If the capacity of a resource is constant, which is very common, the mean occupancy can be found with:
-
-    r.occupancyMonitor.statistics().mean
-
-When the capacity changes over time, it is recommended to use:
-
-    occupancy = r.claimedTimeline.statistics().mean / r.capacityTimeline.statistics().mean()
-
-to obtain the mean occupancy.
-
-Note that the occupancy is set to 0 if the capacity of the resource is <= 0.
+    In the printed length-of-stay statistics, the `median` mistakenly shows the standard deviation. See [monitors](monitors.md#histograms) for details.
 
 ## Pre-emptive Resources
 
 <!--see salabim change-log version 19.0.9  2019-10-08-->
 
-It is possible to specify that a resource is to be preemptive, by adding `preemptive = true` when the resource is created.
+A resource can be made preemptive, by adding `preemptive = true` when creating it.
+
+```kotlin
+val mechanic = Resource("mechanic", preemptive = true)
+```
 
 <!--todo learn from https://simpy.readthedocs.io/en/latest/topical_guides/resources.html#preemptiveresource-->
 
-If a component requests from a preemptive resource, it may bump component(s) that are claiming from the resource, provided these have a lower priority. If component is bumped, it releases the resource and is then activated, thus essentially stopping the current action (usually `hold` or `passivate`).
+If a component requests from a preemptive resource, it may bump components that are claiming from the resource, provided these have a strictly lower [priority](#request-priority). If a component is bumped, its claim is released and the component is activated. That is, its current interaction (usually `hold` or `passivate`) ends prematurely, and its process continues with the next statement.
 
-Therefore, a component claiming from a preemptive resource should check whether the component is bumped or still
-claiming at any point where they can be bumped. This can be done with the method `Component.isClaiming(resource)` which is `true` if the component is claiming from the resource, or the opposite (Component.isBumped) which is `true` is the component is not claiming from the resource.
+Therefore, a component claiming from a preemptive resource should check whether it was bumped at any point where this may happen. This can be done with `isBumped(resource)`, or its opposite `isClaiming(resource)`.
+
+```kotlin
+request(mechanic, priority = Priority.LOW)
+hold(30.minutes, "side job")
+
+if(isBumped(mechanic)) {
+    log("side job was interrupted by something more important")
+} else {
+    release(mechanic)
+}
+```
+
+It is not possible to request a preemptive resource together with other resources.
 
 Examples using preemptive resources
 

@@ -2,77 +2,80 @@
 
 ## Simple Queue Model
 
-Let's explore the expressiveness of `kalasim`s process description using a *traditional queuing* example, the [M/M/1](https://en.wikipedia.org/wiki/M/M/1_queue). This [Kendall's notation](https://en.wikipedia.org/wiki/Kendall%27s_notation) describes a single server - here a ATM - with exponentially distributed arrivals, exponential service time and an infinte queue.
+Let's explore the expressiveness of `kalasim`s process description using a *traditional queuing* example, the [M/M/1](https://en.wikipedia.org/wiki/M/M/1_queue). This [Kendall's notation](https://en.wikipedia.org/wiki/Kendall%27s_notation) describes a single server - here an ATM - with exponentially distributed inter-arrival times, exponential service times and an infinite queue.
 <!--see Ucar2019, 4.1 for more details-->
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Mm1_queue.svg/440px-Mm1_queue.svg.png)
 
 The basic parameters of the system are
 
-* λ - people arrival rate at the ATM
-* µ - money withdrawal rate
+* λ - the rate at which people arrive at the ATM
+* µ - the rate at which the ATM serves them
 
-If  λ/µ > 1, the queue is referred to as *unstable* since there are more arrivals than the ATM can handle. The queue will grow indefinitely.
+If λ/µ > 1, the queue is referred to as *unstable* since there are more arrivals than the ATM can handle. The queue will grow indefinitely.
 
+The ATM example is inspired by the `simmer` paper [Ucar et al. 2019](https://www.jstatsoft.org/article/view/v090i02).
 
-Let's start simply. First, we work out the basic model without much code reusability in mind.
-
-
-The ATM example is inspired from the `simmer` paper [Ucar et al. 2019](https://www.jstatsoft.org/article/view/v090i02).
-
-
+To get started, we load `kalasim` and its `kravis` module for visualization.
 
 ```kotlin
- val sim = createSimulation {
+@file:DependsOn("com.github.holgerbrandl:kalasim:1.3.6")
+@file:DependsOn("com.github.holgerbrandl:kalasim-kravis:1.3.6")
+```
+
+```kotlin
+import kotlinx.coroutines.*
+import kravis.*
+import org.jetbrains.kotlinx.dataframe.api.toDataFrame
+import org.kalasim.*
+import org.kalasim.misc.*
+import org.kalasim.plot.kravis.display
+import kotlin.time.Duration.Companion.minutes
+```
+
+Let's start simply, and work out the basic model without much code reusability in mind. Here, λ and µ are rates per minute. Since `exponential()` expects a mean and not a rate, we need to provide their inverse.
+
+```kotlin
+createSimulation {
     val lambda = 1.5
     val mu = 1.0
     val rho = lambda / mu
 
     println(
-        "rho is ${rho}. With rho>1 the system would be unstable, " +
-                "because there are more arrivals then the atm can serve."
+        "rho is ${rho}. With rho>1 the system is unstable, " +
+                "because there are more arrivals than the ATM can serve."
     )
 
     val atm = Resource("atm", 1)
 
     class Customer : Component() {
-        val ed = exponential(mu)
+        val ed = exponential(1 / mu).minutes
 
         override fun process() = sequence {
-
-            request(atm)
-
-            hold(ed.sample())
-            release(atm)
+            request(atm) {
+                hold(ed.sample())
+            }
         }
     }
 
-    ComponentGenerator(iat = exponential(lambda)) { Customer() }
+    ComponentGenerator(iat = exponential(1 / lambda).minutes) { Customer() }
 
-    run(2000)
+    run(2000.minutes)
 
     atm.occupancyTimeline.display()
-    atm.requesters.queueLengthMonitor.display()
-    atm.requesters.lengthOfStayMonitor.display()
+    atm.requesters.queueLengthTimeline.display()
+    atm.requesters.lengthOfStayStatistics.display()
 
-    println("\nqueue statistics: ${atm.requesters.lengthOfStayMonitor.statistics()}")
+    println("mean waiting time: ${atm.requesters.lengthOfStayStatistics.statistics().mean}")
 }
-
 ```
 
-    rho is 1.5. With rho>1 the system would be unstable, because there are more arrivals then the atm can serve.
+```
+rho is 1.5. With rho>1 the system is unstable, because there are more arrivals than the ATM can serve.
+mean waiting time: 339.56684787394266
+```
 
-    
-    queue statistics: {
-      "entries": 1312,
-      "median": 3.268,
-      "mean": 2.061,
-      "ninety_pct_quantile": 6.321,
-      "standard_deviation": 3.268,
-      "ninetyfive_pct_quantile": 9.091
-    }
-
-
+On average, customers had to wait for more than 5 hours, and it would become worse the longer we simulate.
 
 ## Simple WhatIf
 
@@ -80,18 +83,13 @@ To explore the impact of `lambda` and `mu` on these statistics, we rework the ex
 
 
 ```kotlin
-class AtmCustomer(
-    val mu: Double,
-    val atm: Resource,
-    koin: Koin = DependencyContext.get()
-) : Component(koin = koin) {
-    val ed = exponential(mu)
+class AtmCustomer(val mu: Double, val atm: Resource) : Component() {
+    val ed = exponential(1 / mu).minutes
 
     override fun process() = sequence {
-        request(atm)
-
-        hold(ed.sample())
-        release(atm)
+        request(atm) {
+            hold(ed.sample())
+        }
     }
 }
 
@@ -99,8 +97,8 @@ class AtmQueue(val lambda: Double, val mu: Double) : Environment() {
     val atm = dependency { Resource("atm", 1) }
 
     init {
-        ComponentGenerator(iat = exponential(lambda)) {
-            AtmCustomer(mu, atm, koin = getKoin())
+        ComponentGenerator(iat = exponential(1 / lambda).minutes) {
+            AtmCustomer(mu, atm)
         }
     }
 }
@@ -110,88 +108,80 @@ Then, we evaluate a parameter grid.
 
 
 ```kotlin
-   // build parameter grid
+// build parameter grid
 val lambdas = (1..20).map { 0.25 }.cumSum()
 val mus = (1..20).map { 0.25 }.cumSum()
 
-// run 100x times
+// run a simulation for each of the 400 combinations
 val atms = cartesianProduct(lambdas, mus).map { (lambda, mu) ->
-    AtmQueue(lambda, mu).apply { run(100) }
-}
+    AtmQueue(lambda, mu).apply { run(100.minutes) }
+}.toList()
 ```
 
-We now extract the ATM parameters along with he mean queue length of each ATM instance into a data-frame.
+We now extract the ATM parameters along with the mean queue length of each ATM instance into a data frame.
 
 
 ```kotlin
-atms.map {
-    it to it.get<Resource>().statistics.requesters.lengthStats.mean!!.roundAny(2)
-}.toList()
-    .asDataFrame()
-    .unfold<AtmQueue>("first", listOf("mu", "lambda"), keep=false)
-    .rename("second" to "mean_queue_length")
+data class QueueStats(val lambda: Double, val mu: Double, val meanQueueLength: Double)
 
+fun AtmQueue.queueStats() =
+    QueueStats(lambda, mu, atm.requesters.queueLengthTimeline.statistics().mean!!.roundAny(2))
+
+atms.map { it.queueStats() }.toDataFrame()
 ```
 
+The first rows of this table are
 
-
-
-<html><body><table><tr><th style="text-align:left">mean_queue_length</th><th style="text-align:left">lambda</th><th style="text-align:left">mu</th></tr><tr><td style="text-align:left" title="8.25">8.25</td><td style="text-align:left" title="0.25">0.25</td><td style="text-align:left" title="0.25">0.25</td></tr><tr><td style="text-align:left" title="113.83">113.83</td><td style="text-align:left" title="0.25">0.25</td><td style="text-align:left" title="0.5">0.5</td></tr><tr><td style="text-align:left" title="149.73">149.73</td><td style="text-align:left" title="0.25">0.25</td><td style="text-align:left" title="0.75">0.75</td></tr><tr><td style="text-align:left" title="172.69">172.69</td><td style="text-align:left" title="0.25">0.25</td><td style="text-align:left" title="1.0">1.0</td></tr><tr><td style="text-align:left" title="178.59">178.59</td><td style="text-align:left" title="0.25">0.25</td><td style="text-align:left" title="1.25">1.25</td></tr><tr><td style="text-align:left" title="206.61">206.61</td><td style="text-align:left" title="0.25">0.25</td><td style="text-align:left" title="1.5">1.5</td></tr><tr><td style="text-align:left" title="188.26">188.26</td><td style="text-align:left" title="0.25">0.25</td><td style="text-align:left" title="1.75">1.75</td></tr><tr><td style="text-align:left" title="205.89">205.89</td><td style="text-align:left" title="0.25">0.25</td><td style="text-align:left" title="2.0">2.0</td></tr><tr><td style="text-align:left" title="209.68">209.68</td><td style="text-align:left" title="0.25">0.25</td><td style="text-align:left" title="2.25">2.25</td></tr><tr><td style="text-align:left" title="210.42">210.42</td><td style="text-align:left" title="0.25">0.25</td><td style="text-align:left" title="2.5">2.5</td></tr></table><p>... with 390 more rows. Shape: 400 x 3. 
-</p></body></html>
-
-
+| lambda | mu | meanQueueLength |
+|---|---|---|
+| 0.25 | 0.25 | 4.68 |
+| 0.25 | 0.5 | 0.31 |
+| 0.25 | 0.75 | 0.13 |
+| 0.25 | 1.0 | 0.05 |
+| 0.25 | 1.25 | 0.02 |
 
 ## Parallel WhatIf
 
-Very often, simulation models are complex, so running different simulations in parellel allows to minimize overall execution time
+Very often, simulation models are complex, so running different simulations in parallel helps to minimize the overall execution time.
 
-First, we build a number of sims (as `Sequence`) and work them out in parallel using kotlin coroutines.
+First, we build a number of simulations and then run them in parallel using Kotlin coroutines.
 
 
 ```kotlin
-val atms = cartesianProduct(lambdas, mus).asIterable().map { (lambda, mu) ->
+val parallelAtms = cartesianProduct(lambdas, mus).map { (lambda, mu) ->
     // instantiate sequentially to simplify dependency injection
     AtmQueue(lambda, mu)
 }.toList()
 
-// define parallelization helper to run in parallel
-// https://stackoverflow.com/questions/34697828/parallel-operations|-on-kotlin-collections
+// define parallelization helper
 fun <A, B> Iterable<A>.pmap(f: suspend (A) -> B): List<B> = runBlocking {
-    map { async(newFixedThreadPoolContext(4, "")) { f(it) } }.map { it.await() }
+    map { async(Dispatchers.Default) { f(it) } }.awaitAll()
 }
 
 // simulate in parallel
-atms.pmap {
-    it.run(100)
-}.forEach{} // supppress the output
+parallelAtms.pmap { it.run(100.minutes) }
 ```
 
 Something really cool has just happened. We have run as many simulations in parallel as there are cores on this computer.
 
-Next, we can summarize our findings by visualizing the results in usin a heatmap.
+Next, we can summarize our findings by visualizing the results in a heatmap.
 
 
 ```kotlin
 // extract stats and visualize
-val meanQLength = atms.map { it to it.get<Resource>().statistics.requesters.lengthStats.mean!! }
-
-meanQLength.plot(x = { first.lambda }, y = { first.mu }, fill = { second })
+parallelAtms.map { it.queueStats() }
+    .plot(x = { lambda }, y = { mu }, fill = { meanQueueLength })
     .geomTile()
-    .title("Mean ATM Queue Length vs Labmda and Mu")
-    .xLabel("Labmda").yLabel("Mu")
+    .title("Mean ATM Queue Length vs Lambda and Mu")
+    .xLabel("Lambda").yLabel("Mu")
 ```
 
-
-
-
-    
 ![jpeg](atm_queue_files/atm_queue_14_0.jpg)
-    
 
-
+As expected, long queues form if the arrival rate exceeds the service rate, which is the area below the diagonal.
 
 ## Conclusion
 
-In this example we have explored a simple simulation model. In in fact we have not built just a single model, but instead we have modelled a range of ATMs with differeing settings to better understand the dynamics of the process at hand.
+In this example we have explored a simple simulation model. In fact, we have not built just a single model, but instead we have modelled a range of ATMs with different settings to better understand the dynamics of the process at hand.
 
-For complete sources, also see the jupyter [notebook](https://nbviewer.org/github/holgerbrandl/kalasim/blob/master/docs/userguide/docs/examples/atm_queue.ipynb) or plain [kotlin sources](https://github.com/holgerbrandl/kalasim/blob/master/src/test/kotlin/org/kalasim/examples/atm/Atm.kt). Feel welcome to [get in touch](../index.md#support) for support, suggestions, and questions.
+For complete sources, also see the plain [Kotlin sources](https://github.com/holgerbrandl/kalasim/blob/master/modules/notebook/src/test/kotlin/org/kalasim/examples/atm/Atm.kt). An older version of this example is available as jupyter [notebook](https://nbviewer.org/github/holgerbrandl/kalasim/blob/master/docs/userguide/docs/examples/atm_queue.ipynb). Feel welcome to [get in touch](../index.md#support) for support, suggestions, and questions.

@@ -37,7 +37,7 @@ class Clerk : Component() {
 
             val customer = waitingLine.poll()
 
-            hold(32.minutes) // bearbeitungszeit
+            hold(32.minutes) // service time
             customer.activate()
         }
     }
