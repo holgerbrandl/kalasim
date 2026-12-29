@@ -87,41 +87,51 @@ class DecisionMaker(
     }
 }
 
-fun main(args: Array<String>) {
-    val launch = WorkerRun.open("org.kalasim.explore.examples.MainKt", args)
-    val state = WorkloadState()
-    val probe = launch.setting("EXPLORATION_PROBE_MS").toLong()
-    require(probe in 0..60_000)
-    val cycles = launch.setting("EXPLORATION_CYCLES").toInt()
-    require(cycles in 1..2)
-    lateinit var runtime: ExplorationRuntime
-    lateinit var controller: DecisionMaker
-    val simulation = createSimulation {
-        runtime = enableExploration(launch.backend)
-        Workload(state)
-        controller = DecisionMaker(state, probe, cycles)
-    }
-    val expectedEnd = simulation.now + 40.minutes + 30.seconds
-    runtime.run(40.minutes + 30.seconds) {
-        check(simulation.now == expectedEnd) { "Main simulation stopped at the wrong time" }
-        check(controller.decisions == cycles) { "Expected $cycles successful exploration cycles" }
-        val referenceRng = Random(42)
-        val expectedArrivals = (1..40).sumOf { 1 + referenceRng.nextInt(5) }
-        check(state.arrived == expectedArrivals) { "Main RNG trajectory diverged from uninterrupted reference" }
-        mapOf("decisions" to controller.decisions, "metrics" to state.metrics())
+/** Worker entry point for CRaC execution and deterministic replay. */
+object AdaptiveCapacityPlanning {
+    @JvmStatic
+    fun main(args: Array<String>) {
+        val launch = WorkerRun.open(AdaptiveCapacityPlanning::class.java.name, args)
+        val state = WorkloadState()
+        val probe = launch.setting("EXPLORATION_PROBE_MS").toLong()
+        require(probe in 0..60_000)
+        val cycles = launch.setting("EXPLORATION_CYCLES").toInt()
+        require(cycles in 1..2)
+        lateinit var runtime: ExplorationRuntime
+        lateinit var controller: DecisionMaker
+        val simulation = createSimulation {
+            runtime = enableExploration(launch.backend)
+            Workload(state)
+            controller = DecisionMaker(state, probe, cycles)
+        }
+        val expectedEnd = simulation.now + 40.minutes + 30.seconds
+        runtime.run(40.minutes + 30.seconds) {
+            check(simulation.now == expectedEnd) { "Main simulation stopped at the wrong time" }
+            check(controller.decisions == cycles) { "Expected $cycles successful exploration cycles" }
+            val referenceRng = Random(42)
+            val expectedArrivals = (1..40).sumOf { 1 + referenceRng.nextInt(5) }
+            check(state.arrived == expectedArrivals) { "Main RNG trajectory diverged from uninterrupted reference" }
+            mapOf("decisions" to controller.decisions, "metrics" to state.metrics())
+        }
     }
 }
 
-object QueueDemoLauncher {
-    @JvmStatic fun main(args: Array<String>) {
-        val home = args.getOrNull(0) ?: System.getenv("CRAC_JAVA_HOME") ?: error("Set CRAC_JAVA_HOME")
-        val base = Path.of(args.getOrNull(2) ?: "${System.getProperty("user.home")}/kalasim-explore-runs").toAbsolutePath()
-        java.nio.file.Files.createDirectories(base)
-        val run = java.nio.file.Files.createTempDirectory(base, "queue-")
-        Launcher(Path.of(home).toAbsolutePath().resolve("bin/java"), System.getProperty("java.class.path"),
-            run, args.getOrNull(1)?.toInt() ?: 4,
-            workerMainClass = "org.kalasim.explore.examples.MainKt",
-            modelSettings = mapOf("EXPLORATION_PROBE_MS" to "0", "EXPLORATION_CYCLES" to "1")
-                .mapValues { (key, default) -> System.getenv(key) ?: default }).run()
+/** IDE shortcut; delegates all orchestration to the shared launcher. */
+object AdaptiveCapacityPlanningLauncher {
+    @JvmStatic
+    fun main(args: Array<String>) {
+        ExploreLauncher.launch(
+            workerMainClass = AdaptiveCapacityPlanning::class,
+            parallelism = 4,
+            modelSettings = mapOf(
+                "EXPLORATION_CYCLES" to (System.getenv("EXPLORATION_CYCLES") ?: "1"),
+                "EXPLORATION_PROBE_MS" to (System.getenv("EXPLORATION_PROBE_MS") ?: "0")
+            ),
+            runsDirectory = Path.of(
+                System.getProperty("user.home"),
+                "kalasim-capacity-runs"
+            ),
+            prefix = "capacity-"
+        )
     }
 }

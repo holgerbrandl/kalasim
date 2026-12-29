@@ -268,32 +268,66 @@ fun main(args: Array<String>) {
 
 ### Experiment launcher
 
-On Linux or WSL, start a separate launcher on an ordinary JDK, rather than directly running the worker's `main()`. The launcher uses a compatible Azul CRaC JDK for its workers, manages their lifecycle and returns the final committed simulation summary.
+On Linux or WSL2, start the shared launcher `org.kalasim.explore.crac.ExploreLauncher` rather than running the worker's `main()` directly. The launcher can run on a standard Java 25 JDK; it starts separate Warp-enabled worker JVMs, manages their lifecycle and writes the final committed summary. No application-specific launcher class is required.
 
-```kotlin
-import org.kalasim.explore.crac.Launcher
-import java.nio.file.Files
-import java.nio.file.Path
+For a custom worker on the module's test classpath, run:
 
-object ExperimentLauncher {
-    @JvmStatic
-    fun main(args: Array<String>) {
-        val java = Path.of(args[0]).resolve("bin/java").toAbsolutePath()
-        val runDir = Files.createTempDirectory("kalasim-explore-")
-        val summary = Launcher(
-            java = java,
-            classpath = System.getProperty("java.class.path"),
-            runDir = runDir,
-            parallelism = 4,
-            workerMainClass = "example.MyModelKt",
-            modelSettings = mapOf("demandSeed" to "42")
-        ).run()
-        println(summary)
-    }
-}
+```bash
+./gradlew :modules:explore:runExplore \
+  --args='--worker example.MyModelKt --setting demandSeed=42 --parallelism 4'
 ```
 
-The launcher passes the initial worker's event-file path and records explicit `modelSettings` in the journal. The worker must actually consume these settings when initializing its model; recording a seed is not sufficient if the model ignores it.
+The same options work in an IntelliJ Application configuration or with `java -cp <model-and-library-classpath> org.kalasim.explore.crac.ExploreLauncher ...`. In a different application module use that application's runtime classpath. The library's programmatic `Launcher` remains available for applications requiring custom JVM arguments or supervisor limits.
+
+| Launcher argument | Meaning |
+| --- | --- |
+| `--worker` | Required fully qualified worker main class (a top-level `main` in `MyModel.kt` becomes `MyModelKt`). |
+| `--jdk` | Optional Linux Warp-capable JDK home or `bin/java` executable. |
+| `--parallelism` | Maximum concurrent worker segments; default 4. |
+| `--runs-dir` | Parent directory for fresh run directories; default `~/kalasim-explore-runs`. |
+| `--prefix` | Run directory prefix; default `run-`. |
+| `--setting NAME=VALUE` | Explicit model setting to record; repeat for additional settings. |
+| `--env-setting NAME=DEFAULT` | Record a named environment variable, or the supplied default if it is absent. Repeat as needed. An explicit `--setting` wins. |
+
+Use `--help` to display the command-line options. The launcher resolves settings before it writes the journal, passes the initial worker's event-file path, and prints the actual run directory and worker JDK. The worker must consume those settings through `WorkerRun`; recording a seed is not sufficient if the model ignores it. The launcher deliberately does not capture the entire environment.
+
+#### Install and select a Warp-capable JDK
+
+The project targets Java 25. Install a Linux Azul Zulu **CRaC** JDK (not the ordinary Zulu JDK or a Windows build) with Warp support. See [Azul's CRaC setup instructions](https://docs.azul.com/crac/usage/running-crac.html), [engine overview](https://docs.azul.com/crac/usage/crac-engines), and [engine options](https://docs.azul.com/crac/usage/vm-options). Warp does not require the extra privileges of CRIU.
+
+For Windows, use a WSL2 distribution such as Ubuntu. Check `wsl --list --verbose` in PowerShell; install a distribution with `wsl --install -d Ubuntu` if needed. Inside WSL, download the Linux archive matching your CPU architecture from [Azul's download site](https://www.azul.com/downloads/), select a CRaC build, and extract it, for example to `~/jdks`, `~/.jdks` or `/opt/jdks`. Use the real extracted path below (the path is illustrative):
+
+```bash
+export CRAC_JAVA_HOME=/opt/jdks/zulu25-crac-linux_x64
+"$CRAC_JAVA_HOME/bin/java" -version
+"$CRAC_JAVA_HOME/bin/java" -XX:CRaCEngine=warp -XX:CRaCEngineOptions=help
+```
+
+The engine help should report Warp and list `keep_running`, `checkpoint_exit_code` and `direct_map`. A successful help probe is a capability check, not a proof that a particular model's open resources are checkpointable. The examples require repeated checkpoints after restore and independent parallel restores.
+
+If `--jdk` is omitted, the launcher first honors `CRAC_JAVA_HOME`. If neither is configured, it tests the controller's `java.home`, `JAVA_HOME`, `java` binaries on `PATH`, and common Linux JDK locations (`/opt/jdks`, `/usr/lib/jvm`, `~/.jdks`, `~/jdks`, SDKMAN, Gradle's provisioned JDKs, `/opt/azul`, `/opt/java` and direct JDK installations under `/opt`). It selects the first suitable Java 25+ runtime in that order, after deduplicating paths and probing actual Warp options. It does not choose the newest installation by version number. A configured but invalid JDK fails explicitly rather than silently selecting a different one; use `--jdk` to resolve ambiguity. For custom locations set `CRAC_JAVA_HOME` or pass `--jdk`.
+
+#### IntelliJ IDEA: Windows project, Linux WSL worker
+
+IntelliJ's WSL run target allows compiling a Windows-hosted project with a normal JDK while executing the controller and workers inside WSL. Alternatively, open the repository directly from the WSL filesystem. See the [JetBrains WSL guide](https://www.jetbrains.com/help/idea/how-to-use-wsl-development-environment-in-product.html) and [run targets documentation](https://www.jetbrains.com/help/idea/run-targets.html).
+
+1. Import the Gradle project. In **Project Structure → SDKs** and **Settings → Build, Execution, Deployment → Build Tools → Gradle**, configure a regular JDK 25 for the project/Gradle build. Keep the Gradle JDK separate from the CRaC worker runtime if build tooling is incompatible with the CRaC JDK.
+2. In **Run → Edit Configurations**, add an **Application** configuration. For a Windows-hosted project, choose **Run on → New targets → WSL**, select your distribution, and configure its Java runtime using the Linux path to the installed Azul CRaC JDK (or a standard Linux JDK 25 if the worker JDK will be discovered separately). For a WSL-hosted project, select the corresponding Linux JDK directly. Do not select a Windows JDK for a Linux target.
+3. Set the main class to `org.kalasim.explore.crac.ExploreLauncher` and select the `modules:explore` **test** classpath for bundled examples (the exact module display name depends on IntelliJ's Gradle import). For your own model, select its runtime classpath. Set the working directory to the project root on the target.
+4. For the parcel-hub example, enter the following in **Program arguments**. Adapt the Linux paths and omit `--jdk` if auto-detection finds your installation. `--env-setting` records the effective repair duration in the journal even when no environment variable is set.
+
+    ```text
+    --worker org.kalasim.explore.examples.parcels.CounterfactualParcelHubKt
+    --env-setting PARCEL_HUB_REPAIR_MINUTES=10
+    --parallelism 4
+    --runs-dir /home/user/kalasim-explore-runs
+    --prefix parcel-hub-
+    ```
+
+5. Leave CRaC-specific **VM options** empty: the launcher sets the correct checkpoint and restore flags for each worker. In **Shorten command line**, prefer `none` where the platform permits it, so `java.class.path` contains the real application paths. The launcher's child processes must be able to access those files using Linux paths. If IDE staging or classpath mapping is unreliable, run the Gradle task from the WSL terminal using a checkout on the Linux filesystem.
+6. Use **Run** (Shift+F10) to execute the experiment. Keep the generated `journal.json` and segment records. For normal source debugging, create a second Application configuration for deterministic replay (see below). In **Settings → Build Tools → Gradle → Build and run using**, select **IntelliJ IDEA** if Gradle delegation prevents a normal Application debugger from attaching.
+
+Store checkpoints and run directories on the native WSL filesystem, not `/mnt/c`, for predictable Linux file semantics and performance. If IntelliJ stages many dependencies under `/tmp`, monitor its available space. Do not remove staging files during an active run or while planning to restore a native image. Do not inject a JDWP agent into the checkpointed workers; replay uses the standard JVM debugger instead.
 
 ```mermaid
 flowchart LR
@@ -369,7 +403,62 @@ Internally, the CRaC backend publishes an `EXPLORE` event immediately before `Co
 
 The prototype uses Warp with `-XX:CRaCEngine=warp`, checkpoint options `keep_running=false,checkpoint_exit_code=42` and restore option `direct_map=false`. Checkpoint-specific options are not passed during restoration. Image files must remain available for the independent restores. See the [Azul CRaC documentation](https://docs.azul.com/crac/) for platform and resource requirements.
 
+### Read execution segments at the API boundary
+
+A segment is a physical worker execution, not a Kalasim component and not necessarily an entire logical branch. It starts at the model entry point or at a restored `explore()` call; it ends at the next checkpoint, the return of a speculative lambda, or root completion. The original component's stack and all other component continuations are captured together. The labels S1, S2, etc. below are illustrative IDs; the journal provides the actual IDs. Solid arrows denote checkpoint ancestry, dotted arrows denote result dependencies.
+
+#### Example 1: a single `explore()`
+
+```kotlin
+// Within one component's process sequence; evaluate() is model-specific.
+hold(10.minutes)
+val results = explore(listOf("A", "B")) { alternative ->
+    applyAlternative(alternative)
+    hold(5.minutes)
+    evaluate()
+}
+commit(results.minBy { it.result }.alternative)
+hold(10.minutes)
+```
+
+```mermaid
+flowchart TD
+    S1["S1: root initialization and hold; ends at explore() at t=10"]
+    S2["S2: A lambda entry at t=10; return KPI at t=15"]
+    S3["S3: B lambda entry at t=10; return KPI at t=15"]
+    S4["S4: explore() returns at t=10; commit; continue to root completion"]
+    S1 -->|EVALUATE index 0| S2
+    S1 -->|EVALUATE index 1| S3
+    S1 -->|RESUME| S4
+    S2 -.->|KPI A| S4
+    S3 -.->|KPI B| S4
+```
+
+The parent is not waiting at t=15: its clock is still t=10 when it receives the results. Replaying `first` targets S1; replaying S2 enters only alternative A; replaying `root` reconstructs S1 then S4 and skips both lambdas. The exact segment ID of S4 can also be selected numerically.
+
 ### Nested exploration and result collection
+
+The following model fragment illustrates a nested fork, with a second decision only within alternative A:
+
+```kotlin
+val results = explore(listOf("A", "B")) { choice ->
+    applyAlternative(choice)
+    if (choice == "A") {
+        val nested = explore(listOf("A0", "A1")) { scenario ->
+            applyScenario(scenario)
+            hold(5.minutes)
+            score()
+        }
+        nested.minOf { it.result }
+    } else {
+        hold(5.minutes)
+        score()
+    }
+}
+commit(results.minBy { it.result }.alternative)
+```
+
+A's continuation returns its aggregate result only after the nested outcomes have been collected; the code after the outer `explore()` is executed only by the resumed root.
 
 A speculative lambda may itself call `explore()`. For example, an outer staffing alternative can run for 15 minutes, explore several dispatch policies from its new state, choose a policy from those results, continue its own simulated future, and finally return an outer evaluation. The original root will still resume at the outer decision point.
 
@@ -394,6 +483,63 @@ A **segment** is one OS process execution, ending at a checkpoint, branch result
 The supervisor maintains a frame for each outstanding exploration and associates results with the frame and alternative index. Once all required results arrive, it orders them by index and schedules a parent restore. A checkpointing worker releases its execution slot before children are scheduled; no worker waits for its own children. This permits bounded parallelism across the entire tree, including nested exploration with parallelism one.
 
 For a complete successful run with F exploration calls across the tree and k_i alternatives at call i, the number of segments is `1 + sum(k_i + 1)` over those calls. Each call creates one checkpoint and requires k_i evaluation restores plus one parent restore. Nested decisions can therefore grow the total work rapidly. Checkpoint cost, image size, restore latency, actual DES runtime and available memory all matter. The prototype bounds worker concurrency, nesting depth, segment count and per-worker runtime; it does not automatically prune candidates or choose an optimal computational budget.
+
+### Several `explore()` calls in different component processes
+
+Exploration belongs to the whole running environment, not to an isolated component. A process definition is not an OS process, and the Kalasim scheduler determines which component reaches the next fork. Consider two independently scheduled controllers, with model-specific configuration and evaluation functions:
+
+```kotlin
+class ControllerA : Component() {
+    override fun process() = sequence {
+        hold(10.minutes)
+        val a = explore(listOf("A1", "A2")) { candidate ->
+            applyA(candidate)
+            hold(2.minutes)
+            scoreA()
+        }
+        commitA(a.minBy { it.result }.alternative)
+    }
+}
+
+class ControllerB : Component() {
+    override fun process() = sequence {
+        hold(20.minutes)
+        val b = explore(listOf("B1", "B2")) { candidate ->
+            applyB(candidate)
+            hold(3.minutes)
+            scoreB()
+        }
+        commitB(b.minBy { it.result }.alternative)
+    }
+}
+```
+
+Here A's speculative horizons end at minute 12, before B is scheduled to explore at minute 20. Both controllers share the same environment. The two forks are sequential on the committed path, even though their callers are different components.
+
+```mermaid
+flowchart TD
+    S1["S1: root reaches ControllerA.explore() at t=10"]
+    S2["S2: A1 lambda t=10 to 12; RESULT"]
+    S3["S3: A2 lambda t=10 to 12; RESULT"]
+    S4["S4: A explore returns at t=10; commit A; B reaches explore at t=20"]
+    S5["S5: B1 lambda t=20 to 23; RESULT"]
+    S6["S6: B2 lambda t=20 to 23; RESULT"]
+    S7["S7: B explore returns at t=20; commit B; root COMPLETE"]
+    S1 -->|EVALUATE A1| S2
+    S1 -->|EVALUATE A2| S3
+    S1 -->|RESUME A| S4
+    S2 -.-> S4
+    S3 -.-> S4
+    S4 -->|EVALUATE B1| S5
+    S4 -->|EVALUATE B2| S6
+    S4 -->|RESUME B| S7
+    S5 -.-> S7
+    S6 -.-> S7
+```
+
+`root` reconstructs S1 → S4 → S7 in one standard JVM, injecting both sets of results. To debug B1, select S5: replay follows S1 → S4 → S5, substituting A's results and executing B1. None of A's speculative branches or B2 is recomputed.
+
+If A instead simulates far enough into the future to reach B's decision event, B's `explore()` runs **inside A's speculative future** and creates a nested fork there. A separate B decision may still occur later on the committed trajectory. The global scheduler, not component identity or source-code nesting, determines the actual segment tree. Two decisions scheduled for the same simulation time are still processed in the scheduler's event order, not as concurrent scheduler calls. Control horizons and event ordering when designing such controllers to avoid unintended recursive exploration and excessive segment growth.
 
 ## 7. Execution journal and deterministic replay
 
@@ -435,38 +581,103 @@ flowchart LR
 
 The benefit is ordinary source-level debugging of short-lived speculative workers without attaching a debugger to a restored JVM. JDWP-based debugging directly across native checkpoints has proven problematic in the tested Warp configuration. Replay avoids that dependency, although it reconstructs logical simulation state rather than restoring identical native memory.
 
-### Debug a segment in IntelliJ
+### Choose a replay target
 
-For the bundled production example, create a normal **Application** run configuration with main class `org.kalasim.explore.examples.ProductionDemoKt`, the test classpath of `modules:explore`, a standard Java 25 JDK and no program arguments. Use the following VM options with the path to your run:
+The target is a **physical execution segment**, except that `root` is a convenient alias for the completed committed trajectory. Use the same `kalasim.replay.segment` property for all three modes:
 
-```text
--Dkalasim.exploration.backend=replay
--Dkalasim.replay.journal=/path/to/production-run/journal.json
--Dkalasim.replay.segment=7
+| Value | Reconstructed execution | Where replay stops |
+| --- | --- | --- |
+| `first` (or `1`) | Start the initial model from scratch; no exploration results are substituted. | At its first checkpoint (or root completion if it never explores). |
+| `root` | Start the model from scratch and follow only its committed `RESUME` ancestry, injecting recorded results at every encountered exploration. | At final root completion. |
+| Positive integer, e.g. `10` | Follow the recorded ancestry into that exact segment, entering `EVALUATE` branches and substituting `RESUME` results as required. | At the selected segment's next checkpoint, branch result or root completion. |
+
+`root` scans the journal's segment records for the unique `COMPLETE` event and verifies that the checkpoint ancestry never enters an `EVALUATE` branch. It does not assume the highest numbered segment is the root. This works with existing journals and does not change the journal format. An incomplete run may have no `COMPLETE` record; use `first` or an existing numeric segment to investigate it instead. In particular, replaying segment 1 does **not** reach code after its first `explore()` call, while `root` does.
+
+### Debug an experiment in IntelliJ, step by step
+
+1. Run the desired experiment with `ExploreLauncher`. Copy the printed run directory. The run must contain `journal.json` and the relevant `segment-N/replay.json` files. For `root` retain all the segment records so the completed root can be found. `images/`, `event.json`, `instruction.json` and `results.json` are not needed by replay itself.
+2. Create a separate **Application** configuration in **Run → Edit Configurations**. Use the **worker** class from `journal.json`, not `ExploreLauncher`. For the parcel-hub example this is `org.kalasim.explore.examples.parcels.CounterfactualParcelHubKt`; for production it is `org.kalasim.explore.examples.ProductionDemoKt`. Select the test classpath of `modules:explore` for these examples, a regular Java 25 JDK, and leave **Program arguments** empty. No Warp JVM arguments, `CRAC_JAVA_HOME` or remote JDWP attachment are required.
+3. Select a JVM that can read the journal's path. Run locally on Windows with a Windows-accessible copy of the journal and all `segment-N/replay.json` files (preserving directory names), or select the WSL target and a Linux JDK to read the original Linux path. For example, enter these **VM options** for a WSL replay:
+
+    ```text
+    -Dkalasim.exploration.backend=replay
+    -Dkalasim.replay.journal=/home/user/kalasim-explore-runs/parcel-hub-123456/journal.json
+    -Dkalasim.replay.segment=root
+    ```
+
+    Replace the journal path with the actual run path; quote it if it contains spaces. On Windows use the path to the copied `journal.json` instead. `WorkerRun.open()` loads the backend and the original model settings, including the actual repair duration, from that journal. You do not need to re-enter the settings as environment variables.
+4. Set breakpoints in the model and press **Debug** (Shift+F9). Use an unconditional breakpoint for initialization or any point along the whole committed trajectory. For a selected physical segment, set a breakpoint inside `org.kalasim.explore.ReplayDebug.onTargetReached()` to stop just before its continuation, or add this Kotlin condition to model breakpoints:
+
+    ```kotlin
+    org.kalasim.explore.ReplayDebug.isTargetSegment
+    ```
+
+    That condition is true only in the selected **physical** segment, even when the target is `root`; it is not true during reconstruction of earlier root segments. It is also not set until the replay runtime starts. Remove the condition to debug earlier model initialization and committed decisions. `ReplayDebug.currentSegment` can be inspected to see the currently reconstructed segment. Disable Gradle delegation if it prevents normal Application debugging.
+5. Inspect the console's `REPLAY path`, `REPLAY EVALUATE`, `REPLAY RESUME` and `REPLAY TARGET` messages. Step through the model as in any standard JVM. The target finishes at its recorded boundary. Replay validates the checkpoint structure (IDs, counts and times when available) and terminal JSON outcomes. Add `-Dkalasim.replay.strictResults=false` only when intentionally changing the model's terminal result; structural checks remain enabled.
+
+### Worked example: replay another speculative branch in the parcel hub
+
+The counterfactual parcel-hub controller reaches its first `explore()` at minute 10, after a chute failure. The outer alternatives are `CONTINUE`, `THROTTLE` and `DIVERT`, in that order. Each strategy calls another `explore()` over repair durations 2, 10 and 20 minutes. The nine leaves run the hub for a 30-minute horizon and return an `Outcome`; the three resumed strategy segments aggregate them into `Evaluation` objects. Finally the committed root chooses the strategy with minimum expected cost and creates `Repair(hub, actualRepairMinutes)`. A successful complete experiment produces 17 segments (1 root start + 3 outer evaluations + 9 leaf evaluations + 3 outer resumes + 1 root resume). Exact intermediate IDs depend on worker completion order.
+
+For the committed trajectory, leave the target as `root` and set a breakpoint on `val best = evaluations.minBy { it.result.expectedCost }` or `Repair(hub, actualRepairMinutes)`. All nine counterfactual outcomes are supplied from the recorded outer `RESUME` instruction. No alternative lambda runs. With `first`, both breakpoints are beyond the target and will not be reached.
+
+To investigate a particular counterfactual, for instance **THROTTLE with a 10-minute repair**, select its numeric leaf segment rather than the root. Use the following in a WSL terminal (`jq` is optional, install it through your distribution if necessary):
+
+```bash
+RUN=/home/user/kalasim-explore-runs/parcel-hub-123456
+cat "$RUN/journal.json"
+# Columns: segment, source checkpoint, instruction, alternative index, event
+jq -r '[.id, (.sourceSegment // "-"), (.instruction.kind // "START"),
+        (.instruction.alternativeIndex // "-"), (.event.kind // "PENDING")] | @tsv' \
+    "$RUN"/segment-*/replay.json | sort -n
 ```
 
-Set a breakpoint inside `org.kalasim.explore.ReplayDebug.onTargetReached()` to stop when the selected segment is reached. For model breakpoints that should ignore reconstruction, use `org.kalasim.explore.ReplayDebug.isTargetSegment` as a Kotlin breakpoint condition. Start the configuration with IntelliJ's normal Debug action. No CRaC JVM or remote debugger is needed. Use segment 1 to debug the root before its first checkpoint, or choose a later `RESUME` segment to inspect a parent after result collection.
+The indices are zero-based. First find the outer `EVALUATE` of index 1 (THROTTLE) whose `sourceSegment` is 1. Its nested checkpoint produced the repair alternatives; find its child `EVALUATE` of index 1 (10 minutes). The following query performs those two ancestry lookups on this particular model without assuming the actual numeric IDs:
 
-Replay checks exploration IDs, alternative counts, simulation times when present, and recorded terminal results. Setting `-Dkalasim.replay.strictResults=false` permits intentional terminal result differences, not structural divergence. It requires deterministic reconstruction with compatible model code, inputs, RNG streams and event ordering. The structural checks are not a complete proof that reconstructed model state is identical. Replay also does not automatically capture arbitrary external inputs or side effects. Preserve `journal.json` and the per-segment `replay.json` records together; the checkpoint images are unnecessary for replay.
+```bash
+jq -s -r '
+  (map(select(.sourceSegment == 1 and .instruction.kind == "EVALUATE"
+        and .instruction.alternativeIndex == 1)) | .[0].id) as $outer
+  | .[] | select($outer != null and .sourceSegment == $outer
+      and .instruction.kind == "EVALUATE" and .instruction.alternativeIndex == 1) | .id
+' "$RUN"/segment-*/replay.json
+```
+
+If this prints `10`, inspect `cat "$RUN/segment-10/replay.json"` and change only the target VM option to `-Dkalasim.replay.segment=10`. If it prints another number, use that number. The replay path reconstructs the original root to its failure, enters the outer THROTTLE lambda, reaches the nested decision, and executes the 10-minute repair trial. Set a breakpoint on the inner `Repair(hub, repairMinutes)`, in `ParcelHub.sort()` or `ParcelHub.induct()`, or on `hub.outcome(before, strategy, repairMinutes)`. The controller never reaches the actual committed repair in this leaf replay: it ends when the speculative `Outcome` is returned.
+
+```mermaid
+flowchart LR
+    J["Select leaf by journal ancestry"] --> A["Recreate root to failure at t=10"]
+    A --> B["EVALUATE THROTTLE"]
+    B --> C["Reach nested explore repair durations"]
+    C --> D["EVALUATE repair=10; target breakpoint"]
+    D --> E["Run 30 simulated minutes; return Outcome"]
+    E --> F["Validate recorded leaf result; stop"]
+```
+
+To investigate why the expected cost for THROTTLE was aggregated as it was, instead select the `RESUME` child of that strategy's checkpoint. It reconstructs the outer strategy and injects its three recorded repair outcomes before running the code after the inner `explore()`. For a model with several sequential decision points the same mechanism injects earlier committed decisions before entering a later speculative branch. This is path-based replay, not rerunning or restoring every sibling.
+
+Replay requires deterministic model execution with compatible source code, settings, external inputs, seeds and event ordering. Its structural and terminal checks are not a complete proof that reconstructed model state is identical. Replay does not automatically record arbitrary external inputs or undo side effects, and it reconstructs logical simulation state rather than native memory.
 
 ## 8. Examples and practical constraints
 
-The optional module contains two runnable examples in [`modules/explore/src/test/kotlin/org/kalasim/explore/examples/`](https://github.com/holgerbrandl/kalasim/tree/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples):
+The optional module contains runnable examples in [`modules/explore/src/test/kotlin/org/kalasim/explore/examples/`](https://github.com/holgerbrandl/kalasim/tree/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples):
 
 - `Main.kt`: adaptive queueing and capacity control, nested alternatives, repeated seeds and speculative horizons beyond the main deadline.
 - `ProductionDemo.kt`: three production stages, stochastic demand, independent machines, staffing alternatives and nested dispatch-policy evaluations. The default configuration evaluates 60 leaf alternatives over two decision cycles.
 
-Run from the repository root on Linux or WSL with the appropriate Azul JDK and stable Linux classpaths:
+The `parcels/CounterfactualParcelHub.kt` example models a sorting-hub chute failure, evaluates three mitigation strategies under three repair-duration scenarios, and commits the selected strategy. All three examples use the same launcher; the Gradle tasks only supply worker class and setting presets.
+
+Run from the repository root on Linux or WSL with stable Linux classpaths. The JDK is auto-detected unless `--jdk` or `CRAC_JAVA_HOME` is provided:
 
 ```bash
 ./gradlew :modules:explore:test
-./gradlew :modules:explore:runQueueDemo \
-  --args='/opt/jdks/your-linux-azul-crac-jdk 4 /home/user/kalasim-runs'
-./gradlew :modules:explore:runProductionDemo \
-  --args='/opt/jdks/your-linux-azul-crac-jdk 4 /home/user/kalasim-production-runs'
+./gradlew :modules:explore:runQueueDemo
+./gradlew :modules:explore:runProductionDemo --args='--parallelism 4 --prefix production-'
+./gradlew :modules:explore:runParcelHubDemo --args='--prefix parcel-hub- --setting PARCEL_HUB_REPAIR_MINUTES=10'
 ```
 
-The production launcher records `PRODUCTION_SCALE`, `PRODUCTION_CYCLES`, `PRODUCTION_HORIZON_MINUTES` and `PRODUCTION_REPLICATIONS` (defaults 2, 2, 60 and 2). The queueing launcher records `EXPLORATION_CYCLES` and `EXPLORATION_PROBE_MS`. Normal tests use replay and synthetic workers; actual Warp runs are separate integration checks.
+The production task records `PRODUCTION_SCALE`, `PRODUCTION_CYCLES`, `PRODUCTION_HORIZON_MINUTES` and `PRODUCTION_REPLICATIONS` (defaults 2, 2, 60 and 2). The queueing task records `EXPLORATION_CYCLES` and `EXPLORATION_PROBE_MS` (defaults 1 and 0); the parcel task records `PARCEL_HUB_REPAIR_MINUTES` (default 10). All can be overridden with environment variables or explicit `--setting NAME=VALUE` options. Former example-specific launcher classes are replaced by `ExploreLauncher`; use named options rather than the old positional JDK/parallelism/directory arguments. Normal tests use replay and synthetic workers; actual Warp runs are separate integration checks.
 
 Keep the following boundaries in mind:
 

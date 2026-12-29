@@ -16,9 +16,10 @@ for the modeling API, setup, examples and replay debugging.
 - `Protocol.kt`: JSON wire contract and result codec.
 - `Replay.kt`: journal, path reconstruction, recorded result substitution,
   debugger hook and model-input loading on a standard JVM.
-- `crac/`: Warp backend, restore entry, parallel tree supervisor and worker setup.
-- `src/test/kotlin/.../examples`: the queueing and adaptive-production demos,
-  plus their launchers. Tests exercise fail-fast lookup, C1/varargs, native
+- `crac/`: Warp backend, restore entry, parallel tree supervisor, worker setup,
+  shared `ExploreLauncher` and Warp JDK discovery.
+- `src/test/kotlin/.../examples`: queueing, adaptive-production and parcel-hub
+  demos. Tests exercise fail-fast lookup, C1/varargs, native
   delegation, nested replay paths and bounded parallel scheduling.
 
 The core API fails at first use if no provider is registered; no NoOp backend,
@@ -32,18 +33,13 @@ branch-aware conditions in application components.
 
 ```bash
 ./gradlew :modules:explore:test
-./gradlew :modules:explore:runProductionDemo \
-  --args='/opt/jdks/your-linux-azul-crac-jdk 4 /home/user/kalasim-production-runs'
+./gradlew :modules:explore:runProductionDemo --args='--parallelism 4'
+./gradlew :modules:explore:runParcelHubDemo --args='--prefix parcel-hub-'
 ```
 
 The normal tests require no CRaC engine. The examples require Linux and an
 Azul Warp-capable CRaC JDK supporting nested restores and checkpoints. Replay
-is a single-segment debugging backend, not yet a full exploration engine.
-
-Patch preparation validation: the public source contexts for Component,
-Environment, Gradle settings and MkDocs navigation were inspected. The core
-contract/member, module, demos and test bodies compiled with the locally
-available Kotlin 1.9 compiler against API fixtures. Nine test bodies passed
-using a synthetic sequence scheduler and in-memory codec stand-in. The real
-repository could not be cloned in this environment, so full Gradle, actual
-Jackson/Koin/Kalasim integration and Warp execution remain local checks.
+is a debugging backend, not yet a full exploration engine. Use
+`kalasim.replay.segment=first`, `root`, or a positive segment number. The
+shared launcher auto-detects Warp or accepts `--jdk` / `CRAC_JAVA_HOME`.
+See the user guide for IntelliJ setup and branch-specific replay examples.

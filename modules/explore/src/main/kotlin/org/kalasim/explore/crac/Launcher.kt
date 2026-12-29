@@ -130,7 +130,7 @@ internal class TreeSupervisor(
 
 /** Controller runs on an ordinary JDK; workers run on the CRaC JDK. */
 class Launcher(
-    private val java: Path,
+    private val java: Path = WarpJdk.discover(null),
     private val classpath: String,
     private val runDir: Path,
     private val parallelism: Int,

@@ -33,7 +33,7 @@ class JournalWriter(private val directory: Path, header: JournalHeader) {
     private fun recordPath(id: Int) = directory.resolve("segment-$id/replay.json")
 }
 
-/** Read only the selected ancestry; no image files, original result files or sibling execution needed. */
+/** Read recorded ancestry without images or executing siblings. The root alias scans segment records. */
 class ReplayJournal(path: Path) {
     private val file = path.toAbsolutePath().normalize()
     private val directory = file.parent
@@ -43,15 +43,50 @@ class ReplayJournal(path: Path) {
         }
     }
 
+    /** first = initial segment; root = entire completed committed trajectory; number = exact segment. */
+    fun plan(target: String): ReplayPlan = when (target) {
+        "first" -> plan(1)
+        "root" -> rootPlan()
+        else -> plan(target.toIntOrNull()
+            ?: error("Invalid replay target '$target': use first, root or a positive segment number"))
+    }
+
+    private fun rootPlan(): ReplayPlan {
+        // COMPLETE is written only by the logical root. Do not infer this from the highest ID:
+        // IDs reflect scheduling order, and a partially recorded run may end in a speculative branch.
+        val completed = Files.list(directory).use { paths ->
+            paths.filter { Files.isDirectory(it) && it.fileName.toString().matches(Regex("segment-[1-9][0-9]*")) }
+                .map { it.resolve("replay.json") }
+                .filter { Files.isRegularFile(it) }
+                .map { readSegment(it.parent.fileName.toString().removePrefix("segment-").toInt()) }
+                .filter { it.event?.kind == EventKind.COMPLETE }
+                .toList()
+        }
+        require(completed.size == 1) {
+            "Replay target 'root' requires one recorded COMPLETE segment (found ${completed.size}); " +
+                "use 'first' or a numeric segment for an incomplete run"
+        }
+        val plan = plan(completed.single().id)
+        check(plan.segments.drop(1).all { it.instruction?.kind == InstructionKind.RESUME }) {
+            "Invalid root ancestry: a committed trajectory must not enter an EVALUATE branch"
+        }
+        return plan
+    }
+
+    private fun readSegment(id: Int): JournalSegment {
+        val record = directory.resolve("segment-$id/replay.json")
+        require(Files.isRegularFile(record)) { "Missing replay record: $record; generate a new journaled run" }
+        return Wire.read<JournalSegment>(record).also {
+            check(it.id == id) { "Wrong segment in $record" }
+        }
+    }
+
     fun plan(target: Int): ReplayPlan {
         require(target > 0) { "Segment number must be positive" }
         val reverse = mutableListOf<JournalSegment>()
         var id = target
         while (true) {
-            val record = directory.resolve("segment-$id/replay.json")
-            require(Files.isRegularFile(record)) { "Missing replay record: $record; generate a new journaled run" }
-            val segment = Wire.read<JournalSegment>(record)
-            check(segment.id == id) { "Wrong segment in $record" }
+            val segment = readSegment(id)
             reverse += segment
             val source = segment.sourceSegment ?: break
             check(source in 1 until id) { "Invalid checkpoint ancestry: $source -> $id" }
@@ -177,7 +212,10 @@ class ReplayBackend(private val plan: ReplayPlan, private val strictResults: Boo
 /** Backend and explicit model inputs for a normal, debugger-controlled JVM. */
 data class ReplayRun(val backend: ReplayBackend, val settings: Map<String, String>) {
     companion object {
-        fun open(workerMainClass: String, journalPath: Path, segment: Int, strictResults: Boolean = true): ReplayRun {
+        fun open(workerMainClass: String, journalPath: Path, segment: Int, strictResults: Boolean = true): ReplayRun =
+            open(workerMainClass, journalPath, segment.toString(), strictResults)
+
+        fun open(workerMainClass: String, journalPath: Path, segment: String, strictResults: Boolean = true): ReplayRun {
             val journal = ReplayJournal(journalPath)
             require(journal.header.workerMainClass == workerMainClass) {
                 "Journal requires ${journal.header.workerMainClass}, not $workerMainClass"
@@ -188,8 +226,8 @@ data class ReplayRun(val backend: ReplayBackend, val settings: Map<String, Strin
         fun fromSystemProperties(workerMainClass: String): ReplayRun = open(
             workerMainClass,
             Path.of(System.getProperty("kalasim.replay.journal") ?: error("Missing -Dkalasim.replay.journal")),
-            System.getProperty("kalasim.replay.segment")?.toIntOrNull()
-                ?: error("Missing/invalid -Dkalasim.replay.segment"),
+            System.getProperty("kalasim.replay.segment")
+                ?: error("Missing -Dkalasim.replay.segment (first, root or a positive segment number)"),
             System.getProperty("kalasim.replay.strictResults", "true").toBooleanStrict()
         )
     }

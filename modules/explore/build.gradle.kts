@@ -1,3 +1,5 @@
+import org.gradle.process.CommandLineArgumentProvider
+
 plugins {
     kotlin("jvm") version "2.3.21"
     `java-library`
@@ -54,17 +56,28 @@ publishing {
 }
 
 signing { sign(publishing.publications["maven"]) }
-// Keep demonstration models out of the published library.
-listOf(
-    "runQueueDemo" to "org.kalasim.explore.examples.QueueDemoLauncher",
-    "runProductionDemo" to "org.kalasim.explore.examples.ProductionDemoLauncher"
-).forEach { (taskName, entryPoint) ->
-    tasks.register<JavaExec>(taskName) {
-        group = "verification"
-        description = "Run a nested Warp exploration example (requires Linux and an Azul CRaC JDK)"
-        dependsOn(tasks.testClasses)
-        classpath = sourceSets["test"].runtimeClasspath
-        mainClass.set(entryPoint)
-        javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(25)) })
-    }
-}
+//// Keep demonstration models out of the published library. All tasks use the same launcher.
+//// Presets supply model settings; --setting on the command line overrides these defaults.
+//val exploreExamplePackage = "org.kalasim.explore.examples"
+//val exploreTasks = mapOf(
+//    "runExplore" to emptyList(),
+//    "runQueueDemo" to listOf("--worker", "$exploreExamplePackage.MainKt",
+//        "--env-setting", "EXPLORATION_PROBE_MS=0", "--env-setting", "EXPLORATION_CYCLES=1"),
+//    "runProductionDemo" to listOf("--worker", "$exploreExamplePackage.ProductionDemoKt",
+//        "--env-setting", "PRODUCTION_SCALE=2", "--env-setting", "PRODUCTION_CYCLES=2",
+//        "--env-setting", "PRODUCTION_HORIZON_MINUTES=60", "--env-setting", "PRODUCTION_REPLICATIONS=2"),
+//    "runParcelHubDemo" to listOf("--worker", "$exploreExamplePackage.parcels.CounterfactualParcelHubKt",
+//        "--env-setting", "PARCEL_HUB_REPAIR_MINUTES=10")
+//)
+//exploreTasks.forEach { (taskName, preset) ->
+//    tasks.register<JavaExec>(taskName) {
+//        group = "verification"
+//        description = "Run a Warp exploration experiment (requires Linux and an Azul CRaC JDK)"
+//        dependsOn(tasks.testClasses)
+//        classpath = sourceSets["test"].runtimeClasspath
+//        mainClass.set("org.kalasim.explore.crac.ExploreLauncher")
+//        // Unlike args(), providers are retained when Gradle's --args replaces ordinary arguments.
+//        argumentProviders.add(CommandLineArgumentProvider { preset })
+//        javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(25)) })
+//    }
+//}

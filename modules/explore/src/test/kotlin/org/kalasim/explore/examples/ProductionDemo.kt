@@ -5,8 +5,6 @@ import org.kalasim.explore.crac.*
 
 import org.kalasim.Component
 import org.kalasim.createSimulation
-import java.nio.file.Files
-import java.nio.file.Path
 import java.util.Random
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
@@ -304,28 +302,28 @@ fun main(args: Array<String>) {
             "decisions" to controller.decisions, "metrics" to actual)
     }
 }
-
-/** Separate IDE/CLI entry point; reuses the existing parallel tree supervisor. */
-object ProductionDemoLauncher {
-    @JvmStatic fun main(args: Array<String>) {
-        require(System.getProperty("os.name").contains("Linux", ignoreCase = true))
-        val home = args.getOrNull(0) ?: System.getenv("CRAC_JAVA_HOME")
-            ?: error("Usage: ProductionDemoLauncher <Azul CRaC JDK home> [parallelism] [runs directory]")
-
-        val java = Path.of(home).toAbsolutePath().normalize().resolve("bin/java")
-        val parallelism = args.getOrNull(1)?.toInt() ?: 4
-        val base = Path.of(args.getOrNull(2) ?: "${System.getProperty("user.home")}/kalasim-production-runs")
-            .toAbsolutePath().normalize()
-        Files.createDirectories(base)
-
-        val runDir = Files.createTempDirectory(base, "production-")
-        // Preserve the working controller's classpath (including IDE target mapping).
-        // For reliable checkpoint reuse, prefer the installed Linux distribution.
-        Launcher(java, System.getProperty("java.class.path"), runDir, parallelism,
-            workerMainClass = "org.kalasim.explore.examples.ProductionDemoKt",
-            modelSettings = productionSettings()).run()
-    }
-}
+//
+///** Separate IDE/CLI entry point; reuses the existing parallel tree supervisor. */
+//object ProductionDemoLauncher {
+//    @JvmStatic fun main(args: Array<String>) {
+//        require(System.getProperty("os.name").contains("Linux", ignoreCase = true))
+//        val home = args.getOrNull(0) ?: System.getenv("CRAC_JAVA_HOME")
+//            ?: error("Usage: ProductionDemoLauncher <Azul CRaC JDK home> [parallelism] [runs directory]")
+//
+//        val java = Path.of(home).toAbsolutePath().normalize().resolve("bin/java")
+//        val parallelism = args.getOrNull(1)?.toInt() ?: 4
+//        val base = Path.of(args.getOrNull(2) ?: "${System.getProperty("user.home")}/kalasim-production-runs")
+//            .toAbsolutePath().normalize()
+//        Files.createDirectories(base)
+//
+//        val runDir = Files.createTempDirectory(base, "production-")
+//        // Preserve the working controller's classpath (including IDE target mapping).
+//        // For reliable checkpoint reuse, prefer the installed Linux distribution.
+//        Launcher(java, System.getProperty("java.class.path"), runDir, parallelism,
+//            workerMainClass = "org.kalasim.explore.examples.ProductionDemoKt",
+//            modelSettings = productionSettings()).run()
+//    }
+//}
 
 private fun productionSettings(): Map<String, String> = mapOf(
     "PRODUCTION_SCALE" to "2", "PRODUCTION_CYCLES" to "2",

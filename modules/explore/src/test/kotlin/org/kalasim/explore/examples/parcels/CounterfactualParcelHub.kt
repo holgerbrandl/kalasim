@@ -5,6 +5,7 @@ import org.kalasim.explore.*
 import org.kalasim.explore.crac.*
 import org.kalasim.Component
 import org.kalasim.createSimulation
+import java.nio.file.Path
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
@@ -236,16 +237,33 @@ class Controller(
     }
 }
 
-/** Worker entry point; started by ParcelHubLauncher, not directly from the IDE. */
-fun main(args: Array<String>) {
-    val launch = WorkerRun.open("org.kalasim.explore.examples.parcels.CounterfactualParcelHubKt", args)
+object CounterfactualParcelHub {
+
+    @JvmStatic
+    fun main(args: Array<String>) {
+        runModel(CounterfactualParcelHub::class.java.name, args)
+    }
+}
+
+/** Legacy entry point for compatibility with existing replay journals. */
+//fun main(args: Array<String>) {
+//    runModel(
+//        "org.kalasim.explore.examples.parcels.CounterfactualParcelHubKt",
+//        args
+//    )
+//}
+
+private fun runModel(workerMainClass: String, args: Array<String>) {
+    val launch = WorkerRun.open(workerMainClass, args)
     val actualRepairMinutes = launch.setting("PARCEL_HUB_REPAIR_MINUTES").toInt()
     require(actualRepairMinutes > 0)
 
     val hub = ParcelHub()
     val duration = 40.minutes + 1.seconds
+
     lateinit var runtime: ExplorationRuntime
     lateinit var controller: Controller
+
     val simulation = createSimulation {
         runtime = enableExploration(launch.backend)
         Arrivals(hub)
@@ -254,19 +272,52 @@ fun main(args: Array<String>) {
         Induction(hub)
         controller = Controller(hub, actualRepairMinutes)
     }
+
     val expectedEnd = simulation.now + duration
+
     runtime.run(duration) {
         check(simulation.now == expectedEnd)
+
         val selected = checkNotNull(controller.selected)
         val actual = checkNotNull(controller.realized)
+
         check(actual.strategy == selected.strategy)
         check(actual.sorted + actual.remaining == 96)
+
         // If the realized repair matches a trial, its deterministic outcome must match.
-        selected.outcomes.find { it.repairMinutes == actualRepairMinutes }?.let {
-            check(it == actual) { "Committed trajectory differs from its trial" }
+        selected.outcomes.find {
+            it.repairMinutes == actualRepairMinutes
+        }?.let {
+            check(it == actual) {
+                "Committed trajectory differs from its trial"
+            }
         }
-        mapOf("model" to "counterfactual-parcel-hub",
+
+        mapOf(
+            "model" to "counterfactual-parcel-hub",
             "actualRepairMinutes" to actualRepairMinutes,
-            "selected" to selected, "realized" to actual)
+            "selected" to selected,
+            "realized" to actual
+        )
+    }
+}
+
+object ParcelHubLauncher {
+
+    @JvmStatic
+    fun main(args: Array<String>) {
+        ExploreLauncher.launch(
+//            workerMainClass = "org.kalasim.explore.examples.parcels.CounterfactualParcelHubKt",
+            workerMainClass = CounterfactualParcelHub::class,
+            parallelism = 4,
+            modelSettings = mapOf(
+                "PARCEL_HUB_REPAIR_MINUTES" to "10"
+            ),
+            runsDirectory = Path.of(
+                System.getProperty("user.home"),
+                "kalasim-parcel-runs"
+            ),
+            prefix = "parcel-hub-"
+        )
     }
 }
