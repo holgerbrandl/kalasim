@@ -67,13 +67,24 @@ nav:
       - Overview: articles/articles.md
       - 2026:
           - Predict the Impact of Operational Decisions in Hours, Not Months: articles/2026-12-20-predict-operational-decisions.md
+          - Kalasim v1.3: articles/2026-03-04-kalasim-v13.md
+          - Kalasim v1.2: articles/2026-01-03-kalasim-v12.md
+      - 2024:
+          - Kalasim v1.0: articles/2024-10-15-kalasim-v10.md
+      - 2023:
+          - Kalasim v0.12: articles/2023-12-19-kalasim-v012.md
+          - Kalasim v0.11: articles/2023-08-30-kalasim-v011.md
+          - Kalasim v0.10: articles/2023-06-13-kalasim-v010.md
+          - Kalasim v0.9: articles/2023-04-14-kalasim-v09.md
       - 2022:
           - WSC22: articles/2022-11-25-kalasim-at-wsc22.md
           - Kalasim v0.8: articles/2022-09-27-kalasim-v08.md
           - Lunar Mining: animation/lunar_mining.md
       - 2021:
           - Kalasim v0.7: articles/2021-11-27-kalasim-v07.md
-          - Kalasim v0.6: https://www.kalasim.org/changes/#v06
+          - Kalasim v0.6: articles/2021-02-13-kalasim-v06.md
+          - Kalasim v0.5: articles/2021-01-12-kalasim-v05.md
+          - Kalasim v0.4: articles/2021-01-05-kalasim-v04.md
 
   - Examples:
     - Overview: examples.md

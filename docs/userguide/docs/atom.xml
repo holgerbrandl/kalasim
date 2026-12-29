@@ -27,6 +27,166 @@
     </entry>
 
     <entry>
+        <title>kalasim v1.3: Scenario Parameters Made Simple</title>
+        <link href="https://kalasim.org/articles/2026-03-04-kalasim-v13/"/>
+        <id>urn:uuid:3ecf9a1b-9345-4d21-a6c2-579fa5243597</id>
+        <updated>2026-03-04T18:00:00Z</updated>
+        <summary>Define scenarios from outside a model, state rates with units, and evaluate selected periods of a run.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Define scenarios from outside a model, state rates with units, and evaluate selected periods of a run.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v1.2: Models with Millions of Components</title>
+        <link href="https://kalasim.org/articles/2026-01-03-kalasim-v12/"/>
+        <id>urn:uuid:97d82fe9-668b-4f23-8f21-00d93b02e1b9</id>
+        <updated>2026-01-03T18:00:00Z</updated>
+        <summary>Faster creation of components for models at full scale, and more reliable interruptions.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Faster creation of components for models at full scale, and more reliable interruptions.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v1.0: A Consolidated Foundation for Simulation Projects</title>
+        <link href="https://kalasim.org/articles/2024-10-15-kalasim-v10/"/>
+        <id>urn:uuid:19b4f6a5-345f-4786-b111-cfe947c1f8a3</id>
+        <updated>2024-10-15T18:00:00Z</updated>
+        <summary>A smaller core, arrivals defined by rate, and an overview of what the first major version brings together.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>A smaller core, arrivals defined by rate, and an overview of what the first major version brings together.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.12: Simulate on a Real Calendar</title>
+        <link href="https://kalasim.org/articles/2023-12-19-kalasim-v012/"/>
+        <id>urn:uuid:5fced3f3-9489-468d-ade6-f98f4bdb6f92</id>
+        <updated>2023-12-19T18:00:00Z</updated>
+        <summary>Simulation time becomes a date and time, so that shifts, schedules and recorded data can be used directly.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Simulation time becomes a date and time, so that shifts, schedules and recorded data can be used directly.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.11: Faster Runs and Multi-Level Assembly</title>
+        <link href="https://kalasim.org/articles/2023-08-30-kalasim-v011/"/>
+        <id>urn:uuid:9b707392-826c-47a7-90d7-fe4eb4ca7fae</id>
+        <updated>2023-08-30T18:00:00Z</updated>
+        <summary>Less overhead per event, and a shipyard example for products with a multi-level bill of materials.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Less overhead per event, and a shipyard example for products with a multi-level bill of materials.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.10: Realistic Durations and Measured Performance</title>
+        <link href="https://kalasim.org/articles/2023-06-13-kalasim-v010/"/>
+        <id>urn:uuid:abb7a5a2-b65a-48e1-83f3-0f415cc6709e</id>
+        <updated>2023-06-13T18:00:00Z</updated>
+        <summary>Triangular and normal distributions for durations, queues with several servers, and a benchmark suite.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Triangular and normal distributions for durations, queues with several servers, and a benchmark suite.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.9: Unambiguous Time Units</title>
+        <link href="https://kalasim.org/articles/2023-04-14-kalasim-v09/"/>
+        <id>urn:uuid:b662700d-73ed-4e0a-9f37-eec1989a219d</id>
+        <updated>2023-04-14T18:00:00Z</updated>
+        <summary>Durations carry their unit, which prevents a common and hard to find modeling error.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Durations carry their unit, which prevents a common and hard to find modeling error.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.6: Queue Selection, Batching and Built-In Plots</title>
+        <link href="https://kalasim.org/articles/2021-02-13-kalasim-v06/"/>
+        <id>urn:uuid:695e3b4d-3e98-4ae3-bc20-e5a57a602755</id>
+        <updated>2021-02-13T18:00:00Z</updated>
+        <summary>Ready-made building blocks for dispatching rules and batches, and plots of simulation results.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Ready-made building blocks for dispatching rules and batches, and plots of simulation results.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.5: Stocks, Real-Time Runs and Notebooks</title>
+        <link href="https://kalasim.org/articles/2021-01-12-kalasim-v05/"/>
+        <id>urn:uuid:ff773805-1de8-4f08-93c2-568c63610018</id>
+        <updated>2021-01-12T18:00:00Z</updated>
+        <summary>Depletable resources for tanks and inventories, simulation in real time, and notebooks.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Depletable resources for tanks and inventories, simulation in real time, and notebooks.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.4: Shorter Process Definitions and Interruptible Work</title>
+        <link href="https://kalasim.org/articles/2021-01-05-kalasim-v04/"/>
+        <id>urn:uuid:ac9c686c-a768-4fa2-9733-e5159113a696</id>
+        <updated>2021-01-05T18:00:00Z</updated>
+        <summary>Processes without boilerplate, and components that can be interrupted and resumed.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Processes without boilerplate, and components that can be interrupted and resumed.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
         <title>Kalasim v0.7 Released</title>
         <link href="https://kalasim.org/articles/2021-11-27-kalasim-v07/"/>
 <!--        <link rel="alternate" type="text/html" href="http://example.org/2003/12/13/atom03.html"/>-->
