@@ -2,6 +2,8 @@
 
 *How AI agents turn requirements into validated simulation models. December 20, 2026*
 
+![The AI-centric modeling process: you provide the requirements, an AI agent builds and extends the model, the analytics and the process around it, and you review the evidence and refine the requirements](2026-12-20-predict-operational-decisions_files/ai_centric_process.png)
+
 It is 1 pm, and orders are piling up. Do you call in extra people now, or wait and see? If you call too early, they stand idle. If you call too late, the backlog stays with you for the rest of the day.
 
 Operations are full of such decisions: how many people to schedule, which job to run next, when to stop a machine for maintenance. Simulation can answer them by trying each option on a model first. Yet it was rarely used for everyday decisions, because building a model took a specialist weeks or months.
@@ -533,6 +535,29 @@ station.packers.requesters.queueLengthTimeline.display()
 ```
 
 The figures above were created with [kravis](https://github.com/holgerbrandl/kravis), one of the supported [visualization](../visualization.md) libraries. Their [source code](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/packing/PackingPlots.kt) is part of the example.
+
+## How we work: requirements in, evidence out {#how-we-work}
+
+*Added on December 29, 2026*
+
+The process in this article is also how we now develop our examples, and the articles about them. The maintainer provides the requirements. The agent, in our case Claude, builds and extends three things that belong together:
+
+* **The model**: code, assumptions and tests.
+* **The analytics**: experiments, independent checks and figures.
+* **The process around it**: how the model is run and replayed, and how it is documented.
+
+The [parcel hub](../examples/parcel_hub.md) is a recent example. A chute of a sorting hub fails, and a controller explores nine possible futures before it responds. These requirements, slightly condensed, were enough to extend it:
+
+| Requirement of the maintainer | What the agent did |
+| --- | --- |
+| *Include chute C in the model.* | Extended the model, and scaled the shared capacity to the additional parcels. Reported this as its own assumption, to be confirmed. |
+| *Use the same structure as the other examples.* | Restructured how the example is launched and replayed, and updated the documentation that refers to it. |
+| *Shorten the page, and add a summary.* | Rewrote the page, and recomputed all numbers for the new model. A second, independent implementation gave the same results. |
+| *Show data from a simulation run.* | Noticed that runs only recorded totals. Extended the model to record the load of the hub over time, ran the exploration, replayed it with an identical result, and created the figure. |
+
+None of the requirements says *how*. The last one is typical: a request for a figure turned into a change of the model, a new run and a new analysis, because the agent can work on all of them.
+
+The maintainer still decides what is worth building, whether an assumption is acceptable, which runs are started, and what is published. Changes are reviewed before they are committed.
 
 ---
 

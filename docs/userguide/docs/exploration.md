@@ -317,7 +317,7 @@ IntelliJ's WSL run target allows compiling a Windows-hosted project with a norma
 4. For the parcel-hub example, enter the following in **Program arguments**. Adapt the Linux paths and omit `--jdk` if auto-detection finds your installation. `--env-setting` records the effective repair duration in the journal even when no environment variable is set.
 
     ```text
-    --worker org.kalasim.explore.examples.parcels.CounterfactualParcelHubKt
+    --worker org.kalasim.explore.examples.parcels.ParcelHubModel
     --env-setting PARCEL_HUB_REPAIR_MINUTES=10
     --parallelism 4
     --runs-dir /home/user/kalasim-explore-runs
@@ -653,7 +653,7 @@ The target is a **physical execution segment**, except that `root` is a convenie
 ### Debug an experiment in IntelliJ, step by step
 
 1. Run the desired experiment with `ExploreLauncher`. Copy the printed run directory. The run must contain `journal.json` and the relevant `segment-N/replay.json` files. For `root` retain all the segment records so the completed root can be found. `images/`, `event.json`, `instruction.json` and `results.json` are not needed by replay itself.
-2. Create a separate **Application** configuration in **Run → Edit Configurations**. Use the **worker** class from `journal.json`, not `ExploreLauncher`. For the parcel-hub example this is `org.kalasim.explore.examples.parcels.CounterfactualParcelHubKt`; for production it is `org.kalasim.explore.examples.ProductionDemoKt`. Select the test classpath of `modules:explore` for these examples, a regular Java 25 JDK, and leave **Program arguments** empty. No Warp JVM arguments, `CRAC_JAVA_HOME` or remote JDWP attachment are required.
+2. Create a separate **Application** configuration in **Run → Edit Configurations**. Use the **worker** class from `journal.json`, not `ExploreLauncher`. For the parcel-hub example this is `org.kalasim.explore.examples.parcels.ParcelHubModel`; for production it is `org.kalasim.explore.examples.ProductionDemoKt`. Select the test classpath of `modules:explore` for these examples, a regular Java 25 JDK, and leave **Program arguments** empty. No Warp JVM arguments, `CRAC_JAVA_HOME` or remote JDWP attachment are required.
 3. Select a JVM that can read the journal's path. Run locally on Windows with a Windows-accessible copy of the journal and all `segment-N/replay.json` files (preserving directory names), or select the WSL target and a Linux JDK to read the original Linux path. To avoid copying, [share the exploration root](#windows-development-with-wsl2) between both environments. For example, enter these **VM options** for a WSL replay:
 
     ```text
@@ -723,7 +723,7 @@ The optional module contains runnable examples in [`modules/explore/src/test/kot
 - `Main.kt`: adaptive queueing and capacity control, nested alternatives, repeated seeds and speculative horizons beyond the main deadline.
 - `ProductionDemo.kt`: three production stages, stochastic demand, independent machines, staffing alternatives and nested dispatch-policy evaluations. The default configuration evaluates 60 leaf alternatives over two decision cycles.
 
-The `parcels/CounterfactualParcelHub.kt` example models a sorting-hub chute failure, evaluates three mitigation strategies under three repair-duration scenarios, and commits the selected strategy. All three examples use the same launcher; the Gradle tasks only supply worker class and setting presets.
+The `parcels/ParcelHub.kt` example models a sorting-hub chute failure, evaluates three mitigation strategies under three repair-duration scenarios, and commits the selected strategy. All three examples use the same launcher; the Gradle tasks only supply worker class and setting presets.
 
 Run from the repository root on Linux or WSL with stable Linux classpaths. The JDK is auto-detected unless `--jdk` or `CRAC_JAVA_HOME` is provided:
 

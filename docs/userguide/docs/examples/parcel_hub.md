@@ -1,35 +1,41 @@
 # Parcel Hub
 
-A chute fails in a busy parcel sorting hub, and parcels start to recirculate on the conveyor. Should the hub continue as usual, slow down, or divert parcels to manual sorting?
-
 ![Circular sorting conveyor with an unavailable chute A, on which parcels recirculate](parcel_hub_sorting_loop.png){: .center}
 
-The figure is schematic: it shows a third chute C, whereas the model below is limited to chutes A and B.
+A chute fails in a busy parcel sorting hub, and its parcels start to recirculate on the conveyor. Should the hub continue as usual, slow down, or divert parcels to manual sorting?
 
-This example demonstrates **counterfactual exploration of dynamic systems**: What would happen if we made a different decision at a particular point in a running simulation?
+**Summary**
 
-With `explore`, a simulation can evaluate alternative futures from its current state. Each branch lets the system evolve, returns an outcome, and leaves the original trajectory unchanged. The results can be consumed directly in the simulation process to select a course of action.
+* This example demonstrates **counterfactual exploration of dynamic systems**: at the moment of the failure, the controller uses [`explore`](../exploration.md) to simulate each response from the current state of the hub, and commits the best one.
+* The repair time is unknown, so each of the 3 strategies is evaluated against 3 repair scenarios.
+* Diverting parcels has the lowest expected cost, 39% below continuing as usual. For a short outage, continuing is cheapest.
+* The same pattern is found in [many industries](#where-else-this-applies), from baggage handling to semiconductor fabs.
 
-This is particularly useful when the consequences of a decision emerge from interactions between components, rather than from an immediately computable objective function. The exploration launcher establishes the execution context, records the tree of counterfactual trajectories and provides an entry point for replay. The simulation model does not need to know whether it is being explored or replayed.
+The complete model is available in [`ParcelHub.kt`](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/parcels/ParcelHub.kt).
 
-## Congestion control in a parcel sorting hub
+## Industrial engineering context
 
-Consider a parcel hub with a circular sorting conveyor. Parcels enter through an induction station and leave through one of two destination chutes. A parcel that cannot leave the conveyor recirculates, occupying a slot until its next attempt.
+A recirculating conveyor is a shared, finite buffer. It decouples induction from the chutes, but only as long as it has free slots. If one outlet fails, three effects reinforce each other:
 
-```mermaid
-flowchart LR
-    Q[Incoming parcels] --> I[Induction]
-    I --> L[Sorting loop]
-    L --> A[Chute A]
-    L --> B[Chute B]
-    L -->|Chute unavailable or full| L
-    Q -->|Optional diversion of A parcels| M[Manual sorting]
-    A --> F[Sorted parcels]
-    B --> F
-    M --> F
-```
+* **Blocking**: parcels that cannot leave occupy slots, so upstream work has to wait.
+* **Rework load**: each recirculation uses conveyor capacity without producing output.
+* **Coupling**: products that do not need the failed resource are delayed as well.
 
-A failure of chute A does not merely delay parcels destined for A. As they recirculate, they consume shared conveyor capacity and eventually prevent even parcels destined for the healthy chute B from entering. A local disruption can thus propagate throughout the hub.
+This makes the response a control problem. The usual levers are releasing less work (`THROTTLE`), or routing work to an alternative resource at a higher unit cost (`DIVERT`). Which one is better depends on the current work in progress (WIP), the remaining capacity and the repair time. Static capacity calculations do not show how congestion builds up and recovers, but a simulation does.
+
+## The model
+
+Parcels enter a circular conveyor through an induction station and leave through chute A, B or C. A parcel that cannot leave recirculates and occupies a slot until its next attempt. A failure of chute A therefore affects the whole hub: recirculating A parcels fill the conveyor, until parcels for the healthy chutes can no longer enter.
+
+| Parameter | Value |
+| --- | --- |
+| Incoming parcels | 2 for A, 1 for B and 1 for C per minute |
+| Conveyor capacity | 16 parcels |
+| Induction capacity | 5 parcels/minute |
+| Chute capacity | 3 parcels/minute per chute |
+| Time to first chute / recirculation time | 2 minutes / 3 minutes |
+| Failure of chute A | Minute 10 |
+| Lookahead horizon | 30 minutes |
 
 The controller can respond in three ways:
 
@@ -37,75 +43,17 @@ The controller can respond in three ways:
 | --- | --- |
 | `CONTINUE` | Keep inducting parcels at the normal rate. |
 | `THROTTLE` | Reduce induction to one parcel per minute. |
-| `DIVERT` | Keep A parcels off the conveyor and manually sort up to one per minute. Continue inducting B parcels. |
-
-Continuing may be best if the chute is repaired quickly. Diversion incurs labor costs but may prevent system-wide congestion during a longer outage. The best response depends on the state of the hub and the uncertain duration of the failure.
-
-## The simulation model
-
-The model consists of independently scheduled arrival, sorting, manual sorting and induction processes. The following parameters are illustrative:
-
-| Parameter | Value |
-| --- | --- |
-| Incoming parcels | 2 for A and 1 for B per minute |
-| Conveyor capacity | 12 parcels |
-| Normal induction capacity | 4 parcels/minute |
-| Chute capacity | 3 parcels/minute per chute |
-| Time to first chute encounter | 2 minutes |
-| Recirculation time | 3 minutes |
-| Manual sorting capacity | 1 parcel/minute |
-| Failure time | Minute 10 |
-| Lookahead horizon | 30 minutes |
-
-Within each minute, arrivals occur first, followed by sorting, manual sorting and induction. This deliberately simplified model captures finite capacity, blocking, recirculation and recovery without modeling conveyor geometry.
-
-The system runs normally for ten minutes. At the failure, six parcels are already on the conveyor. The controller explores from this dynamically evolved state, not from an empty hub.
-
-## Launching the simulation
-
-Define the model independently of the exploration mechanism:
-
-```kotlin
-fun simulateParcelHub(actualRepairMinutes: Int = 10) {
-    createSimulation {
-        val hub = ParcelHub()
-        Arrivals(hub)
-        Sorter(hub)
-        ManualSorter(hub)
-        Induction(hub)
-        Controller(hub, actualRepairMinutes)
-    }.run(40.minutes + 1.seconds)
-}
-```
-
-The controller receives the realized repair duration as an ordinary model input. In the example it is ten minutes, but the controller does not use this information when ranking its strategies.
-
-The launcher wraps the entire simulation, including its initial ten-minute warm-up:
-
-```kotlin
-val launcher = ExplorationLauncher { simulateParcelHub() }
-val execution = launcher.run()
-println(execution.tree)
-```
-
-The launcher syntax here is a **proposed API adapter**, not a verified signature. It assumes that the launcher can execute a model factory, expose an exploration tree and replay a branch by its path. Adapt these calls to the exploration implementation; no changes to the logistics model should be necessary.
-
-Launching the model this way is important if `explore` requires an active exploration context. It also keeps replay concerns outside the model.
+| `DIVERT` | Keep A parcels off the conveyor and manually sort up to one per minute. |
 
 ## Exploring alternative futures
 
-The controller explores each response strategy against three possible repair durations. Each branch advances the entire simulation for 30 minutes, allowing all other components to interact normally.
+The outer `explore` covers the decision, the inner one the uncertain repair time. Each branch advances the entire hub by 30 minutes and leaves the original trajectory unchanged:
 
 ```kotlin
-hold(10.minutes)
-hub.failed = true
-val before = hub.counters
-val horizon = 30.minutes
-
-val evaluations = explore(Strategy.entries.toList()) { strategy ->
+val evaluations = explore(this@Controller, strategies) { strategy ->
     hub.strategy = strategy
 
-    val outcomes = explore(listOf(2, 10, 20)) { repairMinutes ->
+    val outcomes = explore(this@Controller, listOf(2, 10, 20)) { repairMinutes ->
         Repair(hub, repairMinutes)
         hold(horizon)
         hub.outcome(before, strategy, repairMinutes)
@@ -113,15 +61,14 @@ val evaluations = explore(Strategy.entries.toList()) { strategy ->
 
     Evaluation(strategy, outcomes.map { it.result })
 }
+
+val best = evaluations.minBy { it.result.expectedCost }
+hub.strategy = best.alternative
 ```
 
-The outer `explore` describes controllable decisions. The inner `explore` describes uncertain future events. All strategies are evaluated against the same repair scenarios. Neither loop represents concurrent physical copies of the hub: each branch is a separate counterfactual trajectory.
+The controller commits only the strategy. The repair time remains uncertain when the decision is made.
 
-The inner exploration returns `List<ExplorationResult<Int, Outcome>>`. Mapping each wrapper to its result produces a `List<Outcome>`, which is consumed by `Evaluation`. The outer exploration returns `List<ExplorationResult<Strategy, Evaluation>>`. We retain those wrappers and access their typed payloads through `.result` when comparing strategies. This keeps the outer exploration results available for further inspection. The structure can be nested further if additional decisions arise during execution. This example uses `.result` as the payload accessor; check the `ExplorationResult` declaration in your Kalasim version.
-
-## Consuming the results
-
-Each outcome records the operational consequences of a branch. We define a simple cost function combining parcel waiting and circulation time, recirculations, manual handling and unfinished parcels at the horizon:
+Outcomes are compared by an illustrative cost in EUR. `parcelMinutes` accumulates the parcels in the hub at the end of each minute, and `remaining` counts those left at the horizon:
 
 ```kotlin
 val cost: Double
@@ -129,133 +76,67 @@ val cost: Double
         2.0 * manual + 5.0 * remaining
 ```
 
-`parcelMinutes` is the sum of the number of parcels in the upstream queue and on the conveyor at the end of each minute. `remaining` counts both locations at the horizon. The coefficients are illustrative euro costs, not calibrated industrial estimates.
+## Results
 
-The results are aggregated per strategy:
-
-```kotlin
-data class Evaluation(val strategy: Strategy, val outcomes: List<Outcome>) {
-    val expectedCost: Double
-        get() = outcomes.map { it.cost }.average()
-}
-
-val best = evaluations.minBy { it.result.expectedCost }.result
-
-// Commit the chosen strategy in the original trajectory.
-hub.strategy = best.strategy
-```
-
-The mean assumes equally likely repair scenarios. In a real application, scenario probabilities could be estimated from repair history and used to calculate a weighted expected cost. Risk-sensitive objectives such as worst-case cost are equally possible.
-
-Crucially, the controller commits only the strategy, not the repair duration. The latter is an external event that remains uncertain when the decision is made.
-
-## Understanding the exploration tree
-
-```mermaid
-flowchart TD
-    R[Chute A fails at minute 10]
-    R --> C[Continue]
-    R --> T[Throttle]
-    R --> D[Divert]
-    C --> C2[2 min: EUR 72.60]
-    C --> C10[10 min: EUR 221.30]
-    C --> C20[20 min: EUR 548.60]
-    T --> T2[2 min: EUR 73.90]
-    T --> T10[10 min: EUR 237.60]
-    T --> T20[20 min: EUR 539.40]
-    D --> D2[2 min: EUR 81.00]
-    D --> D10[10 min: EUR 134.00]
-    D --> D20[20 min: EUR 312.40]
-    classDef selected fill:#dbeafe,stroke:#2563eb,color:#1e40af
-    class R,D,D2,D10,D20 selected
-```
-
-The nine leaves represent complete 30-minute lookahead trajectories. The selected subtree is `DIVERT`, not a single leaf, because the repair duration is not a decision variable.
+The expected cost assumes equally likely repair scenarios:
 
 | Strategy | 2-minute repair | 10-minute repair | 20-minute repair | Expected cost |
 | --- | ---: | ---: | ---: | ---: |
-| Continue | 72.60 | 221.30 | 548.60 | 280.83 |
-| Throttle | 73.90 | 237.60 | 539.40 | 283.63 |
-| Divert | 81.00 | 134.00 | 312.40 | **175.80** |
+| `CONTINUE` | 94.60 | 260.50 | 687.80 | 347.63 |
+| `THROTTLE` | 99.40 | 300.50 | 689.40 | 363.10 |
+| `DIVERT` | 103.00 | 168.60 | 363.10 | **211.57** |
 
-Continuing is cheapest for a short outage. Diversion is preferable in expectation, reducing the illustrative expected cost by 37.4% relative to continuing. This is not a comparison of static plans: the costs arise from the simulated interactions and their evolution over time.
+Each branch also returns the load of the hub over time, so all nine futures can be compared:
 
-## Exploring why a branch performs poorly
+![Waiting parcels and parcels on the conveyor over time, for each strategy and repair time](parcel_hub_files/explored_futures.png)
 
-For the 20-minute repair scenario, the following metrics reveal the cascading effect of the outage:
+When continuing, the conveyor is full within four minutes of the failure, and the queue grows quickly. With diversion, the conveyor stays clear during the outage. It only fills up after the repair, when the waiting A parcels enter.
 
-| Metric | Continue | Throttle | Divert |
+The 20-minute repair shows how the failure spreads:
+
+| Metric | `CONTINUE` | `THROTTLE` | `DIVERT` |
 | --- | ---: | ---: | ---: |
-| Parcels sorted | 44 | 45 | 70 |
-| B parcels sorted (healthy chute) | 15 | 15 | 24 |
-| Recirculations | 84 | 74 | 42 |
-| Minutes with blocked induction | 20 | 11 | 4 |
+| Parcels sorted | 61 | 61 | 96 |
+| B and C parcels sorted (healthy chutes) | 32 | 32 | 50 |
+| Recirculations | 110 | 80 | 49 |
+| Minutes with blocked induction | 19 | 3 | 4 |
 | Manually sorted parcels | 0 | 0 | 20 |
-| Parcels remaining (queue + conveyor) | 52 | 51 | 26 |
+| Parcels remaining | 67 | 67 | 32 |
 
-Even the healthy chute suffers when A parcels occupy the shared conveyor. Diversion limits this propagation. Throttling alone reduces blocking but holds parcels upstream and does not restore the failed chute's capacity.
+When continuing, the healthy chutes sort only 32 parcels, compared to 50 with diversion. Throttling avoids most of the blocking, but only by holding parcels upstream.
 
-The initial six parcels plus 90 arrivals account for all 96 parcels in each lookahead, including those sorted and those remaining.
+## Run and replay
 
-## Replaying a specific branch
+`ParcelHubLauncher` runs the exploration, which requires Linux or WSL2 and a [suitable JDK](../exploration.md). `ParcelHubReplay` replays the committed trajectory of the latest run in a regular JVM, for example to debug it. `ParcelHubPlots` creates the figure above from the same recording. To replay a single branch instead, see the [worked example](../exploration.md#worked-example-replay-another-speculative-branch-in-the-parcel-hub).
 
-A particularly interesting trajectory is continuing induction when repair takes 20 minutes. Its logical decision path is `[CONTINUE, 20]`.
+## Where else this applies
 
-The exploration tree is not simply a list of nine results. It retains the nesting of the two decisions, so a replay can target the corresponding leaf:
+The pattern is a shared transport or buffer, several outlets, and a disruption of unknown duration. It is found in many industries. These are starting points for your own model, not case studies:
 
-```mermaid
-flowchart TD
-    R[Chute A fails]
-    R -->|0| C[CONTINUE]
-    R -->|1| T[THROTTLE]
-    R -->|2| D[DIVERT]
-    C -->|0| C2[2 minutes]
-    C -->|1| C10[10 minutes]
-    C -->|2| C20[20 minutes]
-    T --> T2[2 minutes]
-    T --> T10[10 minutes]
-    T --> T20[20 minutes]
-    D --> D2[2 minutes]
-    D --> D10[10 minutes]
-    D --> D20[20 minutes]
-    classDef replay fill:#fee2e2,stroke:#dc2626,color:#991b1b
-    class R,C,C20 replay
-```
+| Industry | Shared resource | Disruption | Possible responses |
+| --- | --- | --- | --- |
+| Airport baggage handling | Sorting loop, early bag store | Make-up position fails | Hold bags in the store, sort manually |
+| Warehousing and e-commerce | Conveyor loop, AGV or shuttle aisles | Packing station or lift fails | Pause order release, use other stations |
+| Semiconductor fabs | Overhead transport, stockers | Tool goes down | Hold lots, use a backup tool |
+| Automotive | Paint shop and body buffers | Station stops | Resequence, build other variants |
+| Food and beverage | Accumulation tables between machines | Filler or labeler stops | Slow down upstream, switch the line |
+| Container terminals | Yard blocks, truck lanes | Crane fails | Limit gate entries, use another block |
+| Hospitals | Emergency department beds | Ward cannot admit patients | Open extra beds, redirect arrivals |
 
-With the illustrative zero-based path convention used by the launcher adapter, this leaf is `[0, 2]`: the first strategy and the third repair scenario.
+Some extensions need only small changes to the model:
 
-```kotlin
-launcher.replay(path = listOf(0, 2))
-```
+* **More outlets or a different product mix**: extend `Destination` and `Arrivals`.
+* **Other responses**: add a `Strategy`, for example a second person for manual sorting. `explore` evaluates it along with the others.
+* **Random arrivals and repair times**: sample them from [distributions](../basics.md#randomness-distributions), and add several futures per strategy.
+* **Repeated decisions**: let the controller explore again every few minutes, instead of only at the time of the failure.
 
-The example launcher also accepts the same path from the command line:
+Before such a model supports real decisions, estimate its parameters from your own data, and [validate it against history](../articles/2026-12-20-predict-operational-decisions.md#validate-against-history).
 
-```text
---replay 0.2
-```
+## Lessons learnt
 
-The launcher must resolve this path at the corresponding nested exploration sites. In a real implementation, use the native branch identifier or path emitted by the launcher if it differs from this convention. Positional paths are only stable while the alternatives and their order remain unchanged.
-
-Replay is a diagnostic operation: it should reproduce the selected counterfactual trajectory from the same initial conditions and allow inspection up to that branch's outcome. It must not be confused with committing the selected counterfactual strategy in the original run. If the engine resumes the parent after replay, the trace of the replayed branch and the parent's subsequent execution must be distinguished. If the engine requires the original run's recording or seed, provide it to replay rather than assuming a path alone is sufficient.
-
-The expected outcome of this branch is 84 recirculations and 52 unfinished parcels, with an operational cost of EUR 548.60. Enabling event logging or monitoring the conveyor occupancy and upstream queue length makes it possible to diagnose how the failure propagates through the hub.
-
-Notice that no `if (replay != null)` is needed inside the controller. It does not force a strategy or repair time, bypass `explore`, or implement its own branch selection. The same simulation definition is used for exploration and replay.
-
-## Why counterfactual exploration?
-
-A conventional optimizer could select a control policy, but it would still need an evaluation model to capture the consequences of conveyor saturation, recirculation, blocking and uncertain recovery. The simulation already provides that model.
-
-`explore` makes it possible to use the model itself as a predictive decision engine. Alternatives are introduced where decisions arise in the simulation, and their consequences are evaluated by letting the entire system evolve. The same model supports analysis, explanation and decision-making without a separate approximation of the dynamic system.
-
-This pattern is useful wherever local decisions can produce system-wide effects: baggage handling, automated warehouse traffic, container terminals, hospital patient flow or network congestion control.
-
-## Execution semantics
-
-The model and the launcher have separate responsibilities. `CounterfactualParcelHub.kt` contains the simulation and its predictive controller. `ParcelHubLauncher.kt` contains the proposed launcher integration and command-line replay selection.
-
-The example assumes `explore` returns `List<ExplorationResult<A, R>>`, permits suspension, isolates nested branches and restores the entire parent simulation state, including component continuations, the event queue, simulation time, model data and random state. External side effects require separate handling. The controller checks that the observable hub state is restored after exploration; this is a useful diagnostic but does not prove complete engine-level state isolation.
-
-For deterministic replay, the launcher must retain or reconstruct the relevant starting conditions, random inputs and branch decisions. The supplied model uses deterministic arrivals and processing times, making this easier to illustrate. The realized ten-minute repair is independent of the hypothetical repair durations evaluated by `explore`.
-
-The exact launcher class, `run`, tree accessor and `replay` signature have not been verified against the exploration-enabled Kalasim development branch. They are intentionally isolated in a small proposed adapter. The `.result` accessor is also assumed. The Kotlin example has not been compiled against that build. The numerical outcomes are unchanged from the independently calculated minute-resolution model.
+* **A local failure becomes a global one through shared capacity.** Chutes B and C work all the time. Still, with a 20-minute repair, they sort only 32 parcels if the hub continues as usual, instead of 60 with a quick repair.
+* **A better local metric is not a better system.** Throttling cuts the minutes with blocked induction from 19 to 3, but sorts exactly as many parcels as continuing. It moves the queue, and does not add capacity.
+* **Protect the shared resource, even at a higher unit cost.** Manual sorting costs an extra EUR 2 per parcel, but results in the lowest total cost for the 10-minute and the 20-minute repair.
+* **The best response depends on what you do not know yet.** For a 2-minute repair, continuing is the cheapest option. Comparing all strategies for the same scenarios makes this trade-off visible, and a better estimate of the repair time directly improves the decision.
+* **The disruption does not end with the repair.** With diversion, the conveyor only fills up *after* chute A is back, when the waiting parcels are released. The recovery deserves its own strategy.
+* **Record how a system evolves, not only its totals.** The totals show which strategy wins. The timeline shows why, and what to improve next.
