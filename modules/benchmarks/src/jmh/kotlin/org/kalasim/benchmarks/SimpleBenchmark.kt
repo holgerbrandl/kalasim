@@ -5,7 +5,7 @@ package org.kalasim.benchmarks
 //import com.systema.aps.scheduler.now
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.jetbrains.kotlinx.dataframe.api.toDataFrame
-import org.jetbrains.kotlinx.dataframe.io.writeCSV
+import org.jetbrains.kotlinx.dataframe.io.writeCsv
 import org.kalasim.exponential
 import org.kalasim.examples.MMcQueue
 import org.kalasim.examples.er.EmergencyRoom
@@ -159,7 +159,7 @@ object SimpleBenchmark {
             }
         }
 
-        measurements.toDataFrame().writeCSV(outputFile.toFile())
+        measurements.toDataFrame().writeCsv(file = outputFile.toFile())
 
         QuartoUtil.runQuartoInDir(benchmarkModulDir, "er_analysis.R")
     }

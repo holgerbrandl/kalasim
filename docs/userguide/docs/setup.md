@@ -8,7 +8,7 @@ To get started, simply add it as a dependency to your `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.github.holgerbrandl:kalasim:1.4.0")
+    implementation("com.github.holgerbrandl:kalasim:1.4.1")
 }
 ```
 
@@ -19,10 +19,10 @@ Optional modules are published separately under the same version. For example, t
 ```kotlin
 dependencies {
     // visualization with kravis (which requires a local R installation with ggplot2)
-    implementation("com.github.holgerbrandl:kalasim-kravis:1.4.0")
+    implementation("com.github.holgerbrandl:kalasim-kravis:1.4.1")
 
     // or visualization with lets-plot
-    implementation("com.github.holgerbrandl:kalasim-letsplot:1.4.0")
+    implementation("com.github.holgerbrandl:kalasim-letsplot:1.4.1")
 }
 ```
 

@@ -4,7 +4,7 @@ import kravis.device.SwingPlottingDevice
 import kravis.device.showFile
 import org.jetbrains.kotlinx.dataframe.api.print
 import org.jetbrains.kotlinx.dataframe.api.toDataFrame
-import org.jetbrains.kotlinx.dataframe.io.writeCSV
+import org.jetbrains.kotlinx.dataframe.io.writeCsv
 import org.kalasim.analysis.InteractionEvent
 import org.kalasim.analysis.ResourceActivityEvent
 import org.kalasim.collect
@@ -44,8 +44,8 @@ object BigER {
 
             if (true) {
 //            rae.toDataFrame().plot(xmin to 0.0)
-                rae.toDataFrame().writeCSV(outputDir.resolve("er.bookings.csv").toFile())
-                interactions.toDataFrame().writeCSV(outputDir.resolve("er.interactions.csv").toFile())
+                rae.toDataFrame().writeCsv(file = outputDir.resolve("er.bookings.csv").toFile())
+                interactions.toDataFrame().writeCsv(file = outputDir.resolve("er.interactions.csv").toFile())
 
                 QuartoUtil.runQuartoInDir(outputDir, "er_analysis.R")
             }

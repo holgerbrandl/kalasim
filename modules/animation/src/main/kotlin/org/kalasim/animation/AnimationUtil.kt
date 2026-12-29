@@ -1,13 +1,13 @@
 package org.kalasim.animation
 
-import kotlinx.coroutines.*
-import kotlinx.datetime.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.kalasim.*
 import org.kalasim.logistics.Rectangle
 import org.kalasim.misc.DependencyContext
 import org.openrndr.math.Vector2
 import java.awt.geom.Point2D
-import java.time.format.DateTimeFormatter
 import kotlin.time.Duration
 
 
@@ -25,24 +25,24 @@ fun <T : Environment> T.startSimulation(speedUp: Double = 1.0, smoothness: Int =
         }
     }
 }
+//
+//fun <K, V> Map<K, V>.cmeAvoidingCopy(): Map<K, V> {
+//    while(true) {
+//        try {
+//            return toMap()
+//        } catch(_: ConcurrentModificationException) {
+//        }
+//    }
+//}
 
-fun <K, V> Map<K, V>.cmeAvoidingCopy(): Map<K, V> {
-    while(true) {
-        try {
-            return toMap()
-        } catch(_: ConcurrentModificationException) {
-        }
-    }
-}
-
-fun <K> List<K>.cmeAvoidingCopy(): List<K> {
-    while(true) {
-        try {
-            return toList()
-        } catch(_: ConcurrentModificationException) {
-        }
-    }
-}
+//fun <K> List<K>.cmeAvoidingCopy(): List<K> {
+//    while(true) {
+//        try {
+//            return toList()
+//        } catch(_: ConcurrentModificationException) {
+//        }
+//    }
+//}
 
 
 fun <K, V> Map<K, V>.asyncCopy(): Map<K, V> {
@@ -54,14 +54,14 @@ fun <K, V> Map<K, V>.asyncCopy(): Map<K, V> {
     }
 }
 
-fun <T> Set<T>.asyncCopy(): Set<T> {
-    while(true) {
-        try {
-            return toSet()
-        } catch(_: ConcurrentModificationException) {
-        }
-    }
-}
+//fun <T> Set<T>.asyncCopy(): Set<T> {
+//    while(true) {
+//        try {
+//            return toSet()
+//        } catch(_: ConcurrentModificationException) {
+//        }
+//    }
+//}
 
 
 fun <T> List<T>.asyncCopy(): List<T> {
@@ -106,6 +106,6 @@ fun Rectangle.toOpenRendrRectangle(): org.openrndr.shape.Rectangle {
     return org.openrndr.shape.Rectangle(x, y, width, height)
 }
 
-fun Instant.format(format: String) = toLocalDateTime(TimeZone.UTC)
-    .toJavaLocalDateTime()
-    .format(DateTimeFormatter.ofPattern(format))
+//fun Instant.format(format: String) = toLocalDateTime(TimeZone.UTC)
+//    .toJavaLocalDateTime()
+//    .format(DateTimeFormatter.ofPattern(format))
