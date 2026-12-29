@@ -9,10 +9,12 @@ News, articles, and tutorials centering simulation best practices, success stori
 
 ## Latest article
 
-[Predict the Impact of Operational Decisions in Hours, Not Months](2026-12-20-predict-operational-decisions.md) (December 2026): How AI agents turn requirements into validated simulation models. For operations managers, planners and simulation professionals: what changes, what looking ahead is worth in a complete example, and how to check a model with your own data.
+[Agentic Simulation Development: From Requirements to Evidence](2026-12-29-agentic-simulation-development.md) (December 2026): A step-by-step guide for people who know their process. Describe it in eight steps, let Claude build the model from a template, and compare your options.
 
 ## 2026
 
+* [Case Study: From a Parcel Hub to an Entire Warehouse](2026-12-29-parcel-hub-case-study.md): How to respond when a chute breaks down, from a single conveyor to a warehouse with 480,000 parcels per shift.
+* [Predict the Impact of Operational Decisions in Hours, Not Months](2026-12-20-predict-operational-decisions.md): What looking ahead is worth, shown in a complete example for a packing station, and how to check a model with your own data.
 * [kalasim v1.3: Scenario Parameters Made Simple](2026-03-04-kalasim-v13.md): Define scenarios from outside a model, state rates with units, and evaluate selected periods of a run.
 * [kalasim v1.2: Models with Millions of Components](2026-01-03-kalasim-v12.md): Faster creation of components for models at full scale, and more reliable interruptions.
 

@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="ParcelWarehouse" type="JetRunConfigurationType">
+    <option name="MAIN_CLASS_NAME" value="org.kalasim.explore.examples.parcels.ParcelWarehouseLauncher" />
+    <module name="kalasim.modules.explore.test" />
+    <option name="PROGRAM_PARAMETERS" value="docs/userguide/docs/articles/2026-12-29-parcel-hub-case-study_files" />
+    <shortenClasspath name="ARGS_FILE" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

@@ -1,49 +1,33 @@
 # Predict the Impact of Operational Decisions in Hours, Not Months
 
-*How AI agents turn requirements into validated simulation models. December 20, 2026*
-
+*What looking ahead is worth, shown for a packing station. December 20, 2026*
 
 It is 1 pm, and orders are piling up. Do you call in extra people now, or wait and see? If you call too early, they stand idle. If you call too late, the backlog stays with you for the rest of the day.
 
 Operations are full of such decisions: how many people to schedule, which job to run next, when to stop a machine for maintenance. Simulation can answer them by trying each option on a model first. Yet it was rarely used for everyday decisions, because building a model took a specialist weeks or months.
 
-AI agents change this. You state what the model has to do and how you will check it, and an agent builds it, tests it and runs the experiments. A first useful result takes hours.
-
-
-![The AI-centric modeling process: you provide the requirements, an AI agent builds and extends the model, the analytics and the process around it, and you review the evidence and refine the requirements](2026-12-20-predict-operational-decisions_files/ai_centric_process.png)
+AI agents change this. You state what the model has to do and how you will check it, and an agent builds it, tests it and runs the experiments. A first useful result takes hours. This article shows what you can do with such a model. How the development with an agent works is described in [Agentic Simulation Development](2026-12-29-agentic-simulation-development.md).
 
 !!! abstract "In short"
 
-    * **Building a model becomes a matter of clear requirements.** Knowing the process counts for more than mastering a tool.
     * **Looking ahead can pay off.** In our example, a packing station with invented data, trying each option before deciding cut the cost per shift by 16% compared to the best simple rule.
     * **Trust has to be earned with your own data.** A model can run perfectly and still be wrong. Compare its predictions with what really happened before you rely on it.
-    * **People stay in charge.** Changes are reviewed and approved, and automation grows step by step.
+    * **People stay in charge.** Start with recommendations, and automate step by step.
 
 What to look for depends on your role:
 
 | If you are... | You will find | Start with |
 | --- | --- | --- |
-| Operations manager | What it can bring, what it takes, and who stays in control | [What changes](#from-craft-to-requirements), then [where it applies](#where-else-this-applies) |
+| Operations manager | What it can bring, and what it takes | [Where it applies](#where-else-this-applies), then [how to start](#getting-started) |
 | Planner or shift lead | How a daily staffing decision is improved, step by step | [The example](#the-example-a-packing-station) |
-| Simulation professional | How your work shifts to requirements, validation and experiments | [How the agent works](#the-agent-as-an-analyst), then [validation](#validate-against-history) |
-| Responsible for the IT side | How models are changed, approved and run safely | [Running it every day](#gitops-for-predictive-models) |
+| Simulation professional | How to check a predictive model, and how to develop it with an agent | [Validation](#validate-against-history), then [the development process](2026-12-29-agentic-simulation-development.md) |
+| Responsible for the IT side | How models are changed, approved and run safely | [Running it every day](#gitops-for-predictive-models), then [why `kalasim`](#why-kalasim) |
 
 You do not need to be able to program. There is some code in the example, but the text explains what it does. All results come from [code in the `kalasim` repository](https://github.com/holgerbrandl/kalasim/tree/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/packing) that you, or your agent, can run.
 
-## What changes: from craft to requirements {#from-craft-to-requirements}
+## Step by step: staffing a packing station {#the-example-a-packing-station}
 
-Until now, a specialist interviewed the people who know the process, translated what they said into a tool, and came back much later. By then, the question had often changed. With an agent, you refine the requirement and get a new model.
-
-| | Model building as a craft | Model building as a requirements process |
-| --- | --- | --- |
-| Main work | Translating a process into a tool | Stating what must be true, and checking it |
-| Key skill | Mastering the tool | Knowing the process |
-| Who can drive it | A few specialists | Whoever owns the decision |
-| A change of mind | Expensive, so it is avoided | Another iteration |
-| First useful result | Weeks or months | Hours |
-| What is worth keeping | The model | Requirements, tests and data. The model can be rebuilt. |
-
-For our packing station, the requirements fit on half a page. They are kept [next to the code](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/packing/REQUIREMENTS.md), so that an agent can work against them:
+The requirements fit on half a page. They are kept [next to the code](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/packing/REQUIREMENTS.md), so that an agent can work against them:
 
 ```markdown
 ## Purpose
@@ -64,52 +48,7 @@ Minimize the cost of flex packers (EUR 30/h) and of waiting orders (EUR 9/h each
   in about 80% of the cases.
 ```
 
-The last section matters most. A requirement without an acceptance criterion is a wish, for people and for agents.
-
-### Hours, with some conditions
-
-The example in this article, including the model, its tests, a backtest, and the comparison of policies, was built by an agent in less than an hour, including a detour we will get to. Your first model will be more complex, but the order of magnitude is realistic for the *modeling* part. In a [benchmark from November 2026](https://arxiv.org/abs/2611.10602), an agent needed a median of about two minutes per valid model for textbook-sized manufacturing tasks. In the same study, agents rebuilt a published model of an industrial welding workshop, and ran the studies with it, in about 14 minutes with a general-purpose language, and in one and a half to three hours in a 3D simulator.
-
-What agents do not speed up is everything around the model: getting access to data, agreeing on the objective, and earning trust. If your data is ready, plan for hours. If it is not, start there.
-
-### What stays with you
-
-Agents can carry out each technical step from question to controller. Some parts of the work are not technical, though:
-
-| Step | The agent | You |
-| --- | --- | --- |
-| Require | Asks questions, points out gaps and contradictions | Know the process, the objective and the constraints |
-| Build | Writes and refactors model and tests | Check that the assumptions match your process |
-| Validate | Compares predictions with history | Provide the data, judge whether it is good enough |
-| Experiment | Runs scenarios, tunes and compares policies | Choose between the options |
-| Operate | Predicts, recommends, monitors deviations | Set limits, approve changes, own the outcome |
-
-The same benchmark shows why this matters. The agent built valid models in 93 of 108 attempts. Every failure that was not caused by a usage limit was *silent*: the model was built and ran, but gave a wrong answer. Checking that a model runs caught none of these errors, and checks of its behavior caught about half.
-
-## Do I need to be a programmer? {#a-lower-technical-barrier}
-
-Many simulation tools are visual: you drag blocks onto a canvas, connect them, and fill in dialogs. This made simulation accessible to people who do not program, and it still has clear strengths. A layout on a screen is easy to discuss, animation helps to spot mistakes, and ready-made libraries cover many standard situations.
-
-The barrier did not disappear, however. It moved into hundreds of dialogs, tool-specific scripting for everything the blocks do not cover, and licenses for each person who wants to look at the model. Code had the opposite problem: it can express anything, but you had to be able to write it.
-
-Agents change this balance. You state requirements in your own words, and *reading* a model is much easier than writing it:
-
-| | Visual modeling | Code with an AI agent |
-| --- | --- | --- |
-| Getting started | Learn the tool and its blocks | Write down the requirements |
-| Unusual logic | Scripts attached to blocks | Same language as the rest of the model |
-| Reviewing a change | Often by opening both versions and comparing dialogs | Line by line, with a reason for each change |
-| Automated tests and experiments | Depends on the tool and license | Part of the normal toolchain |
-| Discussing a layout | **Strong**: the model is the picture | Needs a separate visualization |
-| Tracing how a model was built | **Strong**: limited set of known blocks | Needs readable code, tests and history |
-
-The last row deserves attention. The authors of the benchmark above argue that a model assembled from known building blocks is easier to inspect than a thousand lines of generated code. That is a fair point, and a reason to keep models small and to use a modeling language that reads like the process, instead of letting an agent write a simulation engine from scratch each time.
-
-The two approaches also combine well. An agent can add an [animation](../animation.md) or a chart to a coded model when a picture is needed.
-
-## Step by step: staffing a packing station {#the-example-a-packing-station}
-
-Let us build what the requirements above describe. A shift takes ten hours, and we charge another EUR 1 for each order still waiting at the end.[^costs] The prompts below are condensed versions of what you could ask an agent.
+A shift takes ten hours, and we charge another EUR 1 for each order still waiting at the end.[^costs] The prompts below are condensed versions of what you could ask an agent.
 
 ### Step 1: From requirements to a model
 
@@ -156,7 +95,7 @@ data class StationConfig(
 
 > *Which checks would reveal that this model is wrong, even though it runs?*
 
-This is the most valuable question to ask, because of the silent errors mentioned above. The example has five [tests](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/packing/PackingStationTest.kt):
+This is the most valuable question to ask, because many mistakes are [silent](2026-12-29-agentic-simulation-development.md#silent-errors): the model runs, and gives a wrong answer. The example has five [tests](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/packing/PackingStationTest.kt):
 
 * Each order that arrived is either packed, being packed or waiting.
 * The same random seed gives exactly the same shift.
@@ -263,34 +202,6 @@ Every run is recorded, and can be [replayed](../exploration.md#7-execution-journ
 !!! note "Exploration is experimental"
 
     The module is optional, needs Linux or WSL and a specific JDK, and has to be built from source at the time of writing. The model, the tests and the simple policies run on any regular JVM.
-
-## What the agent does in between {#the-agent-as-an-analyst}
-
-The steps above may look like a sequence of prompts and answers. In fact, most of the work happens in between, because an agent can *run* what it builds. It compiles the model, executes experiments, reads the results, forms a hypothesis about what is odd, and changes the model or asks you about the requirement. It repeats this until the acceptance criteria are met.
-
-```mermaid
-flowchart LR
-    Q[Requirements] --> B[Build or refine<br>the model]
-    B --> R[Run tests and<br>experiments]
-    R --> A[Analyze:<br>what does not fit?]
-    A -->|Mistake in the model| B
-    A -->|Gap in the requirements| Y[Ask the<br>process owner]
-    Y --> Q
-    A -->|Criteria met| D[Result with<br>evidence]
-```
-
-This is how the example in this article came about. A few iterations were:
-
-| Observation | Conclusion of the agent | Refinement |
-| --- | --- | --- |
-| The predictive controller was only compared with policies that ignore the forecast | The comparison is unfair | Added the timetable policy |
-| The backtest reported a mean wait of about 1 minute, where earlier runs with the same crew size had 5.7 minutes | Both cannot be right | Checked how demand varies between shifts |
-| The demand level was the same for almost all shifts | The requirement "some days are busier" is violated | Fixed the random numbers, added a test |
-| With the fix, the reactive policy was best at 3 orders per packer instead of 2 | Settings tuned with the wrong model are obsolete | Repeated all experiments |
-
-Industrial engineers will recognize the pattern. Define the problem, measure, analyze, improve, and control the result: it is the improvement cycle they have always used. What changes is the cost of an iteration. If it takes minutes, you can afford to question a result that looks fine, try the policy that is probably worse, or start over with a better requirement.
-
-It also shows where you are needed. An agent can detect that two numbers contradict each other. It cannot know that packers have to fetch cartons, unless you or your data say so. Ask it to report open questions and discarded results, and not only the final answer.
 
 ## Can I trust it? Validate against history {#validate-against-history}
 
@@ -407,7 +318,7 @@ flowchart LR
     R --> O
 ```
 
-A pipeline runs the tests, the backtest and the comparison of policies for each proposal:
+A pipeline runs the tests, the backtest and the comparison of policies for each proposal. The [kalasim starter](https://github.com/holgerbrandl/kalasim-starter) already contains the first part, and you add the others for your model:
 
 ```yaml
 # .github/workflows/model.yml
@@ -434,7 +345,7 @@ This has practical advantages, in particular if agents do most of the work:
 
 Visual tools can be put under version control too. The benefit is limited, however, if a model is stored in a format that cannot be meaningfully compared or merged.
 
-### From recommendation to automation
+### From recommendation to automation {#from-recommendation-to-automation}
 
 Do not start with a system that acts on its own. Raise the level of automation as evidence accumulates:
 
@@ -483,11 +394,10 @@ If a simple rule performs as well as the predictive controller, use the rule. Th
 * **The numbers are for a made-up station.** They show how the method works, not what you will save.
 * **The controller had a good forecast.** Its forecast has the right shape, and is only off by the unknown level of the day. This was already enough to lose on the busiest days. With a wrong forecast, the advantage will shrink, or turn into a loss.
 * **Prediction takes time.** One decision with 30 branches took about three seconds, using eight parallel processes. That is fine for a decision every half hour, but not for one every second.
-* **More agents do not mean more truth.** An agent that writes the model and its tests can make the same mistake twice. Validate with real data, and let someone who knows the process review the requirements.
 
 ## Why `kalasim` fits {#why-kalasim}
 
-This section is for those who choose the tools. Agents can work with any simulation framework that is based on code, and popular ones have an advantage: there are more examples to learn from. In the benchmark mentioned above, an agent did very well with a widely used Python library. We have not measured whether agents work better with `kalasim`. We can explain, however, which of its properties helped in the example:
+This section is for those who choose the tools. Agents can work with any simulation framework that is based on code, and popular ones have an advantage: there are more examples to learn from. In a [benchmark from November 2026](https://arxiv.org/abs/2611.10602), an agent did very well with a widely used Python library. We have not measured whether agents work better with `kalasim`. We can explain, however, which of its properties helped with the packing station:
 
 | What the agent has to do | What helps in `kalasim` | What is common elsewhere |
 | --- | --- | --- |
@@ -511,6 +421,8 @@ None of this prevents silent errors. The mistake with the random numbers was mad
 4. Let the agent build the model and the tests, and validate it with data it has not seen.
 5. Compare simple policies. Look ahead only if they leave something to gain.
 6. Put everything in a repository from day one, and let changes arrive as pull requests.
+
+The guide to [agentic simulation development](2026-12-29-agentic-simulation-development.md) explains these steps in detail, and comes with a template to start from.
 
 The [setup](../setup.md) guide explains how to add `kalasim` to a project, and the [examples](../examples.md) are good material for you and your agent. We would love to hear what you build in the [discussion forum](https://github.com/holgerbrandl/kalasim/discussions).
 
@@ -537,29 +449,6 @@ station.packers.requesters.queueLengthTimeline.display()
 ```
 
 The figures above were created with [kravis](https://github.com/holgerbrandl/kravis), one of the supported [visualization](../visualization.md) libraries. Their [source code](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/packing/PackingPlots.kt) is part of the example.
-
-## How we work: requirements in, evidence out {#how-we-work}
-
-*Added on December 29, 2026*
-
-The process in this article is also how we now develop our examples, and the articles about them. The maintainer provides the requirements. The agent, in our case Claude, builds and extends three things that belong together:
-
-* **The model**: code, assumptions and tests.
-* **The analytics**: experiments, independent checks and figures.
-* **The process around it**: how the model is run and replayed, and how it is documented.
-
-The [parcel hub](../examples/parcel_hub.md) is a recent example. A chute of a sorting hub fails, and a controller explores nine possible futures before it responds. These requirements, slightly condensed, were enough to extend it:
-
-| Requirement of the maintainer | What the agent did |
-| --- | --- |
-| *Include chute C in the model.* | Extended the model, and scaled the shared capacity to the additional parcels. Reported this as its own assumption, to be confirmed. |
-| *Use the same structure as the other examples.* | Restructured how the example is launched and replayed, and updated the documentation that refers to it. |
-| *Shorten the page, and add a summary.* | Rewrote the page, and recomputed all numbers for the new model. A second, independent implementation gave the same results. |
-| *Show data from a simulation run.* | Noticed that runs only recorded totals. Extended the model to record the load of the hub over time, ran the exploration, replayed it with an identical result, and created the figure. |
-
-None of the requirements says *how*. The last one is typical: a request for a figure turned into a change of the model, a new run and a new analysis, because the agent can work on all of them.
-
-The maintainer still decides what is worth building, whether an assumption is acceptable, which runs are started, and what is published. Changes are reviewed before they are committed.
 
 ---
 

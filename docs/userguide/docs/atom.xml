@@ -7,18 +7,50 @@
     <link href="https://kalasim.org/" rel="self" />
     <link href="https://kalasim.org/" />
     <id>urn:uuid:5c32a224-9258-48d2-90d1-3fef0d8345ab</id>
-    <updated>2026-12-20T09:00:00Z</updated>
+    <updated>2026-12-29T09:00:00Z</updated>
 
+
+    <entry>
+        <title>Agentic Simulation Development: From Requirements to Evidence</title>
+        <link href="https://kalasim.org/articles/2026-12-29-agentic-simulation-development/"/>
+        <id>urn:uuid:1f9075fb-fd14-4e6a-aabd-36a13e094257</id>
+        <updated>2026-12-29T09:00:00Z</updated>
+        <summary>A step-by-step guide for people who know their process</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Describe your process in eight steps, let Claude build the model from a template, and compare your options.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>Case Study: From a Parcel Hub to an Entire Warehouse</title>
+        <link href="https://kalasim.org/articles/2026-12-29-parcel-hub-case-study/"/>
+        <id>urn:uuid:ddc67ac1-0e48-46dd-8627-ea9c9abeffeb</id>
+        <updated>2026-12-29T09:00:00Z</updated>
+        <summary>Eight questions, two models, and what happens when a chute breaks down</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>How to respond when a chute breaks down, from a single conveyor to a warehouse with 480,000 parcels per shift.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
 
     <entry>
         <title>Predict the Impact of Operational Decisions in Hours, Not Months</title>
         <link href="https://kalasim.org/articles/2026-12-20-predict-operational-decisions/"/>
         <id>urn:uuid:c5b09cd4-92cc-4a9e-a18f-9c959ad875fa</id>
         <updated>2026-12-20T09:00:00Z</updated>
-        <summary>How AI agents turn requirements into validated simulation models</summary>
+        <summary>What looking ahead is worth, shown for a packing station</summary>
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
-                <p>For operations managers, planners and simulation professionals: what changes, what looking ahead is worth, and how to check a model with your own data.</p>
+                <p>For operations managers, planners and simulation professionals: what looking ahead is worth, and how to check a model with your own data.</p>
             </div>
         </content>
         <author>
