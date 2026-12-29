@@ -1,0 +1,95 @@
+:root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --line: #303030;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+    --warning: #fbb315;
+    --critical: #dc3c3d;
+    --good: #0aac23;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    background: var(--page);
+    color: var(--ink);
+    font: 14px/1.45 system-ui, "Segoe UI", sans-serif;
+}
+
+header { display: flex; align-items: baseline; gap: 12px; padding: 10px 16px; }
+h1 { margin: 0; font-size: 17px; font-weight: 600; }
+header p { margin: 0; color: var(--ink-2); }
+h2 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 288px; min-height: 0; }
+
+#stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--surface); }
+#stage canvas { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+#stage canvas.dragging { cursor: grabbing; }
+#message { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: 40em; padding: 16px; }
+#message[hidden] { display: none; }
+#fit { position: absolute; right: 12px; bottom: 12px; z-index: 1; }
+
+aside { overflow-y: auto; padding: 14px 16px; display: grid; gap: 18px; align-content: start; }
+ul, dl { list-style: none; margin: 0; padding: 0; }
+
+#totals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+#totals dt { color: var(--ink-2); font-size: 12px; }
+#totals dd { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.2; }
+
+#trends { display: grid; gap: 12px; }
+.trend { position: relative; }
+.trend header { padding: 0; justify-content: space-between; }
+.trend header span { color: var(--ink-2); font-size: 12px; }
+.trend header b { font-variant-numeric: tabular-nums; }
+.trend svg { display: block; width: 100%; height: 38px; cursor: pointer; overflow: visible; }
+.trend .past { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.trend .future { fill: none; stroke: #474747; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.trend .base { stroke: var(--line); vector-effect: non-scaling-stroke; }
+.trend .cursor { stroke: var(--ink-2); vector-effect: non-scaling-stroke; }
+.tip {
+    position: absolute; top: -8px; transform: translateX(-50%); padding: 2px 8px; white-space: nowrap;
+    background: #303030; border-radius: 4px; font-size: 12px; pointer-events: none;
+}
+
+#destinations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 8px; }
+#destinations li, .check { display: flex; align-items: center; gap: 8px; }
+.swatch { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+.swatch.waiting { border: 2px solid var(--warning); }
+
+#machines li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+#machines .up { color: var(--ink-2); }
+#machines .state::before { content: "● "; color: var(--good); }
+#machines .down .state::before { content: "■ "; color: var(--critical); }
+#machines .repair .state::before { content: "▲ "; color: var(--warning); }
+#selection { color: var(--ink-2); }
+#selection b { color: var(--ink); display: block; }
+
+footer { display: flex; align-items: center; gap: 14px; padding: 10px 16px; }
+#clock { font-variant-numeric: tabular-nums; min-width: 4.5em; font-size: 16px; font-weight: 600; }
+#timeline { position: relative; flex: 1; min-width: 80px; }
+#seek { width: 100%; margin: 0; display: block; accent-color: var(--ink); }
+#downtimes { position: relative; height: 4px; margin: 0 8px 2px; }
+#downtimes i { position: absolute; top: 0; bottom: 0; min-width: 2px; background: var(--critical); }
+
+button, select {
+    font: inherit; color: var(--ink); background: #262626; border: 1px solid #474747; border-radius: 6px;
+    padding: 5px 12px;
+}
+button:hover, select:hover { background: #303030; }
+#play { min-width: 5em; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+@media (max-width: 860px) {
+    body { height: auto; min-height: 100vh; }
+    main { grid-template-columns: minmax(0, 1fr); }
+    #stage { height: 56vh; }
+    footer { position: sticky; bottom: 0; background: var(--page); flex-wrap: wrap; }
+    #timeline { order: 1; flex-basis: 100%; }
+}

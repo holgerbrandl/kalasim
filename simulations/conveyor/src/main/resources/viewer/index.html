@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>kalasim conveyor</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Conveyor system</h1>
+    <p>Simulated with kalasim</p>
+</header>
+
+<main>
+    <div id="stage" aria-label="Animated floor plan of the conveyor system" role="img">
+        <p id="message" role="status">Loading recording…</p>
+        <button id="fit" type="button" title="Show the entire plant (F)">Fit view</button>
+    </div>
+
+    <aside>
+        <section>
+            <h2>Parcels</h2>
+            <dl id="totals"></dl>
+        </section>
+        <section id="trends" aria-label="Development over time"></section>
+        <section>
+            <h2>Destinations</h2>
+            <ul id="destinations"></ul>
+            <label class="check"><input id="blocked" type="checkbox" checked>
+                <span class="swatch waiting"></span>Outline waiting parcels</label>
+        </section>
+        <section>
+            <h2>Breakdowns</h2>
+            <ul id="machines"></ul>
+        </section>
+        <section>
+            <h2>Selection</h2>
+            <div id="selection">Click a parcel or pallet to trace its route.</div>
+        </section>
+    </aside>
+</main>
+
+<footer>
+    <button id="play" type="button" title="Play or pause (space)">Play</button>
+    <output id="clock">0:00:00</output>
+    <div id="timeline">
+        <div id="downtimes" aria-hidden="true"></div>
+        <input id="seek" type="range" min="0" value="0" step="1" aria-label="Simulation time">
+    </div>
+    <label>Speed
+        <select id="speed">
+            <option value="1">1×</option>
+            <option value="4">4×</option>
+            <option value="10" selected>10×</option>
+            <option value="30">30×</option>
+            <option value="60">60×</option>
+        </select>
+    </label>
+</footer>
+
+<script src="vendor/pixi-8.24.0.min.js"></script>
+<script src="recording.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
