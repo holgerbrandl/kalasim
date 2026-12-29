@@ -1,7 +1,5 @@
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-
 plugins {
-    kotlin("jvm") version "1.6.10"
+    kotlin("jvm") version "2.4.21"
 }
 
 group = "org.kalasim.examples"
@@ -14,18 +12,16 @@ repositories {
 
 dependencies {
     testImplementation(kotlin("test"))
-    implementation("io.jumpco.open:kfsm-jvm:1.4.31")
-//    implementation "com.github.holgerbrandl:kalasim:0.6.8"
-    implementation("com.github.holgerbrandl:kalasim:0.7.97")
+    implementation("io.jumpco.open:kfsm-jvm:1.6.1")
 
+    implementation("com.github.holgerbrandl:kalasim:1.3.6")
+    implementation("com.github.holgerbrandl:kalasim-kravis:1.3.6")
+}
 
-    implementation("com.github.holgerbrandl:kravis:0.8.5")
+kotlin {
+    jvmToolchain(25)
 }
 
 tasks.test {
     useJUnitPlatform()
-}
-
-tasks.withType<KotlinCompile>() {
-    kotlinOptions.jvmTarget = "1.8"
 }

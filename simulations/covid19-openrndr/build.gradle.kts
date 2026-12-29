@@ -1,7 +1,5 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import org.gradle.internal.os.OperatingSystem
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-import org.gradle.nativeplatform.platform.internal.DefaultNativePlatform
 
 /* the name of this project, default is the template version but you are free to change these */
 group = "org.openrndr.template"
@@ -67,10 +65,10 @@ val openrndrFeatures = setOf(
 
 /*  Which version of OPENRNDR and ORX should be used? */
 val openrndrUseSnapshot = false
-val openrndrVersion = if (openrndrUseSnapshot) "0.4.0-SNAPSHOT" else "0.3.58"
+val openrndrVersion = if (openrndrUseSnapshot) "0.4.4-SNAPSHOT" else "0.4.3"
 
 val orxUseSnapshot = false
-val orxVersion = if (orxUseSnapshot) "0.4.0-SNAPSHOT" else "0.3.58"
+val orxVersion = if (orxUseSnapshot) "0.4.4-SNAPSHOT" else "0.4.3"
 
 
 
@@ -87,8 +85,8 @@ val openrndrOs = if (project.hasProperty("targetPlatform")) {
 } else when (OperatingSystem.current()) {
     OperatingSystem.WINDOWS -> "windows"
     OperatingSystem.MAC_OS -> "macos"
-    OperatingSystem.LINUX -> when(val h = DefaultNativePlatform("current").architecture.name) {
-        "x86-64" -> "linux-x64"
+    OperatingSystem.LINUX -> when(val h = System.getProperty("os.arch")) {
+        "x86-64", "amd64" -> "linux-x64"
         "aarch64" -> "linux-arm64"
         else ->throw IllegalArgumentException("architecture not supported: $h")
     }
@@ -105,13 +103,11 @@ enum class Logging {
 /*  What type of logging should this project use? */
 val applicationLogging = Logging.FULL
 
-val kotlinVersion = "1.5.0"
-
 plugins {
-    java
-    kotlin("jvm") version("1.5.0")
-    id("com.github.johnrengelman.shadow") version ("6.1.0")
-    id("org.beryx.runtime") version ("1.11.4")
+    application
+    kotlin("jvm") version "2.4.21"
+    id("com.gradleup.shadow") version "9.6.1"
+    id("org.beryx.runtime") version "2.0.1"
 }
 
 repositories {
@@ -119,7 +115,6 @@ repositories {
     if (openrndrUseSnapshot || orxUseSnapshot || true) {
         mavenLocal()
     }
-    maven(url = "https://maven.openrndr.org")
 }
 
 fun DependencyHandler.orx(module: String): Any {
@@ -154,12 +149,7 @@ dependencies {
     implementation(openrndr("extensions"))
     implementation(openrndr("filter"))
 
-    implementation("org.jetbrains.kotlinx", "kotlinx-coroutines-core","1.5.0-RC")
-    implementation("io.github.microutils", "kotlin-logging-jvm","2.0.6")
-
-//    implementation("com.github.holgerbrandl:kalasim:0.7.91")
-    implementation("com.github.holgerbrandl:kalasim:0.7.92-SNAPSHOT")
-
+    implementation("com.github.holgerbrandl:kalasim:1.3.6")
 
     when(applicationLogging) {
         Logging.NONE -> {
@@ -184,21 +174,20 @@ dependencies {
         implementation(orx(feature))
     }
 
-    implementation(kotlin("stdlib-jdk8"))
-    testImplementation("junit", "junit", "4.12")
+    testImplementation(kotlin("test"))
 }
 
 // --------------------------------------------------------------------------------------------------------------------
-//
-//configure<JavaPluginConvention> {
-//    sourceCompatibility = JavaVersion.VERSION_1_8
-//}
-//tasks.withType<KotlinCompile> {
-//    kotlinOptions.jvmTarget = "1.8"
-//}
 
 
-project.setProperty("mainClassName", applicationMainClass)
+kotlin {
+    jvmToolchain(25)
+}
+
+application {
+    mainClass.set(applicationMainClass)
+}
+
 tasks {
     named<ShadowJar>("shadowJar") {
         manifest {
@@ -235,7 +224,7 @@ tasks {
 
 tasks.register<Zip>("jpackageZip") {
     archiveFileName.set("openrndr-application-$openrndrOs.zip")
-    from("$buildDir/jpackage") {
+    from(layout.buildDirectory.dir("jpackage")) {
         include("**/*")
     }
 }

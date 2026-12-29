@@ -1,33 +1,29 @@
 package jukebox
 
-import JBEvent
-import JukeBoxFSM
 import org.kalasim.*
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 
 fun main() {
-    createSimulation {
-
-        val jukeBox = JukeBoxFSM(this)
+    createSimulation(enableComponentLogger = true) {
+        val jukeBox = JukeBox()
 
         class Visitor : Component() {
             override fun process() = sequence {
-                // go to the jukebox nd ask for a song
-                jukeBox.insertCoin()
-
-                if (jukeBox.isShowingMenu) {
-                    hold(1, description = "studying song list")
-                    jukeBox.fsm.sendEvent(JBEvent.SelectSong)
-                    hold(10, description = "listening")
-                }else{
-                    hold(1, description = "leaving")
+                // go to the jukebox and ask for a song
+                if(jukeBox.insertCoin()) {
+                    hold(1.minutes, "studying song list")
+                    jukeBox.selectSong()
+                    hold(SONG_DURATION, "listening")
+                } else {
+                    hold(1.minutes, "leaving")
                 }
-
             }
         }
 
-        ComponentGenerator(exponential(5)) { Visitor() }
+        ComponentGenerator(exponential(5.minutes)) { Visitor() }
 
         // run sim
-        run(600)
+        run(10.hours)
     }
 }

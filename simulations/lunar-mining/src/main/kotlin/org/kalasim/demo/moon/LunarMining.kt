@@ -1,13 +1,11 @@
 package org.kalasim.demo.moon
 
 import org.kalasim.*
-import org.kalasim.animation.AnimationComponent
+import org.kalasim.animation.*
 import org.kalasim.misc.roundAny
 import org.kalasim.demo.moon.HarvesterState.*
 import java.awt.Dimension
-import java.awt.geom.Point2D
 import java.lang.Math.pow
-import kotlin.time.DurationUnit
 import kotlin.math.*
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
@@ -22,11 +20,12 @@ class Deposit(val gridPosition: GridPosition, size: Int) : DepletableResource(ca
 
 /** A discrete position on the surface */
 data class GridPosition(val x: Int, val y: Int) {
-    val mapCoordinates: Point2D
-        get() = Point2D.Double(x * 10.0, y * 10.0)
+    /** The location on the map in meters. A grid unit has a length of 10 meters. */
+    val mapCoordinates: Point
+        get() = Point(x * 10.0, y * 10.0)
 
     fun distance(other: GridPosition) =
-        sqrt(pow((x - other.x).toDouble(), 2.0) - pow((y - other.y).toDouble(), 2.0))
+        sqrt(pow((x - other.x).toDouble(), 2.0) + pow((y - other.y).toDouble(), 2.0))
 }
 
 class DepositMap(
@@ -58,7 +57,7 @@ class DepositMap(
 }
 
 
-class Harvester(initialPosition: GridPosition, private val gridUnitsPerHour: Double = 0.5) :
+class Harvester(initialPosition: GridPosition, private val speed: Speed = 0.03.kmh) :
     AnimationComponent(initialPosition.mapCoordinates, process = Harvester::searching) {
 
     val state = State(STANDBY)
@@ -122,7 +121,7 @@ class Harvester(initialPosition: GridPosition, private val gridUnitsPerHour: Dou
 
     private suspend fun SequenceScope<Component>.moveTo(gridPosition: GridPosition, description: String? = null) {
         currentState = MOVING
-        move(gridPosition.mapCoordinates, gridUnitsPerHour, description = description)
+        move(gridPosition.mapCoordinates, speed, description = description)
         this@Harvester.gridPosition = gridPosition
     }
 
@@ -195,7 +194,7 @@ class Base : Component(process=Base::consumeWater) {
     val knownDeposits = mutableListOf<Deposit>()
 
     // a list of previously scanned positions
-    val scanHistory = mutableMapOf<GridPosition, TickTime>()
+    val scanHistory = mutableMapOf<GridPosition, SimTime>()
 
     val refinery = DepletableResource(capacity = Int.MAX_VALUE, initialLevel = 100)
 

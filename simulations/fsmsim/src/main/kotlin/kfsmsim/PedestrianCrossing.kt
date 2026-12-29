@@ -1,136 +1,111 @@
-import CrossingEvents.*
-import io.jumpco.open.kfsm.async.asyncStateMachine
-import org.kalasim.Component
-import org.kalasim.State
-import org.kalasim.createSimulation
+package kfsmsim
 
-enum class CrossingEvents {
-    PedRequest, TogglePedGreen, ToggleStreetGreen
+import io.jumpco.open.kfsm.stateMachine
+import kfsmsim.CrossingEvent.PedRequest
+import kfsmsim.CrossingEvent.PhaseCompleted
+import kfsmsim.CrossingPhase.*
+import org.kalasim.*
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.DurationUnit
+
+enum class PedTrafficLight { Red, Green }
+enum class TrafficLight { Red, Yellow, Green }
+
+enum class CrossingEvent { PedRequest, PhaseCompleted }
+
+/** The phases of the crossing. Phases without a duration last until a pedestrian requests to cross the street. */
+enum class CrossingPhase(val duration: Duration? = null) {
+    StreetGreen,
+    StreetAttention(5.seconds),
+    StreetRed(2.seconds),
+    PedGreen(15.seconds),
+    PedRed(3.seconds),
+    StreetPrepare(3.seconds)
 }
 
-enum class CrossingStates {
-    // State: Off
-    Off, YellowOn, YellowOff,
-
-    // PedWait
-    PedWaitingOn, PedWaitingOff,
-    StreetAttention,
-
-    StreetRed, PedGreen, PedRed, StreetPrepare, StreetGreen, Safe
-}
-
-//class PedCrossingFSM {
-//
-//}
+/**
+ * A pedestrian crossing. The state-machine defines the order of the phases and controls the traffic lights.
+ *
+ * Actions of a state-machine must not use suspending interactions such as `hold()`. Instead, the process of the
+ * component keeps track of the time, and informs the state-machine once a phase has been completed.
+ *
+ * Adopted from https://www.hackster.io/robin-herrmann/traffic-lights-using-finite-state-machine-in-c-for-arduino-26169c
+ */
 class PedCrossing : Component() {
 
     val pedRequest = State(false)
     val ped = State(PedTrafficLight.Red)
+    val street = State(TrafficLight.Green)
 
+    private val fsm = definition.create(this)
 
-    val pedTL = PedTrafficLight.Red
-    val trafficLight = TrafficLight.Red
+    override fun process() = sequence {
+        while(true) {
+            val phase = fsm.currentState
 
-    val fsm = definition.create(this)
-
-    fun pedRequest() {
-        fsm.sendEvent(PedRequest)
-    }
-
-    fun enablePedCrossing() {
-        fsm.sendEvent(TogglePedGreen)
-    }
-
-    fun disablePedCrossing() {
-        fsm.sendEvent(ToggleStreetGreen)
-    }
-
-    override fun process() = sequence<Component> {
-
-
-        hol23()
-
-
-        val fsm = asyncStateMachine(CrossingStates.values().toSet(), values().toSet(), PedCrossing::class) {
-
-            suspend fun SequenceScope<Component>.holdSim(time: Number, callback: () -> Unit) {
-//                with(this@PedCrossing) {
-//                    with(this@PedCrossing) {
-                hold(time)
-//                    }
-                callback()
-//                object : Component() {
-//                    override fun process() = sequence {
-//                        hold(time)
-//                        callback()
-//                    }
-//                }
+            if(phase.duration == null) {
+                wait(pedRequest, true)
+                fsm.sendEvent(PedRequest)
+            } else {
+                hold(phase.duration, phase.name)
+                fsm.sendEvent(PhaseCompleted)
             }
-
-            // test if  this construct compiles
-            holdSim(1) {}
-
-            initialState {
-                CrossingStates.Safe
-            }
-
-
-            // define state-machine
-            whenState(CrossingStates.StreetGreen) {
-                onEntry(action = { crossingStates, crossingStates2, any ->
-                    hold(2)
-                })
-                onEvent(PedRequest) {
-//                    with(this@PedCrossing)
-//                    {
-//                       hold(2)
-//                    }
-                    hol23()
-                    this@sequence.hold(23)
-//                    holdSim(2) { enablePedCrossing() }
-                }
-            }
-
-            whenState(CrossingStates.StreetGreen) {
-//                timeout(CrossingStates.StreetGreen, 1) {
-//                    hold(1)
-//                }
-                onEvent(PedRequest) {
-                    holdSim(2) { enablePedCrossing() }
-//                        hold()
-                }
-            }
-
-            whenState(CrossingStates.Safe) {
-
-            }
-//            stateMap("off", setOf()){
-//            }
-
-
-        }.build().create(PedCrossing())
-    }
-
-    private suspend fun SequenceScope<Component>.hol23() {
-        this.hold(23)
+        }
     }
 
     companion object {
-        // adopted from https://www.hackster.io/robin-herrmann/traffic-lights-using-finite-state-machine-in-c-for-arduino-26169c
-        val definition =
+        private val definition =
+            stateMachine(CrossingPhase.entries.toSet(), CrossingEvent.entries.toSet(), PedCrossing::class) {
+                initialState { StreetGreen }
+
+                whenState(StreetGreen) {
+                    onEvent(PedRequest to StreetAttention) { street.value = TrafficLight.Yellow }
+                }
+
+                whenState(StreetAttention) {
+                    onEvent(PhaseCompleted to StreetRed) { street.value = TrafficLight.Red }
+                }
+
+                whenState(StreetRed) {
+                    onEvent(PhaseCompleted to PedGreen) {
+                        ped.value = PedTrafficLight.Green
+                        pedRequest.value = false
+                    }
+                }
+
+                whenState(PedGreen) {
+                    onEvent(PhaseCompleted to PedRed) { ped.value = PedTrafficLight.Red }
+                }
+
+                whenState(PedRed) {
+                    onEvent(PhaseCompleted to StreetPrepare) { street.value = TrafficLight.Yellow }
+                }
+
+                whenState(StreetPrepare) {
+                    onEvent(PhaseCompleted to StreetGreen) { street.value = TrafficLight.Green }
+                }
+            }.build()
+    }
+}
+
+class Pedestrian(private val crossing: PedCrossing) : Component() {
+    override fun process() = sequence {
+        if(crossing.ped.value != PedTrafficLight.Green) crossing.pedRequest.value = true
+
+        wait(crossing.ped, PedTrafficLight.Green)
+
+        hold(10.seconds, "passing")
     }
 }
 
 fun main() {
-    createSimulation() {
-        val pedCrossing = PedCrossing()
+    createSimulation(enableComponentLogger = true, tickDurationUnit = DurationUnit.SECONDS) {
+        val crossing = PedCrossing()
 
-        pedCrossing.fsm.sendEvent(PedRequest)
+        ComponentGenerator(exponential(30.seconds)) { Pedestrian(crossing) }
 
-
-        run(5)
+        run(5.minutes)
     }
 }
-
-enum class PedTrafficLight { Red, Green }
-enum class TrafficLight { Red, Yellow, Green }

@@ -1,15 +1,16 @@
 import covid19.Covid19
 import covid19.PersonStatusEvent
-import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.kalasim.ClockSync
 import org.kalasim.misc.DependencyContext
-import org.kalasim.seconds
 import org.openrndr.application
 import org.openrndr.color.ColorRGBa
 import org.openrndr.math.IntVector2
 import org.openrndr.math.Vector2
-import kotlin.time.Duration
+import java.util.concurrent.ConcurrentHashMap
+import kotlin.time.Duration.Companion.seconds
 
 // evolve a sim while running the visualization
 fun main() = application {
@@ -20,14 +21,13 @@ fun main() = application {
     }
     program {
 
-//        var now: TickTime = 0.tt
-
-        val currentPopulation = mutableMapOf<String, PersonStatusEvent>()
+        // populated by the simulation while being consumed by the rendering thread
+        val currentPopulation = ConcurrentHashMap<String, PersonStatusEvent>()
 
         val covid19 = Covid19()
 
         // Start a log consumer
-        GlobalScope.launch {
+        CoroutineScope(Dispatchers.Default).launch {
             // restore context in thread
             DependencyContext.setKoin(covid19.getKoin())
 
@@ -35,7 +35,6 @@ fun main() = application {
                 ClockSync(tickDuration = 1.seconds, syncsPerTick = 10)
 
                 addEventListener<PersonStatusEvent> {
-                    now = it.time
                     currentPopulation[it.person] = it
                 }
 

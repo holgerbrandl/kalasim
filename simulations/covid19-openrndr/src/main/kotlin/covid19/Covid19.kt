@@ -1,8 +1,9 @@
 package covid19
 
 import org.kalasim.*
-import org.kalasim.monitors.MetricTimeline
-import java.util.*
+import org.kalasim.monitors.IntTimeline
+import kotlin.time.Duration.Companion.days
+import kotlin.time.DurationUnit
 
 
 var CONTACT_INFECTION_PROBABILITY = 0.9
@@ -20,16 +21,16 @@ data class Position(val x: Double, val y: Double) {
 
 
 class Infection(val person: Person) : Component() {
-    val convalescenceTime = normal(12, 2).clip(0)
+    val convalescenceTime = normal(12.days, 2.days, rectify = true)
 
     init {
         person.sick = true
-        get<MetricTimeline>().inc()
+        get<IntTimeline>().inc()
     }
 
     override fun process() = sequence {
         // wait for symptoms
-//        hold(normal(4,2)())
+//        hold(normal(4.days, 2.days)())
 //
 //        sequence<Component>{
 //            person.let{
@@ -37,10 +38,10 @@ class Infection(val person: Person) : Component() {
 //            }
 //        }.toList()
 
-        hold(convalescenceTime().run { if (this < 0) 0 else this })
+        hold(convalescenceTime())
         person.sick = false
         person.immune = true
-        get<MetricTimeline>().dec()
+        get<IntTimeline>().dec()
 
         // undo quarantaine
 //        person.activate()
@@ -51,6 +52,9 @@ class Person(var position: Position, var sick: Boolean = false, var immune : Boo
 
     val personTracker = get<PersonTracker>()
 
+    // 100 actions per day
+    val timeBetweenActions = uniform(0.days, 0.08.days)
+
     override fun process() = sequence {
         while (true) {
             //move around
@@ -58,7 +62,7 @@ class Person(var position: Position, var sick: Boolean = false, var immune : Boo
 
             // if in contact check for risk for infection
             if(!immune && personTracker.hasSickContact(this@Person)){
-                if(CONTACT_INFECTION_PROBABILITY > Random().nextDouble()) {
+                if(CONTACT_INFECTION_PROBABILITY > random.nextDouble()) {
                     Infection(this@Person)
 
 
@@ -69,13 +73,12 @@ class Person(var position: Position, var sick: Boolean = false, var immune : Boo
 
             log(PersonStatusEvent(now, this@Person))
 
-            // 100 actions per day
-            hold(uniform(0, 0.08).sample())
+            hold(timeBetweenActions())
         }
     }
 }
 
-class PersonStatusEvent(now:TickTime, person: Person):Event(now) {
+class PersonStatusEvent(now: SimTime, person: Person):Event(now) {
     val person = person.name
     val position = person.position.copy()
     val sick = person.sick
@@ -108,12 +111,12 @@ class PersonTracker(environment: Environment) {
         }
 }
 
-class Covid19 : Environment() {
+class Covid19 : Environment(tickDurationUnit = DurationUnit.DAYS) {
     init {
         dependency { PersonTracker(this) }
-        dependency { MetricTimeline("sick_monitor") }
+        dependency { IntTimeline("sick_monitor") }
 
-        eventLog()
+        enableEventLog()
 
         val populationManager = get<PersonTracker>()
 
@@ -122,7 +125,7 @@ class Covid19 : Environment() {
         // add a few sick ones
         repeat(5) { populationManager.createPerson().also { Infection(it) } }
 
-//        run(100)
+//        run(100.days)
 
         // mutate virus
         CONTACT_INFECTION_PROBABILITY = 0.8

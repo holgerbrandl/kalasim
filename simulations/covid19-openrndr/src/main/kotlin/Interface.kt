@@ -15,8 +15,6 @@ import org.openrndr.extra.fx.distort.VerticalWave
 import org.openrndr.extra.fx.shadow.DropShadow
 import org.openrndr.ffmpeg.ScreenRecorder
 import org.openrndr.shape.Rectangle
-import org.openrndr.text.Cursor
-import org.openrndr.text.writer
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin

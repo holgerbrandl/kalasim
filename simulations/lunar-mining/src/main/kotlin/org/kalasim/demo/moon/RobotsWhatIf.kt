@@ -1,41 +1,23 @@
 package org.kalasim.demo.moon
 
-//import kravis.*
 import kotlin.time.Duration.Companion.hours
 
+/** Assess how many harvesters are needed to ensure the water supply of the base. */
 fun main() {
-    val sims = List(10) { numHarvesters ->
-        List(100) {
-            LunarMining(numHarvesters, logEvents=false).apply {
+    val sims = (1..9).flatMap { numHarvesters ->
+        List(100) { seed ->
+            LunarMining(numHarvesters, logEvents = false, seed = seed).apply {
                 run(40.hours)
             }
         }
-    }.flatten()
+    }
 
-    // visualize timeline
+    // for each fleet size, count the simulation runs in which the base ran out of water
+    sims.groupBy { it.harvesters.size }.forEach { (numHarvesters, runs) ->
+        val numDepleted = runs.count { it.base.refinery.levelTimeline.statistics().min == 0.0 }
+        val meanLevel = runs.map { it.base.refinery.level }.average()
 
-//    sims.withIndex().map { (idx, sim) ->
-//        sim.harvesters.size to sim.base.refinery.levelTimeline.statistics().min
-//    }.plot(x={ first}, y={second}).geomBoxplot()
-
-//    val waterSupply = sims.withIndex().map { (idx, sim) ->
-//        sim.base.refinery.levelTimeline//.statistics()
-//            .stepFun()
-//            .toDataFrame()
-//            .addColumn("num_harvesters") { sim.harvesters.size }
-//            .addColumn("run") { idx }
-//    }.concat()
-//
-//    // todo bring back group for correct vis
-//    waterSupply
-//        .plot(x = "time", y = "value", group="run")
-//        .geomLine(color = RColor.red, alpha = .2)
-//        .facetWrap("num_harvesters", ncol = 1)
-//        .show()
-
-
-    // Analyze production KPIs
-//    println("Produced water units: ${prod.base.refinery.level}")
-//    println("Deposit depletion ${prod.map.depletionRatio}%")
+        println("$numHarvesters harvesters: base depleted in $numDepleted of ${runs.size} runs, " +
+                "mean final water level %.1f".format(meanLevel))
+    }
 }
-

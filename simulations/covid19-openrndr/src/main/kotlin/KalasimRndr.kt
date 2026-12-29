@@ -2,7 +2,7 @@ import org.kalasim.*
 import org.openrndr.application
 import org.openrndr.color.ColorRGBa
 import org.openrndr.draw.loadFont
-import org.openrndr.extra.olive.oliveProgram
+import kotlin.time.Duration.Companion.minutes
 
 /**
  *  This is a template for a live program.
@@ -22,11 +22,11 @@ fun main() = application {
 
 // create simulation with no default logging
         val sim = createSimulation {
-            eventLog()
-            ComponentGenerator(iat = 1.asDist()) { Component("Car.${it}") }
+            enableEventLog()
+            ComponentGenerator(iat = constant(1.minutes)) { Component("Car.${it}") }
         }
 
-        val logs = sim.get<EventLog>()
+        val logs = sim.events
 
         extend {
             drawer.fill = ColorRGBa.PINK

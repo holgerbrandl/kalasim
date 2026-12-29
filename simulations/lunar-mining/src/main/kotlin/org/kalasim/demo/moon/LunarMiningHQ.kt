@@ -1,7 +1,6 @@
 package org.kalasim.sims.lunarmining.viewer
 
 import kotlinx.coroutines.*
-import kotlinx.datetime.Clock
 import org.kalasim.ClockSync
 import org.kalasim.Component
 import org.kalasim.demo.moon.*
@@ -10,17 +9,14 @@ import org.openrndr.application
 import org.openrndr.color.ColorRGBa
 import org.openrndr.draw.loadFont
 import org.openrndr.draw.loadImage
-import org.openrndr.ffmpeg.ScreenRecorder
 import org.openrndr.shape.Circle
 import org.openrndr.svg.loadSVG
 import java.lang.Thread.sleep
-import kotlinx.datetime.Instant
 import kotlin.math.roundToInt
 import kotlin.random.Random
 import kotlin.system.exitProcess
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.minutes
 
 fun main() {
     application {
@@ -56,7 +52,8 @@ fun main() {
 
             val gridUnitSize = 10
 
-            extend(ScreenRecorder())
+            // optionally enable video recording (requires ffmpeg to be available in the PATH)
+//            extend(ScreenRecorder())
 
             extend {
                 val scaledXUnit = width.toDouble() / (lumi.map.gridDimension.width * gridUnitSize)
@@ -72,11 +69,7 @@ fun main() {
                     lumi.map.deposits.forEach {
                         defaults()
                         val isKnown = lumi.base.knownDeposits.contains(it)
-                        // openrender 4.x
-//                        drawer.fill = ColorRGBa.fromHex("0E86D4").copy(alpha = if(isKnown) 0.8 else 0.2)
-
-                        // openrender 3.x
-                        drawer.fill = ColorRGBa.fromHex("0E86D4").copy(a = if(isKnown) 0.8 else 0.2)
+                        drawer.fill = ColorRGBa.fromHex("0E86D4").copy(alpha = if(isKnown) 0.8 else 0.2)
 
                         circle(
                             it.gridPosition.mapCoordinates.x * scaledXUnit,
@@ -84,7 +77,6 @@ fun main() {
                             it.level / 20.0
                         )
                     }
-//                    val foo = Clock.System.now() + 3.minutes
 
                     drawer.fill = ColorRGBa.BLACK
                     drawer.fontMap = font

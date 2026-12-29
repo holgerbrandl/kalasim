@@ -35,16 +35,3 @@ object SvgTest {
         }
     }
 }
-
-
-object : Component("Something") {
-    override fun process() = sequence {
-        hold(10.minutes, description = "some action")
-        // ^^ This is telling kalasim to suspend execution of this process
-        // for 10 simulation minutes
-
-        // ... 10 minutes later ...
-        // After these 10 minutes, it will continue execution of the process
-        hold(1.minutes, description = "some other action ")
-    }
-}

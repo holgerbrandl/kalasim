@@ -1,6 +1,6 @@
 import covid19.Covid19
 import covid19.PersonStatusEvent
-import org.kalasim.EventLog
+import org.kalasim.eventsInstanceOf
 import org.openrndr.application
 import org.openrndr.color.ColorRGBa
 import org.openrndr.color.rgba
@@ -8,6 +8,7 @@ import org.openrndr.extra.noise.Random
 import org.openrndr.math.IntVector2
 import org.openrndr.math.Polar
 import org.openrndr.math.Vector2
+import kotlin.time.Duration.Companion.days
 
 // Run a simulation and visualize the event-log in retrospect
 fun main() = application {
@@ -19,11 +20,11 @@ fun main() = application {
     program {
         val numSimulationDays = 30
         val covid19 = Covid19().apply {
-            run(numSimulationDays)
+            run(numSimulationDays.days)
         }
 
         println("simulation done")
-        val log = covid19.get<EventLog>().filterIsInstance<PersonStatusEvent>()
+        val log = covid19.eventsInstanceOf<PersonStatusEvent>()
 
 
         val grouped = log.groupBy { it.person }.mapValues { (_, values) -> values.sortedBy { it.time } }
@@ -42,8 +43,10 @@ fun main() = application {
             drawer.stroke = null
 //                drawer.translate(width / 2.0, height / 2.00)
 
+            val simTime = covid19.startDate + (curTime / timeStretch.toDouble()).days
+
             // Note: It's hard to beat that in terms of inefficiency
-            val current = grouped.map { (_, log) -> log.firstOrNull() { it.time > curTime / timeStretch.toDouble() } }
+            val current = grouped.map { (_, log) -> log.firstOrNull { it.time > simTime } }
                 .filterNotNull()
 
             for (person in current) {
