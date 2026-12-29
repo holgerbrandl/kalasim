@@ -25,6 +25,10 @@ flowchart LR
 
 A failure of chute A does not merely delay parcels destined for A. As they recirculate, they consume shared conveyor capacity and eventually prevent even parcels destined for the healthy chute B from entering. A local disruption can thus propagate throughout the hub.
 
+![Circular sorting conveyor with an unavailable chute A, on which parcels recirculate](parcel_hub_sorting_loop.png){: .center}
+
+The figure is schematic: it shows a third chute C, whereas the model below is limited to chutes A and B.
+
 The controller can respond in three ways:
 
 | Strategy | Behavior during the outage |
