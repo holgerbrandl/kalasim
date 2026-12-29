@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5f6b7a"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#257de0"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="620" fill="#ffffff"/>
+
+  <text x="40" y="56" font-size="32" font-weight="700" fill="#191919">You set the requirements. The agent builds, runs and checks.</text>
+  <text x="40" y="90" font-size="20" fill="#5f6b7a">From requirements to a simulation model with evidence</text>
+
+  <!-- You: requirements -->
+  <rect x="40" y="130" width="250" height="330" rx="16" fill="#fef1ea"/>
+  <rect x="40" y="130" width="250" height="8" rx="4" fill="#f47230"/>
+  <circle cx="82" cy="178" r="10" fill="#f47230"/>
+  <path d="M64 206a18 16 0 0 1 36 0z" fill="#f47230"/>
+  <text x="114" y="186" font-size="17" fill="#b0450f" font-weight="600">You</text>
+  <text x="114" y="207" font-size="21" font-weight="700" fill="#191919">Require</text>
+  <g font-size="18" fill="#333333">
+    <text x="64" y="262">Purpose and process</text>
+    <text x="64" y="302">Objective</text>
+    <text x="64" y="342">Constraints</text>
+    <text x="64" y="382">Acceptance criteria</text>
+    <text x="64" y="422">Data from operations</text>
+  </g>
+
+  <path d="M298 295H342" stroke="#5f6b7a" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- Agent -->
+  <rect x="352" y="130" width="496" height="330" rx="16" fill="#eaf3fd"/>
+  <rect x="352" y="130" width="496" height="8" rx="4" fill="#257de0"/>
+  <path d="M394 170q4 18 20 22q-16 4 -20 22q-4 -18 -20 -22q16 -4 20 -22z" fill="#257de0"/>
+  <text x="428" y="186" font-size="17" fill="#1a5fae" font-weight="600">AI agent</text>
+  <text x="428" y="207" font-size="21" font-weight="700" fill="#191919">Build and extend</text>
+
+  <g fill="#ffffff" stroke="#bcd8f6" stroke-width="1.5">
+    <rect x="374" y="234" width="142" height="126" rx="10"/>
+    <rect x="529" y="234" width="142" height="126" rx="10"/>
+    <rect x="684" y="234" width="142" height="126" rx="10"/>
+  </g>
+  <g font-size="19" font-weight="700" fill="#1a5fae" text-anchor="middle">
+    <text x="445" y="266">Model</text>
+    <text x="600" y="266">Analytics</text>
+    <text x="755" y="266">Process</text>
+  </g>
+  <g font-size="16" fill="#333333" text-anchor="middle">
+    <text x="445" y="296">Code</text>
+    <text x="445" y="320">Assumptions</text>
+    <text x="445" y="344">Tests</text>
+    <text x="600" y="296">Experiments</text>
+    <text x="600" y="320">Backtests</text>
+    <text x="600" y="344">Figures</text>
+    <text x="755" y="296">Documentation</text>
+    <text x="755" y="320">Run and replay</text>
+    <text x="755" y="344">Change history</text>
+  </g>
+
+  <!-- inner loop -->
+  <g font-size="17" font-weight="600" fill="#1a5fae" text-anchor="middle">
+    <text x="445" y="402">Run</text>
+    <text x="600" y="402">Check</text>
+    <text x="755" y="402">Refine</text>
+  </g>
+  <g stroke="#257de0" stroke-width="2.5" fill="none">
+    <path d="M472 396H564" marker-end="url(#arrowBlue)"/>
+    <path d="M634 396H718" marker-end="url(#arrowBlue)"/>
+    <path d="M755 412V424a10 10 0 0 1 -10 10H455a10 10 0 0 1 -10 -10V414" marker-end="url(#arrowBlue)"/>
+  </g>
+  <rect x="520" y="422" width="160" height="24" fill="#eaf3fd"/>
+  <text x="600" y="440" font-size="15" fill="#5f6b7a" text-anchor="middle">repeat until it fits</text>
+
+  <path d="M856 295H900" stroke="#5f6b7a" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- Evidence -->
+  <rect x="910" y="130" width="250" height="330" rx="16" fill="#e6f8f3"/>
+  <rect x="910" y="130" width="250" height="8" rx="4" fill="#00b894"/>
+  <circle cx="952" cy="190" r="17" fill="#00b894"/>
+  <path d="M944 190l6 7l11 -13" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="984" y="186" font-size="17" fill="#00755e" font-weight="600">Result</text>
+  <text x="984" y="207" font-size="21" font-weight="700" fill="#191919">Evidence</text>
+  <g font-size="18" fill="#333333">
+    <text x="934" y="262">Tested model</text>
+    <text x="934" y="302">Compared options</text>
+    <text x="934" y="342">Explained decisions</text>
+    <text x="934" y="382">Assumptions it made</text>
+    <text x="934" y="422">Open questions</text>
+  </g>
+
+  <!-- outer loop -->
+  <path d="M1035 468V535a16 16 0 0 1 -16 16H181a16 16 0 0 1 -16 -16V474" stroke="#f47230" stroke-width="4" fill="none" marker-end="url(#arrowO)"/>
+  <defs>
+    <marker id="arrowO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#f47230"/>
+    </marker>
+  </defs>
+  <rect x="340" y="522" width="520" height="58" rx="29" fill="#ffffff" stroke="#f47230" stroke-width="2.5"/>
+  <text x="600" y="558" font-size="20" fill="#191919" text-anchor="middle"><tspan font-weight="700" fill="#b0450f">You</tspan> review, decide, and refine the requirement</text>
+</svg>

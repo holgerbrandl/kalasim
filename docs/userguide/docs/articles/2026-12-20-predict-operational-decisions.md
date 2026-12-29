@@ -2,13 +2,15 @@
 
 *How AI agents turn requirements into validated simulation models. December 20, 2026*
 
-![The AI-centric modeling process: you provide the requirements, an AI agent builds and extends the model, the analytics and the process around it, and you review the evidence and refine the requirements](2026-12-20-predict-operational-decisions_files/ai_centric_process.png)
 
 It is 1 pm, and orders are piling up. Do you call in extra people now, or wait and see? If you call too early, they stand idle. If you call too late, the backlog stays with you for the rest of the day.
 
 Operations are full of such decisions: how many people to schedule, which job to run next, when to stop a machine for maintenance. Simulation can answer them by trying each option on a model first. Yet it was rarely used for everyday decisions, because building a model took a specialist weeks or months.
 
 AI agents change this. You state what the model has to do and how you will check it, and an agent builds it, tests it and runs the experiments. A first useful result takes hours.
+
+
+![The AI-centric modeling process: you provide the requirements, an AI agent builds and extends the model, the analytics and the process around it, and you review the evidence and refine the requirements](2026-12-20-predict-operational-decisions_files/ai_centric_process.png)
 
 !!! abstract "In short"
 
