@@ -15,6 +15,7 @@ News, articles, and tutorials centering simulation best practices, success stori
 
 * [Case Study: From a Parcel Hub to an Entire Warehouse](2026-12-29-parcel-hub-case-study.md): How to respond when a chute breaks down, from a single conveyor to a warehouse with 480,000 parcels per shift.
 * [Predict the Impact of Operational Decisions in Hours, Not Months](2026-12-20-predict-operational-decisions.md): What looking ahead is worth, shown in a complete example for a packing station, and how to check a model with your own data.
+* [What Can You Predict in a Wafer Fab?](2026-10-05-simulation-in-semiconductor-manufacturing.md): Where simulation helps chip makers to decide, where it fails, and what published results from real fabs show.
 * [kalasim v1.3: Scenario Parameters Made Simple](2026-03-04-kalasim-v13.md): Define scenarios from outside a model, state rates with units, and evaluate selected periods of a run.
 * [kalasim v1.2: Models with Millions of Components](2026-01-03-kalasim-v12.md): Faster creation of components for models at full scale, and more reliable interruptions.
 

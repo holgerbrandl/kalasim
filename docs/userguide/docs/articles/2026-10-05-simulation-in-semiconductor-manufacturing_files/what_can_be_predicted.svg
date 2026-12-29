@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1200" height="860" fill="#ffffff"/>
+  <text x="40" y="56" font-size="32" font-weight="700" fill="#191919">The closer you look, the less you can predict</text>
+  <text x="40" y="90" font-size="20" fill="#5f6b7a">Forecast accuracy reported for real wafer fabs</text>
+
+  <!-- rows: bar area x=430..930 (5 px per percent) -->
+  <g fill="#eef1f5">
+    <rect x="430" y="130" width="500" height="40" rx="8"/>
+    <rect x="430" y="194" width="500" height="40" rx="8"/>
+    <rect x="430" y="258" width="500" height="40" rx="8"/>
+    <rect x="430" y="322" width="500" height="40" rx="8"/>
+    <rect x="430" y="386" width="500" height="40" rx="8"/>
+    <rect x="430" y="450" width="500" height="40" rx="8"/>
+  </g>
+  <g fill="#00b894">
+    <rect x="430" y="130" width="490" height="40" rx="8"/>
+    <rect x="430" y="194" width="450" height="40" rx="8"/>
+    <rect x="430" y="258" width="475" height="40" rx="8"/>
+  </g>
+  <rect x="430" y="322" width="350" height="40" rx="8" fill="#257de0"/>
+  <rect x="430" y="386" width="250" height="40" rx="8" fill="#f47230"/>
+  <rect x="430" y="450" width="50" height="40" rx="8" fill="#f47230"/>
+
+  <g font-size="19" font-weight="700" fill="#191919">
+    <text x="40" y="148">Entire fab</text>
+    <text x="40" y="212">Work centers</text>
+    <text x="40" y="276">Product, high volume</text>
+    <text x="40" y="340">Product, very low volume</text>
+    <text x="40" y="404">Single lot, right week</text>
+    <text x="40" y="468">Single lot, right day</text>
+  </g>
+  <g font-size="16" fill="#5f6b7a">
+    <text x="40" y="169">Monthly cycle time</text>
+    <text x="40" y="233">Arriving work, next 7 days</text>
+    <text x="40" y="297">Output within 8 weeks</text>
+    <text x="40" y="361">Output within 8 weeks</text>
+    <text x="40" y="425">Completion, up to 8 weeks ahead</text>
+    <text x="40" y="489">Completion, up to 8 weeks ahead</text>
+  </g>
+  <g font-size="22" font-weight="700" fill="#191919">
+    <text x="950" y="158">about 98%</text>
+    <text x="950" y="222">above 90%</text>
+    <text x="950" y="286">about 95%</text>
+    <text x="950" y="350">about 70%</text>
+    <text x="950" y="414">50%</text>
+    <text x="950" y="478">10%</text>
+  </g>
+
+  <!-- decisions -->
+  <text x="40" y="552" font-size="24" font-weight="700" fill="#191919">So match the forecast to the decision</text>
+  <g>
+    <rect x="40" y="576" width="356" height="190" rx="16" fill="#e5f7f3"/><rect x="40" y="576" width="356" height="8" rx="4" fill="#00b894"/>
+    <rect x="422" y="576" width="356" height="190" rx="16" fill="#eaf3fd"/><rect x="422" y="576" width="356" height="8" rx="4" fill="#257de0"/>
+    <rect x="804" y="576" width="356" height="190" rx="16" fill="#fef1ea"/><rect x="804" y="576" width="356" height="8" rx="4" fill="#f47230"/>
+  </g>
+  <g font-size="21" font-weight="700">
+    <text x="64" y="622" fill="#00705a">Weeks to months</text>
+    <text x="446" y="622" fill="#1a5fae">Days</text>
+    <text x="828" y="622" fill="#b0450f">Hours</text>
+  </g>
+  <g font-size="18" fill="#333333">
+    <text x="64" y="658">Capacity, investment, ramp-up</text>
+    <text x="446" y="658">Maintenance, engineering work</text>
+    <text x="828" y="658">Dispatching, waiting time limits</text>
+  </g>
+  <g font-size="17" fill="#5f6b7a">
+    <text x="64" y="700">Look at totals.</text>
+    <text x="64" y="726">Repeat for each plan.</text>
+    <text x="446" y="700">Look at work centers.</text>
+    <text x="446" y="726">Repeat every night.</text>
+    <text x="828" y="700">Look at lots, 2 to 4 hours ahead.</text>
+    <text x="828" y="726">Repeat every 15 to 30 minutes.</text>
+  </g>
+
+  <text x="40" y="806" font-size="15" fill="#5f6b7a">Different fabs, horizons and definitions of accuracy. Read it as a pattern, and not as a ranking.</text>
+  <text x="40" y="830" font-size="15" fill="#5f6b7a">Sources: Ab Rahim et al. 2022 (first bar), Seidel et al. 2017 (second), Seidel et al. 2020 (others), Fowler et al. 2025 (hours).</text>
+</svg>

@@ -59,6 +59,22 @@
     </entry>
 
     <entry>
+        <title>What Can You Predict in a Wafer Fab?</title>
+        <link href="https://kalasim.org/articles/2026-10-05-simulation-in-semiconductor-manufacturing/"/>
+        <id>urn:uuid:b7d0a4e2-6c1f-4f3b-9a58-2e94c7d1f06a</id>
+        <updated>2026-10-05T09:00:00Z</updated>
+        <summary>Where simulation helps chip makers to decide, and where it fails</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>What published results from real fabs show: totals are predictable, single lots are not, and averages hide the problem.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
         <title>kalasim v1.3: Scenario Parameters Made Simple</title>
         <link href="https://kalasim.org/articles/2026-03-04-kalasim-v13/"/>
         <id>urn:uuid:3ecf9a1b-9345-4d21-a6c2-579fa5243597</id>
