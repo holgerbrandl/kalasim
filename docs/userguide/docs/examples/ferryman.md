@@ -18,10 +18,10 @@ Covers:
 To form groups of passengers before passing the waters, we use `batch()` in the ferryman's [process definition](../component.md#process-definition). It has multiple arguments:
 
 * A mandatory [queue](../collections.md#queue) with elements of type `<T>` to be consumed
-* The size of the batch to be created. A positive integer is expected here.
-* An optional timeout describing how long it shall wait before forming an incomplete/empty batch
+* The size of the batch to be created, which must be a positive integer
+* An optional timeout describing how long to wait before forming an incomplete (or even empty) batch
 
-`batch` will return a list of type `<T>` of size `batchSize` or lesser (and potentially even empty) if timed out before filling the batch.
+`batch` will return a list of type `<T>` of size `batchSize`, or less (and potentially even empty) if timed out before filling the batch.
 
 ```kotlin
 //{!Ferryman.kts!}
@@ -29,7 +29,7 @@ To form groups of passengers before passing the waters, we use `batch()` in the 
 
 ## Analysis
 
-The ferryman tries to max out his boat with 4 passengers, but after 10 minutes he will start anyway (even if the boat is entirely emtpy). `kalasim` will suspend execution when using `batch()` until `timeout` or indefinitely (if `timeout` is not set).
+The ferryman tries to max out his boat with 4 passengers, but after 10 minutes he will start anyway (even if the boat is entirely empty). `kalasim` will suspend execution when using `batch()` until `timeout` or indefinitely (if `timeout` is not set).
 
 Since both banks have different arrival distributions, we observe different batch-size patterns:
 

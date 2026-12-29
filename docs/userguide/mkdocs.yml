@@ -71,7 +71,7 @@ nav:
           - Lunar Mining: animation/lunar_mining.md
       - 2021:
           - Kalasim v0.7: articles/2021-11-27-kalasim-v07.md
-          - Kalasim v0:6: changes/#v06
+          - Kalasim v0.6: https://www.kalasim.org/changes/#v06
 
   - Examples:
     - Overview: examples.md
@@ -88,7 +88,7 @@ nav:
     - Dining Philosophers: examples/dining_philosophers.md
     - Office Tower: examples/office_tower.md
     - The Ferryman: examples/ferryman.md
-    - Emergyency Room: examples/emergency_room.md
+    - Emergency Room: examples/emergency_room.md
     - Lunar Mining: animation/lunar_mining.md
     - Call Center: examples/callcenter.md
     - Adaptive Capacity Planning: examples/adaptive-capacity-planning.md
@@ -100,6 +100,11 @@ nav:
 
   - About:
     - about.md
+
+# drafts and superseded pages
+not_in_nav: |
+  /examples/emergency_room_old.md
+  /examples/shipyard/
 
 extra:
   social:
@@ -113,7 +118,6 @@ extra:
 # adopted from https://github.com/squidfunk/mkdocs-material/issues/748
 extra_css:
   - 'stylesheets/extra.css'
-  -
 markdown_extensions:
   - markdown_include.include:
 #      base_path: examples/kotlin

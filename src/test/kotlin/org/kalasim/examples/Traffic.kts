@@ -1,6 +1,7 @@
 //Traffic.kts
 import org.kalasim.*
 import org.koin.core.component.inject
+import kotlin.time.Duration.Companion.minutes
 
 enum class TrafficLightState { RED, GREEN }
 
@@ -8,7 +9,7 @@ enum class TrafficLightState { RED, GREEN }
 class TrafficLight : State<TrafficLightState>(TrafficLightState.RED) {
 
     fun toggleState() {
-        when(value) {
+        value = when(value) {
             TrafficLightState.RED -> TrafficLightState.GREEN
             TrafficLightState.GREEN -> TrafficLightState.RED
         }
@@ -20,7 +21,7 @@ class TrafficLight : State<TrafficLightState>(TrafficLightState.RED) {
 class TrafficLightController(val trafficLight: TrafficLight) : Component() {
 
     override fun repeatedProcess() = sequence {
-        hold(6)
+        hold(6.minutes)
         trafficLight.toggleState()
     }
 }
@@ -39,7 +40,7 @@ class Car(val trafficLight: TrafficLight) : Component() {
 
         // Request a slot in the gas-station
         request(gasStation) {
-            hold(5, description = "refilling")
+            hold(5.minutes, description = "refilling")
         }
     }
 }
@@ -57,19 +58,12 @@ createSimulation {
     TrafficLightController(get())
 
     // Setup a car generator with an exponentially distributed arrival time
-    ComponentGenerator(exponential(7).minutes) { Car(get()) }
+    ComponentGenerator(exponential(7.minutes)) { Car(get()) }
 
     // enable component tracking for later analytics
     val cg = componentCollector()
 
-    // Run for 30 ticks
-    run(10)
-
-    // Toggle the traffic light manually
-    get<TrafficLight>().value = TrafficLightState.GREEN
-
-    // Run for another 10 ticks
-    run(10)
+    run(30.minutes)
 
     // Assess the state of the simulation entities
     cg.filterIsInstance<Car>().first().stateTimeline.printHistogram()

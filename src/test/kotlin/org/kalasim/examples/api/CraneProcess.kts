@@ -2,8 +2,8 @@
 import org.kalasim.*
 
 class Crane(
-    process: GeneratorFunRef? = Component::process
-) : Component(process = Crane::load) {
+    process: GeneratorFunRef? = Crane::load
+) : Component(process = process) {
     fun unload() = sequence<Component> {
         // hold, request, wait ...
     }
@@ -14,11 +14,11 @@ class Crane(
 }
 
 createSimulation {
-    val crane1 = Crane() // load will be activated be default
+    val crane1 = Crane() // load will be activated by default
 
-    val crane2 = Crane(process = Crane::load) // force unloading at start
+    val crane2 = Crane(process = Crane::load) // explicitly start with loading
 
-    val crane3 = Crane(process = Crane::unload) // force unloading at start
+    val crane3 = Crane(process = Crane::unload) // start with unloading instead
     crane3.activate(process = Crane::load) // activate other process
 }
 

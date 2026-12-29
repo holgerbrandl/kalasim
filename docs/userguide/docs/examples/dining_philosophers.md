@@ -22,12 +22,12 @@ Let us define each philosopher as a process executing a thinking + eating loop, 
 The following function sets up a simulation of $N$ dining philosophers as established above:
 
 ```kotlin
-//{!DiningPhilosophers.kt!}
+//{!./../../../../../../modules/kravis/src/test/kotlin/org/kalasim/examples/DiningPhilosophers.kt!}
 ```
 
-To enable a strictly typed simulation, we declare the [resource](../resource.md) `Fork` and [component](../component.md) `Philosopher`. The latter is associated to a process where the philosopher first thinks for some exponentially distributed time, takes a fork, meditates for a brief second, and finally takes the second fork once it becomes available. Both interactions modelled as [request](../component.md#request)s where we use a self-releasing request context. Once the philosopher has eaten, the whole process starts over again.
+To enable a strictly typed simulation, we declare the [resource](../resource.md) `Fork` and [component](../component.md) `Philosopher`. The latter is associated to a process where the philosopher first thinks for some exponentially distributed time, takes the left fork, meditates for 10 seconds, and finally takes the right fork once it becomes available. Both interactions are modeled as [requests](../component.md#request) using a [request scope](../resource.md#request-scope) which releases the forks automatically. Once the philosopher has eaten, the whole process starts over again.
 
-A variable number of philosophers (here N=4) is instantiated and are equipped with forks on their left and right.
+A variable number of philosophers (here N=4) is instantiated and equipped with forks on their left and right.
 
 <!--With the simplest algorithm, each philosopher would take, for example, the right fork first and then the left one. But it is easy to see that this policy may result in starvation:-->
 
@@ -43,7 +43,9 @@ A variable number of philosophers (here N=4) is instantiated and are equipped wi
 <!--  philosophers_gantt() + theme_bw()-->
 <!--```-->
 
-Our implementation follows the solution originally proposed by Dijkstra, which establishes the convention that all resources must be requested in order. This means that, in our simulation, Aristotle should pick fork 1 first instead. Without that convention, the simulation would stop soon at a point in which every philosopher holds one fork and waits for the other to be available.
+In our implementation, every philosopher takes the left fork first, and then the right one. With this simple policy, the simulation may get stuck sooner or later at a point in which every philosopher holds the left fork and waits for the right one to become available. When running the model for long enough, we can actually observe such a deadlock.
+
+To prevent it, Dijkstra proposed the convention that all resources must be requested in a fixed order. If the forks are numbered, every philosopher first takes the adjacent fork with the lower number. That is, Aristotle, who is sitting between the last and the first fork, would need to take the right fork first.
 
 <!--```{r, message=FALSE}-->
 <!--fork_seq$Aristotle <- rev(fork_seq$Aristotle)-->
@@ -52,14 +54,14 @@ Our implementation follows the solution originally proposed by Dijkstra, which e
 <!--  philosophers_gantt() + theme_bw()-->
 <!--```-->
 
-Finally, we can transform the resulting [monitoring](../monitors.md) data with [`krangl`](http://holgerbrandl.github.io/krangl/) and visualize it with [`kravis`](https://github.com/holgerbrandl/kravis).
+Finally, we can transform the [resource events](../resource.md#resource-event) with [`kotlin-dataframe`](https://github.com/Kotlin/dataframe) and visualize them with [`kravis`](https://github.com/holgerbrandl/kravis).
 
 ![](spaghetti_time.png){: .center}
 
 
 See [here](https://github.com/holgerbrandl/kalasim/blob/master/simulations/notebooks/dining.ipynb) for a jupyter notebook implementation of this example.
 
-This example was adopted from the [simmer manual](https://r-simmer.org/articles/simmer-08-philosophers.html).
+This example was adapted from the [simmer manual](https://r-simmer.org/articles/simmer-08-philosophers.html).
 
 <!--!!! note-->
 <!--    -->

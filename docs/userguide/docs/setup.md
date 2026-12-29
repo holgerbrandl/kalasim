@@ -1,34 +1,41 @@
 # Installation
 
-`kalasim` requires Java11 or higher.
+`kalasim` requires Java 25 or higher. If you need to stay with Java 21, use version `1.3.5`.
 
 ## Gradle
 
-To get started, simply add it as a dependency:
-```
+To get started, simply add it as a dependency to your `build.gradle.kts`:
+
+```kotlin
 dependencies {
-    implementation 'com.github.holgerbrandl:kalasim:1.3.6'
+    implementation("com.github.holgerbrandl:kalasim:1.3.6")
 }
 ```
 
-Builds are hosted on [maven-central](https://search.maven.org/search?q=a:kalasim) supported by the great folks at [sonatype](https://www.sonatype.com/).
+Releases are hosted on [Maven Central](https://central.sonatype.com/artifact/com.github.holgerbrandl/kalasim), supported by the great folks at [Sonatype](https://www.sonatype.com/).
+
+Optional modules are published separately under the same version. For example, to [visualize](visualization.md) simulation results, add one of the following
+
+```kotlin
+dependencies {
+    // visualization with kravis (which requires a local R installation with ggplot2)
+    implementation("com.github.holgerbrandl:kalasim-kravis:1.3.6")
+
+    // or visualization with lets-plot
+    implementation("com.github.holgerbrandl:kalasim-letsplot:1.3.6")
+}
+```
 
 ## Jitpack Integration
 
-You can also use [JitPack with Maven or Gradle](https://jitpack.io/#holgerbrandl/kalasim) to include the latest snapshot as a dependency in your project.
-
-```groovy
-repositories {
-    maven { url 'https://jitpack.io' }
-}
-dependencies {
-        implementation 'com.github.holgerbrandl:kalasim:-SNAPSHOT'
-}
-```
+In the past, development snapshots were also provided via [JitPack](https://jitpack.io/#holgerbrandl/kalasim). However, JitPack currently fails to build recent versions of `kalasim`. To use the latest development version, build it from sources instead.
 
 ## How to build it from sources?
 
-To build and install it into your local maven cache, simply clone the repo and run
+To build `kalasim` and install it into your local Maven repository, simply clone the repo and run
+
 ```bash
-./gradlew install
+./gradlew :publishToMavenLocal -x signMavenPublication
 ```
+
+To use it in your project, add `mavenLocal()` to the `repositories` in your `build.gradle.kts`.

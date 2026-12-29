@@ -7,7 +7,7 @@ Kalasim documentation is build with [mkdocs](https://www.mkdocs.org/).
 #pip install mkdocs-material
 cd  /c/brandl_data/projects/scheduling/kalasim/docs/userguide
 
-#pip install markdown-include
+pip install markdown-include
 #pip install pymdown-extensions # not needed  
 
 # workaround for  https://github.com/mkdocs/mkdocs/issues/2469

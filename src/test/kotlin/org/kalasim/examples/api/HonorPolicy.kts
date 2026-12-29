@@ -29,7 +29,7 @@ fun fruitStore(honorPolicy: RequestHonorPolicy): List<ResourceEvent> {
         Customer(24.minutes, 1)
         Customer(40.minutes, 3)
 
-        // refill the shelf after 5o ticks
+        // refill the shelf after 50 minutes
         object : Component() {
             override fun process() = sequence {
                 hold(50.minutes)

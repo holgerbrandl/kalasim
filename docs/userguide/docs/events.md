@@ -1,96 +1,101 @@
 # Events
 
-Every simulation includes an internal _event bus_ to provide another way to enable connectivity between simulation [components](component.md). Components can use `log(event)` to publish to the event bus from their [process definitions](component.md#process-definition).
+Every simulation includes an internal _event bus_. Components can publish events to it, and any number of listeners can consume them.
 
-Also, events can be used to study dynamics in a simulation model. We may want to monitor [component](component.md) creation, the [event queue](basics.md#event-queue), or the [interplay](component.md#process-interaction) between simulation entities, or custom business dependent events of interest. We may  want to trace which process caused an event, or which processes waited for resource. Or a model may require other custom state change events to be monitored. 
-
+Events are the main tool to study the dynamics of a simulation model. We may want to monitor [component](component.md) creation, the [event queue](basics.md#event-queue), or the [interplay](component.md#process-interaction) between simulation entities. We may want to trace which process caused an event, or which processes waited for a resource. Or a model may require custom, business-dependent events to be monitored.
 
 ## How to create an event?
 
+To create a custom event type, extend `org.kalasim.Event`. Events are published to the event bus using `log()` in [process definitions](component.md#process-definition). Here's a simple [example](https://github.com/holgerbrandl/kalasim/blob/master/src/test/kotlin/org/kalasim/examples/api/CustomEvent.kts):
 
-To create a custom event type, we need to subcalss `org.kalasim.Event`. Events can be published to the internal event bus using `log()` in [process definitions](component.md#process-definition). Here's a simple [example](../../../src/test/kotlin/org/kalasim/examples/api/CustomEvent.kts)
-
-```kotlin hl_lines="1000"
+```kotlin
 {!api/CustomEvent.kts!}
 ```
 
-In this example, we have created custom simulation event type `MyEvent` which stores some additional context detail about the process. This approach is very common: By using custom event types when building process models with `kalasim`, state changes can be consumed very selectively for analysis and visualization.
+In this example, we have created a custom event type `MyEvent`, which stores some additional context detail about the process. This approach is very common: By using custom event types when building process models with `kalasim`, state changes can be consumed very selectively for analysis and visualization.
+
+For simple messages, `log("some text")` can be used without defining an event type. It is published as an `InteractionEvent`.
 
 ## How to listen to events?
 
-The event log can be consumed with one more multiple `org.kalasim.EventListener`s. The classical  publish-subscribe pattern is used here. Consumers can easily route events into arbitrary sinks such as consoles, files, rest-endpoints, and databases, or perform in-place-analytics.
+The event bus can be consumed with one or multiple `org.kalasim.EventListener`s, following the classical publish-subscribe pattern. Consumers can easily route events into arbitrary sinks such as consoles, files, rest-endpoints and databases, or perform in-place analytics.
 
-We can register a event handlers with `addEventListener(org.kalasim.EventListener)`. Since an `EventListener` is modelled as a [functional interface](https://kotlinlang.org/docs/fun-interfaces.html), the syntax is very concise and optionally supports generics:
+An event handler is registered with `addEventListener()`. Typically, listeners do not want to consume all events, but just those of a specific type. This is supported by providing the type of interest:
 
 ```kotlin
-createSimulation { 
+createSimulation {
     // register to all events
-    addEventListener{ it: MyEvent -> println(it)}
+    addEventListener { println(it) }
 
-    // ... or without the lambda arument just with
-    addEventListener<MyEvent>{  println(it)}
+    // register to events of a specific type only
+    addEventListener<MyEvent> { println(it.context) }
 
-    // register listener only for resource-events
-    addEventListener<ResourceEvent>{ it: ResourceEvent -> println(it)}    
+    // ... or by declaring the type of the lambda argument
+    addEventListener { it: ResourceEvent -> println(it.amount) }
 }
 ```
 
-Event listener implementations typically do not want to consume all events but filter for specific types or simulation entities. This filtering can be implemented in the listener or by providing a the type of interest, when adding the listener.
+Any further filtering, for example by simulation entity, can be implemented in the listener itself.
 
-
+Listeners just receive events that are published after their registration. So they are usually registered before running the simulation.
 
 ## Event Collector
 
-A more selective monitor that will just events of a certain type is the event collector. It needs to be created before running the simulation (or from the moment when events shall be collected).
+An event collector gathers all events of a certain type in a list. It needs to be created before running the simulation (or from the moment when events shall be collected):
 
 ```kotlin
-class MyEvent(time : SimTime) : Event(time)
-
-// run the sim which create many events including some MyEvents
-env.run()
-
-val myEvents : List<MyEvent> = collect<MyEvent>()
-
-// or collect with an additional filter condition
-val myFilteredEvents :List<MyEvent> = collect<MyEvent> {
-    it.toString().startsWith("Foo")
+val sim = createSimulation {
+    // create simulation entities ...
 }
 
-// e.g. save them into a csv file with krangl
-myEvents.asDataFrame().writeCsv(File("my_events.csv"))
+val myEvents: List<MyEvent> = sim.collect<MyEvent>()
+
+// or collect with an additional filter condition
+val myFilteredEvents: List<MyEvent> = sim.collect<MyEvent> {
+    it.context.startsWith("foo")
+}
+
+// run the simulation, which will populate both lists
+sim.run(5.hours)
 ```
-This collector will have a much reduced memory footprint compared to the [event log](#events).
+
+Compared to the [event log](#event-log), an event collector usually has a much smaller memory footprint.
 
 ## Event Log
 
-Another built-in event listener is the trace collector, which simply records **all** events and puts them in a list for later analysis.
+The event log is another built-in event listener, which simply records **all** events for later analysis. It is enabled with `enableEventLog()`. Event types that are not needed can be excluded with the optional `blackList`.
 
-For example to fetch all events in retrospect related to resource requests we could filter by the corresponding event type
+For example, to fetch all claims of resources in retrospect, we can filter by the corresponding event type:
 
 ```kotlin
 //{!api/EventCollector.kts!}
 ```
 
+Once enabled, the event log is also available as `sim.events`. To fetch all events of a specific type, use `sim.eventsInstanceOf<ResourceEvent>()`.
+
 ## Asynchronous Event Consumption
 
-Sometimes, events can not be consumed in the simulation thread, but must be processed asynchronously. To do so we could use a custom thread or we could setup a [coroutines channel](https://kotlinlang.org/docs/reference/coroutines/channels.html) for log events to be consumed asynchronously. These technicalities are already internalized in `addAsyncEventLister` which can be parameterized with a custom [coroutine scope](https://kotlinlang.org/docs/coroutines-basics.html) if needed. So to consume, events asynchronously, we can do:
+Sometimes, events should not be consumed in the simulation thread, but must be processed asynchronously. This is supported by `addAsyncEventListener`, which internally sends events through a [coroutines channel](https://kotlinlang.org/docs/channels.html). It can be parameterized with a custom [coroutine scope](https://kotlinlang.org/docs/coroutines-basics.html) if needed:
 
 ```kotlin
 //{!analysis/LogChannelConsumerDsl.kts!}
 ```
 
-In the example, we can think of a channel as a pipe between two coroutines. For details see the great article [_Kotlin: Diving in to Coroutines and Channels_](
-https://proandroiddev.com/kotlin-coroutines-channels-csp-android-db441400965f).
+A channel can be thought of as a pipe between two coroutines. For details see the great article [_Kotlin: Diving in to Coroutines and Channels_](https://proandroiddev.com/kotlin-coroutines-channels-csp-android-db441400965f).
 
+Since events are processed asynchronously, some may still be pending when `run()` has returned.
 
 ## Internal Events
 
+`kalasim` is using the event bus extensively to publish a rich set of built-in events. The most important ones are
 
-`kalasim` is using the event-bus extensively to publish a rich set of built-int events.
-
-* [Interactions](component.md#process-interaction) via `InteractionEvent`
-* Entity creation via `EntityCreatedEvent` 
-* Resource requests, see [resource events](resource.md#events).
+* `EntityCreatedEvent` - A simulation entity was created
+* `InteractionEvent` - An [interaction](component.md#process-interaction) or a log message. It is also the base type of the following four events.
+* `ComponentStateChangeEvent` - The [lifecycle state](component.md#lifecycle) of a component has changed
+* `RescheduledEvent` - A component was scheduled for later execution
+* `StateChangedEvent` - The value of a [state](state.md) has changed
+* `ResourceEvent` - A resource was requested, claimed or released. See [resource events](resource.md#events).
+* `ResourceActivityEvent` - A scoped resource request was completed
 
 ![](event_hierarchy.png)
 
@@ -98,91 +103,97 @@ To speed up simulations, internal events can be [disabled](advanced.md#continuou
 
 ### Component Logger
 
-For internal interaction events, the library provides a  built-in textual logger. With component logging being enabled, `kalasim` will print a tabular listing of component state changes and interactions. Example:
+For internal events, the library provides a built-in textual logger. When enabled, `kalasim` will print a tabular listing of component state changes and interactions. For example, a car that requests a driver for one minute is logged as
 
 ```
-time      current component        component                action      info                          
---------- ------------------------ ------------------------ ----------- -----------------------------
-.00                                main                     DATA        create
-.00       main
-.00                                Car.1                    DATA        create
-.00                                Car.1                    DATA        activate
-.00                                main                     CURRENT     run +5.0
-.00       Car.1
-.00                                Car.1                    CURRENT     hold +1.0
-1.00                               Car.1                    CURRENT
-1.00                               Car.1                    DATA        ended
-5.00      main
-Process finished with exit code 0
+time      current               receiver              action                                                 info
+--------- --------------------- --------------------- ------------------------------------------------------ ----------------------------------
+.00                             main                  Created
+.00                             driver                Created                                                capacity=1
+.00                             Car.1                 Created
+.00                                                   Activated, scheduled for .00                           New state: scheduled
+.00                             main                  Running; Hold +5.00, scheduled for 5.00                New state: scheduled
+.00       Car.1                 Car.1                 Requested 1.0 from 'driver'
+.00                                                   Claimed 1.0 from 'driver'
+.00                                                   Request honored by driver; Activated, scheduled fo... New state: scheduled
+.00                                                   Driving; Hold +1.00, scheduled for 1.00                New state: scheduled
+1.00                                                  Released 1.0 from 'driver'
+1.00                                                  ResourceActivityEvent(requested=1970-01-01T00:00:0...
+1.00                                                  Ended                                                  New state: data
 ```
 
-Console logging is not active by default as it would considerably slow down larger simulations. It can be [enabled](basics.md#configuring-a-simulation) when creating a simulation.
+The time is shown in minutes. To keep the table compact, repeated values in the columns `current` and `receiver` are omitted.
+
+Console logging is not active by default, as it would considerably slow down larger simulations. It can be enabled when creating a simulation, or later on with [`enableComponentLogger()`](basics.md#configuring-a-simulation).
 
 ```kotlin
-createSimuation(enableComponentLogger = true){
+createSimulation(enableComponentLogger = true) {
     // some great sim in here!!
 }
 ```
 
-!!!note 
-    The user can change the width of individual columns with `ConsoleTraceLogger.setColumnWidth()`
-
+!!! note
+    The width of individual columns can be changed with `ConsoleTraceLogger.setColumnWidth()`, e.g. `setColumnWidth(EventsTableColumn.Action, 80)`
 
 ## Bus Metrics
 
-By creating a `BusMetrics` within a simulation environment, log statistics (load & distribution) are computed and logged to the bus.
+By creating a `BusMetrics` within a simulation environment, statistics about the event bus (load and distribution) are computed and logged.
 
 ```kotlin
-createSimulation{
-    BusMetrics(
-        timelineInterval = 3.seconds,
-        walltimeInterval =  20.seconds
-    )    
+createSimulation {
+    BusMetrics(timelineInterval = 3.seconds, walltimeInterval = null)
 }
 ```
-Here, every 3 seconds in simulation time, the event rate is logged. Additionally, every 20 walltime second, the event rate is logged asynchronously.
 
-Metrics are logged via `slf4j`. The async logging can be stopped via `busMetrics.stop()`.
+Here, the number of events is logged every 3 seconds in simulation time. By default, the interval is 1 minute. The recorded data are available via `evenRateTimeline` and `eventDistribution`.
+
+Metrics are logged via the configured [logging framework](#logging-framework-support). Since `BusMetrics` is a component with a [repeated process](component.md#2-extend-repeatedprocess), the event queue will never be empty. So make sure to provide a duration when calling `run()`.
+
+!!! warning
+    `BusMetrics` also supports a `walltimeInterval` (10 seconds by default) to log the event rate per wall time second asynchronously. This does currently not provide meaningful results, as the reported rate is always 0. Also, it can not be stopped via `stop()`. Until this is resolved, it is recommended to disable it with `walltimeInterval = null`.
 
 ## Logging Framework Support
 
-`kalasim` is using [`slf4j`](https://www.slf4j.org/) as logging abstraction layer. So, it's very easy to also log `kalasim` events via another logging library such as [log4j](https://logging.apache.org/log4j), [https://logging.apache.org/log4j/2.x/](https://www.slf4j.org), [kotlin-logging](https://github.com/MicroUtils/kotlin-logging) or the jdk-bundled [util-logger](https://docs.oracle.com/javase/7/docs/api/java/util/logging/Logger.html). This is how it works:
+`kalasim` is using [kotlin-logging](https://github.com/oshai/kotlin-logging) on top of [`slf4j`](https://www.slf4j.org/) as logging abstraction layer. Simulation events are not logged by default, but can be easily forwarded to any logging library such as [log4j](https://logging.apache.org/log4j/2.x/) or the jdk-bundled [util-logger](https://docs.oracle.com/en/java/javase/17/docs/api/java.logging/java/util/logging/Logger.html). This is how it works:
 
 ```kotlin
 //{!api/LoggingAdapter.kts!}
 ```
 
-
 For an in-depth logging framework support discussion see [#40](https://github.com/holgerbrandl/kalasim/issues/40).
 
 ## Tabular Interface
 
-A typesafe data-structure is usually the preferred for modelling. However, accessing data in a tabular format can also be helpful to enable statistical analyses. Enabled by krangl's `Iterable<T>.asDataFrame()` extension, we can  transform  records, events and simulation entities easily into tables. This also provides a semantic compatibility layer with other DES engines (such as [simmer](about.md#simmer)), that are centered around tables for model analysis.
+A typesafe data structure is usually preferred for modeling. However, accessing data in a tabular format can also be helpful to enable statistical analyses. Using the `toDataFrame()` extension from [Kotlin DataFrame](https://kotlin.github.io/dataframe/), we can transform records, events and simulation entities easily into tables. This also provides a semantic compatibility layer with other DES engines (such as [simmer](about.md#simmer)) that are centered around tables for model analysis.
 
-We can apply such a transformation simulation `Event`s. For example, we can apply an instance filter to the recorded log to extract only log records relating to resource requests. These can be transformed and converted to a csv with just:
+For example, we can extract all events relating to resources from the [event log](#event-log), and convert them to a csv file:
 
 ```kotlin
-// ... add your simulation here ...
-data class RequestRecord(val requester: String, val timestamp: Double, 
-            val resource: String, val quantity: Double)
+import org.jetbrains.kotlinx.dataframe.api.toDataFrame
+import org.jetbrains.kotlinx.dataframe.io.writeCsv
 
-val tc = sim.get<TraceCollector>()
-val requests = tc.filterIsInstance<ResourceEvent>().map {
+// ... add your simulation here, and enable the event log with enableEventLog() ...
+
+data class RequestRecord(
+    val requester: String, val time: SimTime,
+    val resource: String, val quantity: Double
+)
+
+val requests = sim.eventsInstanceOf<ResourceEvent>().map {
     val amountDirected = (if(it.type == ResourceEventType.RELEASED) -1 else 1) * it.amount
     RequestRecord(it.requester.name, it.time, it.resource.name, amountDirected)
 }
 
-// transform data into data-frame (for visualization and stats)  
-requests.asDataFrame().writeCSV("requests.csv")
+// transform data into data-frame (for visualization and stats)
+requests.toDataFrame().writeCsv(File("requests.csv"))
 ```
 
-The transformation step is optional, `List<Event>` can be transformed `asDataFrame()` directly.
-
+The transformation step is optional. A list of events can also be transformed with `toDataFrame()` directly.
 
 ## Events in Jupyter
 
-When working with jupyter, we can harvest the kernel's built-in rendering capabilities to render events. Note that we need to filter for specific event type to capture all attributes.
+When working with jupyter, we can harvest the kernel's built-in rendering capabilities to render events. Note that we need to filter for a specific event type to capture all attributes.
 
 ![](jupyter_event_log.png)
 
-For a fully worked out example see one of the [example notebooks](https://github.com/holgerbrandl/kalasim/blob/master/docs/userguide/docs/examples/bridge_game.ipynb) .
+For a fully worked out example see one of the [example notebooks](https://github.com/holgerbrandl/kalasim/blob/master/docs/userguide/docs/examples/bridge_game.ipynb).

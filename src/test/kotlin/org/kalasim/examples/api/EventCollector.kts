@@ -1,6 +1,7 @@
 //EventCollector.kts
 import org.kalasim.*
 import org.kalasim.analysis.*
+import kotlin.time.Duration.Companion.seconds
 
 createSimulation {
     enableComponentLogger()

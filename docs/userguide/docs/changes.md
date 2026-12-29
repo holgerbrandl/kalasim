@@ -189,7 +189,7 @@ Minor enhancements
 * Unified naming [resource](resource.md) attributes
 * [#28](https://github.com/holgerbrandl/kalasim/pull/28) Added support API to [sample UUIDs](basics.md#enumerations) with engine-controlled randomization 
 * Added `capacity` to [component collections](collections.md)
-* Reworked [distribution support API](basics.md#randomness--distributions) for better API experience to enable controlled randomization in process models
+* Reworked [distribution support API](basics.md#randomness-distributions) for better API experience to enable controlled randomization in process models
 * Removed `Resource.release()` because of incomplete and unclear semantics
 * [#53](https://github.com/holgerbrandl/kalasim/issues/53) Generified [`MetricsTimeline`](analysis.md#monitors)
 
@@ -269,13 +269,13 @@ val doctors = List(3) { Resource() }
 val selected = selectResource( doctors, policy = ShortestQueue )
 ```
 
-* New suspending [`batch`](https://www.kalasim.org/component/#batching) interaction to group an entity stream into blocks
+* New suspending [`batch`](collections.md#batching) interaction to group an entity stream into blocks
 ```kotlin
 val queue = ComponentQueue<Customer>()
 val batchLR: List<Customer> = batch(queue, 4, timeout = 10)
 ```
 
-* Added option to [configure](advanced.md#tick-transformation) a tick to wall time transformer 
+* Added option to [configure](basics.md#running-a-simulation) a tick to wall time transformer 
 ```kotlin
 createSimulation {
     tickTransform = OffsetTransform(Instant.now(), DurationUnit.MINUTES)
@@ -285,7 +285,7 @@ createSimulation {
 }
 ```
 
-* Added [lifecycle records](analysis.md#tabular-interface) to streamline component state analyses
+* Added [lifecycle records](analysis.md#component-status) to streamline component state analyses
 
 * Changed `ComponentGenerator` to allow generating arbitrary types (and not just `Component`s)
 ```kotlin

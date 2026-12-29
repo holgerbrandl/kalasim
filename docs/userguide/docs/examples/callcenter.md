@@ -6,7 +6,7 @@ Resource planning is the bread and butter of any successful business.
 Let's take a glimpse into the near future where kalasim has taken up a dominant role in the simulation industry. Hundreds of happy customers are utilizing the support hotline 24/7 from around the globe to obtain professional simulation assistance. Envision a customer service department, where a steady stream of customer requests come in, and the customer service agents are tasked with addressing these inquiries.
 
 
-![Vintage Gas Pump](callcenter_plantronics.jpg){: .center}
+![Call Center](callcenter_plantronics.jpg){: .center}
 
 <p align="center">
 <i>Call Center (©Plantronics, CC BY-SA 3.0)</i>
@@ -25,16 +25,24 @@ Here is how the envisioned call center functions:
 
 Except for weekends, when there are no available shifts, the first available responder the following week will handle the unattended requests.
 
-To get started, let's initialize the environment by loading the latest version of kalasim:
+To get started, let's initialize the environment by loading `kalasim` along with its `kravis` module for visualization:
 
 
 ```kotlin
-@file:Repository("*mavenLocal")
+@file:DependsOn("com.github.holgerbrandl:kalasim:1.3.6")
+@file:DependsOn("com.github.holgerbrandl:kalasim-kravis:1.3.6")
+```
 
-%useLatestDescriptors on
-
-@file:DependsOn("com.github.holgerbrandl:kalasim:0.12-SNAPSHOT")
-@file:DependsOn("com.github.holgerbrandl:kravis:0.9.95")
+```kotlin
+import org.kalasim.*
+import org.kalasim.plot.kravis.display
+import kotlin.math.max
+import kotlin.math.roundToInt
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.DurationUnit
 ```
 
 ## Shift System
@@ -72,7 +80,7 @@ class Request : Component() {
 
 ##  Shift Manager
 
-Next, we need to model the call center manager to modulate the shift (or in simulation speak [resource](resources.md)) capacity dynamically.
+Next, we need to model the call center manager to modulate the shift (or in simulation speak [resource](../resource.md)) capacity dynamically.
 
 
 ```kotlin
@@ -100,7 +108,7 @@ class ShiftManager : Component() {
 
 ## Simulation Environment
 
-Finally, we integrate everything into a simulation [environment](basics.md#simulation-environment) for easy experimentation. To facilitate convenient experimentation with various configurations and decision policies, we maintain the Shift Manager as an abstract entity, obliging the simulator to incorporate a specific implementation to conduct an experiment.
+Finally, we integrate everything into a simulation [environment](../basics.md#simulation-environment) for easy experimentation. To facilitate convenient experimentation with various configurations and decision policies, we maintain the Shift Manager as an abstract entity, obliging the simulator to incorporate a specific implementation to conduct an experiment.
 
 
 ```kotlin
@@ -136,7 +144,7 @@ val sim = object : CallCenter() {
 sim.run(30.days)
 ```
 
-To understand the dynamics of the model, we could now try inpspecting its progression. First we check out the queue length
+To understand the dynamics of the model, we could now try inspecting its progression. First we check out the queue length
 
 
 ```kotlin
@@ -221,7 +229,7 @@ val intSim = object: CallCenter() {
     override val shiftManager = InterruptingShiftManager()
 }
 
-// Let's run this model for a month
+// Let's run this model for half a year
 intSim.run(180.days)
 ```
 
@@ -271,7 +279,7 @@ queueLengthTimeline.display("Request queue length with revised handover process"
 
 
 
-Notably, this model has the almost the same dynamics, but is stable from a queuing perspective.
+Notably, this model has almost the same dynamics, but is stable from a queuing perspective.
 
 ## Summary
 
@@ -280,6 +288,6 @@ We have successfully modelled a variable shift length schedule and performed a s
 
 Could we have solved this more elegantly using the mathematics of queuing theory? Such models are a great starting point, but usually, they very quickly fail to deliver when realistic, non-stationary requirements are considered. That's when discrete event simulation can develop its beauty and potential. Flexible shift schedules are common in many industries, and the model introduced above could be easily adjusted to account for more business constraints and processes.
 
-The  use-case was adopted from the [simmer mailing list](https://groups.google.com/g/simmer-devel/c/gsr6F7CJQf8/m/euW1ZaU0DAAJ)
+The use case was adapted from the [simmer mailing list](https://groups.google.com/g/simmer-devel/c/gsr6F7CJQf8/m/euW1ZaU0DAAJ)
 
 

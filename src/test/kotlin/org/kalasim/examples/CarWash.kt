@@ -9,7 +9,7 @@ import kotlin.time.Duration.Companion.minutes
  *
  * Car processes arrive at the carwash at a random time. If one washing
  * machine is available, they start the washing process and wait for it
- * to finish. If not, they wait until they an use one.
+ * to finish. If not, they wait until they can use one.
  */
 fun main() {
 
@@ -35,7 +35,7 @@ fun main() {
 
         enableComponentLogger()
 
-        //Create 4 initial cars
+        // Create 3 initial cars
         repeat(3) { Car() }
         // Create more cars while the simulation is running
         ComponentGenerator(iat = uniform(T_INTER - T_INTER_SD, T_INTER + T_INTER_SD)) { Car() }

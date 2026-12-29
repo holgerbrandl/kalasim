@@ -1,28 +1,25 @@
 //ResourceSelection.kts
 import org.kalasim.*
 import org.kalasim.ResourceSelectionPolicy.ShortestQueue
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 
 createSimulation {
     enableComponentLogger()
 
-    val doctors = List(3) { Resource() }
+    val doctors = List(3) { Resource("doctor ${it + 1}") }
 
     class Patient : Component() {
         override fun process() = sequence {
-            val requiredQuantity = 3
+            val doctor = selectResource(doctors, policy = ShortestQueue)
 
-            val selected = selectResource(
-                doctors,
-                quantity = requiredQuantity,
-                policy = ShortestQueue
-            )
-
-            request(selected withQuantity requiredQuantity) {
-                hold(10)
+            request(doctor) {
+                hold(10.minutes, "treatment")
             }
         }
     }
 
-    ComponentGenerator(exponential(1).minutes) { Patient() }
-    run(100)
+    ComponentGenerator(exponential(5.minutes)) { Patient() }
+
+    run(2.hours)
 }

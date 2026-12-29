@@ -1,6 +1,3 @@
-<llm-snippet-file>D:/projects/scheduling/kalasim/docs/userguide/docs/examples/emergency_room.ipynb</llm-snippet-file>
-
-
 # Emergency Room
 
 An emergency room is one of the most complex and time-critical systems in a city. Patients arrive unpredictably, injuries differ in severity, and resources like doctors and operating rooms are limited. Every decision—who to treat first, which room to prepare, how to allocate staff—can directly affect patient outcomes.
@@ -25,7 +22,7 @@ Specifically, we will:
 4. Explore alternative decision policies to improve outcomes.
 
 
-The conceptual framework for this model was inspired by [Kramer et al. (2019)](todo reference):
+The conceptual framework for this model was inspired by Kramer et al. (2019):
 > "Other relevant applications arise in the context of health-care, where... patients have to be assigned to surgery rooms that must be equipped by considering the type... of surgery to be performed. In such cases, the weight usually models a level of urgency for the patient."
 
 
@@ -70,13 +67,8 @@ Due to the variety of injuries, surgery rooms require frequent setup changes. We
 
 
 ```kotlin
-@file:Repository("*mavenLocal")
-//@file:DependsOn("com.github.holgerbrandl:kalasim:0.6.97-SNAPSHOT")
-
-//todo use artifact for release
-//@file:DependsOn("com.github.holgerbrandl:kalasim:0.6.92")
-//@file:DependsOn("com.github.holgerbrandl:kravis:0.8.1")
-//@file:DependsOn("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.5.2")
+@file:DependsOn("com.github.holgerbrandl:kalasim:1.3.6")
+@file:DependsOn("com.github.holgerbrandl:kalasim-kravis:1.3.6")
 ```
 
 
@@ -177,7 +169,7 @@ er.treatedMonitor.display("Treated Patients")
 
 
 
-Thats visualization is technically correct, but most likely we rather want to see treated patients per day
+This visualization is technically correct, but most likely we rather want to see treated patients per day
 
 
 
@@ -214,7 +206,7 @@ er.deceasedMonitor.display("Deceased Patients")
 
 ## Analysis
 
-To analyze the model, we first use different visualization functinos defined for collection os [states](https://www.kalasim.org/state/), [components](https://www.kalasim.org/component/) and [resources](https://www.kalasim.org/resource/).
+To analyze the model, we first use different visualization functions defined for collections of [states](https://www.kalasim.org/state/), [components](https://www.kalasim.org/component/) and [resources](https://www.kalasim.org/resource/).
 
 
 ```kotlin
@@ -247,7 +239,7 @@ er.doctors.displayTimelines(byRequester = true, colorBy = { it.requester.name })
 
 
 
-When studying the data from above, we observe that  an ER with more staff than available surgery rooms (e.g., `numPhysicians = 8` but only a limited number of rooms as defined in the `EmergencyRoom` example), we observe that the bottleneck shifts from staff availability to room availability.
+When studying the data from above, we find that in an ER with more staff than available surgery rooms (e.g., `numPhysicians = 8` but only a limited number of rooms as defined in the `EmergencyRoom` example), the bottleneck shifts from staff availability to room availability.
 
 
 
@@ -285,7 +277,7 @@ er.patients.take(20).map { it.patientStatus }.displayTimelines(to = er.startDate
 
 
 
-We observe the different arrivals and their stay durations. Most of the sampled patients in the observed time window are going into surgey without a previous waiting time.
+We observe the different arrivals and their stay durations. Most of the sampled patients in the observed time window are going into surgery without a previous waiting time.
 
 
 ```kotlin
@@ -307,7 +299,7 @@ er.patients.map { it.patientStatus }.displayStayDistributions()
 The distribution of stay durations is heavily skewed towards shorter stays, indicating that most patients are discharged quickly. This could be due to the efficient triage and treatment processes in place.
 
 
-Finally, as a DES model is driven by events, we inspect [raw events](https://www.kalasim.org/events/) from the model (using the [kotlin-dataframe](https://kotlin.github.io/dataframe/quickstart.html) interation)
+Finally, as a DES model is driven by events, we inspect [raw events](https://www.kalasim.org/events/) from the model (using the [kotlin-dataframe](https://kotlin.github.io/dataframe/quickstart.html) integration)
 
 
 ```kotlin
@@ -1654,4 +1646,4 @@ The event distribution shows that the Emergency Room model is primarily time-dri
 
 This study demonstrates how a complex and highly dynamic environment such as an Emergency Room can be captured, analyzed, and improved using discrete-event simulation with Kalasim. By explicitly modeling patient deterioration, resource constraints, setup dependencies, and policy-driven decision making, we gain transparency into bottlenecks and systemic trade-offs that are difficult to detect in real operations. The simulation highlights how performance is shaped not only by staffing levels, but by intelligent coordination of rooms, doctors, and triage policies. Such models provide a safe environment to experiment with alternative strategies before applying them in practice. Ultimately, data-driven process modeling enables more informed decisions, more efficient resource utilization, and—most importantly—the potential to save more lives through smarter system design.
 
-Disclaimer: The author is not a medical doctor, so please excuse possible inprecsion in wording and lack of ER process understanding. Feel welcome to suggest corrections or improvements.
+Disclaimer: The author is not a medical doctor, so please excuse possible imprecision in wording and lack of ER process understanding. Feel welcome to suggest corrections or improvements.
