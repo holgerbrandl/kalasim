@@ -7,8 +7,24 @@
     <link href="https://kalasim.org/" rel="self" />
     <link href="https://kalasim.org/" />
     <id>urn:uuid:5c32a224-9258-48d2-90d1-3fef0d8345ab</id>
-    <updated>2026-12-29T09:00:00Z</updated>
+    <updated>2026-12-29T18:00:00Z</updated>
 
+
+    <entry>
+        <title>kalasim v1.4: Explore Before You Decide</title>
+        <link href="https://kalasim.org/articles/2026-12-29-kalasim-v14/"/>
+        <id>urn:uuid:4f681758-8d14-44f1-b5b6-ae2f4a7addc6</id>
+        <updated>2026-12-29T18:00:00Z</updated>
+        <summary>A running simulation can try several options from its current state</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Try several options from the current state of a running simulation, compare the outcomes, and continue with the best one.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
 
     <entry>
         <title>Agentic Simulation Development: From Requirements to Evidence</title>

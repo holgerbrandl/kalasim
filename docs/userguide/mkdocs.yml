@@ -66,6 +66,7 @@ nav:
   - Articles:
       - Overview: articles/articles.md
       - 2026:
+          - Kalasim v1.4: articles/2026-12-29-kalasim-v14.md
           - "Agentic Simulation Development: From Requirements to Evidence": articles/2026-12-29-agentic-simulation-development.md
           - "Case Study: From a Parcel Hub to an Entire Warehouse": articles/2026-12-29-parcel-hub-case-study.md
           - Predict the Impact of Operational Decisions in Hours, Not Months: articles/2026-12-20-predict-operational-decisions.md

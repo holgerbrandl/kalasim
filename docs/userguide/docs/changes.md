@@ -4,6 +4,40 @@ This page documents all notable changes to `kalasim`. For each release, it lists
 
 Unless stated otherwise, dates refer to the release tags in the [repository](https://github.com/holgerbrandl/kalasim/tags).
 
+## v1.4.0 {#140}
+
+Released 2026-12-29. See the [release article](articles/2026-12-29-kalasim-v14.md).
+
+Speculative exploration (experimental)
+
+* Added `explore()`, which evaluates several alternatives from the current state of a running simulation. Each alternative is simulated in isolation, and only its result is returned. See [speculative exploration](exploration.md).
+  ```kotlin
+  val results = explore(listOf(2, 4, 6)) { capacity ->
+      production.capacity = capacity
+      hold(60.minutes)
+      production.cost()
+  }
+
+  production.capacity = results.minBy { it.result }.alternative
+  ```
+* Explorations can be nested, e.g. to assess each decision under several scenarios
+* Added the optional module `kalasim-explore`, which runs the alternatives in parallel. It requires Linux or WSL2, and an Azul Zulu JDK 25 with CRaC and Warp. Without a registered backend, `explore()` fails with an `ExplorationNotEnabledException`.
+* Recorded explorations can be [replayed](exploration.md#7-execution-journal-and-deterministic-replay) and debugged in a regular JVM on any platform
+
+Improvements and fixes
+
+* Fixed the wall-time event rate of `BusMetrics`, which was always reported as 0. Rates are now logged only while the simulation is running, and intervals below one second are supported.
+* Fixed `BusMetrics.stop()`, which did not terminate the logging thread
+* *Breaking*: `BusMetrics.eventRateWT` now uses `kotlin.time.Instant` instead of `kotlinx.datetime.Instant`, and the counter `eventCountWT` is no longer public
+* *Breaking*: Updated to Kotlin 2.4.21. Projects that use `kalasim` need Kotlin 2.3 or later.
+
+Documentation
+
+* Revised the user guide, including the chapters about [components](component.md), [resources](resource.md), [states](state.md) and [monitors](monitors.md)
+* Added the examples [parcel hub](examples/parcel_hub.md) and [adaptive capacity planning](examples/adaptive-capacity-planning.md)
+* Added [articles](articles/articles.md) about agentic simulation development, operational decisions and semiconductor manufacturing, a warehouse case study, and summaries of earlier releases
+* Migrated the COVID-19, state machine, hospital and lunar mining simulations to the current API
+
 ## v1.3.6
 
 Released 2026-11-01

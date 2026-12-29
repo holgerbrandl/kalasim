@@ -236,7 +236,15 @@ fun main() {
 
 With exploration, ordinary model components and the scheduler retain their existing semantics. Only the decision-making components call `explore()`. The experiment entry point and scheduler invocation change to support checkpointed workers and result collection.
 
-Add the optional `kalasim-explore` module (`implementation(project(":modules:explore"))` in this repository; use a matching-version artifact when published). Core provides a lightweight `ExplorationProvider` contract and `Component.explore()` without depending on CRaC or Jackson. If no provider has been registered, the first `explore()` call fails with `ExplorationNotEnabledException`, before enumerating alternatives or taking a snapshot.
+Add the optional `kalasim-explore` module to your `build.gradle.kts`:
+
+```kotlin
+dependencies {
+    implementation("com.github.holgerbrandl:kalasim-explore:1.4.0")
+}
+```
+
+Core provides a lightweight `ExplorationProvider` contract and `Component.explore()` without depending on CRaC or Jackson. If no provider has been registered, the first `explore()` call fails with `ExplorationNotEnabledException`, before enumerating alternatives or taking a snapshot.
 
 ### Worker entry point
 
@@ -270,14 +278,14 @@ fun main(args: Array<String>) {
 
 On Linux or WSL2, start the shared launcher `org.kalasim.explore.crac.ExploreLauncher` rather than running the worker's `main()` directly. The launcher can run on a standard Java 25 JDK; it starts separate Warp-enabled worker JVMs, manages their lifecycle and writes the final committed summary. No application-specific launcher class is required.
 
-For a custom worker on the module's test classpath, run:
+Run it with the runtime classpath of your application, either from an IntelliJ Application configuration or from the command line:
 
 ```bash
-./gradlew :modules:explore:runExplore \
-  --args='--worker example.MyModelKt --setting demandSeed=42 --parallelism 4'
+java -cp <model-and-library-classpath> org.kalasim.explore.crac.ExploreLauncher \
+  --worker example.MyModelKt --setting demandSeed=42 --parallelism 4
 ```
 
-The same options work in an IntelliJ Application configuration or with `java -cp <model-and-library-classpath> org.kalasim.explore.crac.ExploreLauncher ...`. In a different application module use that application's runtime classpath. The library's programmatic `Launcher` remains available for applications requiring custom JVM arguments or supervisor limits.
+The library's programmatic `Launcher` remains available for applications requiring custom JVM arguments or supervisor limits.
 
 | Launcher argument | Meaning |
 | --- | --- |
@@ -324,7 +332,7 @@ IntelliJ's WSL run target allows compiling a Windows-hosted project with a norma
     --prefix parcel-hub-
     ```
 
-5. Leave CRaC-specific **VM options** empty: the launcher sets the correct checkpoint and restore flags for each worker. In **Shorten command line**, prefer `none` where the platform permits it, so `java.class.path` contains the real application paths. The launcher's child processes must be able to access those files using Linux paths. If IDE staging or classpath mapping is unreliable, run the Gradle task from the WSL terminal using a checkout on the Linux filesystem.
+5. Leave CRaC-specific **VM options** empty: the launcher sets the correct checkpoint and restore flags for each worker. In **Shorten command line**, prefer `none` where the platform permits it, so `java.class.path` contains the real application paths. The launcher's child processes must be able to access those files using Linux paths. If IDE staging or classpath mapping is unreliable, start the launcher from a WSL terminal, using a checkout on the Linux filesystem.
 6. Use **Run** (Shift+F10) to execute the experiment. Keep the generated `journal.json` and segment records. For normal source debugging, create a second Application configuration for deterministic replay (see below). In **Settings → Build Tools → Gradle → Build and run using**, select **IntelliJ IDEA** if Gradle delegation prevents a normal Application debugger from attaching.
 
 Prefer the native WSL filesystem over `/mnt/c` for checkpoints and run directories, for predictable Linux file semantics and performance. [Sharing runs between Windows and WSL2](#windows-development-with-wsl2) describes how to access them from Windows, and when a shared Windows directory is an acceptable trade-off. If IntelliJ stages many dependencies under `/tmp`, monitor its available space. Do not remove staging files during an active run or while planning to restore a native image. Do not inject a JDWP agent into the checkpointed workers; replay uses the standard JVM debugger instead.
@@ -653,7 +661,7 @@ The target is a **physical execution segment**, except that `root` is a convenie
 ### Debug an experiment in IntelliJ, step by step
 
 1. Run the desired experiment with `ExploreLauncher`. Copy the printed run directory. The run must contain `journal.json` and the relevant `segment-N/replay.json` files. For `root` retain all the segment records so the completed root can be found. `images/`, `event.json`, `instruction.json` and `results.json` are not needed by replay itself.
-2. Create a separate **Application** configuration in **Run → Edit Configurations**. Use the **worker** class from `journal.json`, not `ExploreLauncher`. For the parcel-hub example this is `org.kalasim.explore.examples.parcels.ParcelHubModel`; for production it is `org.kalasim.explore.examples.ProductionDemoKt`. Select the test classpath of `modules:explore` for these examples, a regular Java 25 JDK, and leave **Program arguments** empty. No Warp JVM arguments, `CRAC_JAVA_HOME` or remote JDWP attachment are required.
+2. Create a separate **Application** configuration in **Run → Edit Configurations**. Use the **worker** class from `journal.json`, not `ExploreLauncher`. For the parcel-hub example this is `org.kalasim.explore.examples.parcels.ParcelHubModel`; for production it is `org.kalasim.explore.examples.ProductionDemo`. Select the test classpath of `modules:explore` for these examples, a regular Java 25 JDK, and leave **Program arguments** empty. No Warp JVM arguments, `CRAC_JAVA_HOME` or remote JDWP attachment are required.
 3. Select a JVM that can read the journal's path. Run locally on Windows with a Windows-accessible copy of the journal and all `segment-N/replay.json` files (preserving directory names), or select the WSL target and a Linux JDK to read the original Linux path. To avoid copying, [share the exploration root](#windows-development-with-wsl2) between both environments. For example, enter these **VM options** for a WSL replay:
 
     ```text
@@ -720,21 +728,19 @@ Replay requires deterministic model execution with compatible source code, setti
 
 The optional module contains runnable examples in [`modules/explore/src/test/kotlin/org/kalasim/explore/examples/`](https://github.com/holgerbrandl/kalasim/tree/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples):
 
-- `Main.kt`: adaptive queueing and capacity control, nested alternatives, repeated seeds and speculative horizons beyond the main deadline.
+- `AdaptiveCapacityPlanning.kt`: adaptive queueing and capacity control, nested alternatives, repeated seeds and speculative horizons beyond the main deadline.
 - `ProductionDemo.kt`: three production stages, stochastic demand, independent machines, staffing alternatives and nested dispatch-policy evaluations. The default configuration evaluates 60 leaf alternatives over two decision cycles.
+- `parcels/ParcelHub.kt`: a chute failure in a sorting hub. Evaluates three mitigation strategies under three repair-duration scenarios, and commits the selected strategy.
 
-The `parcels/ParcelHub.kt` example models a sorting-hub chute failure, evaluates three mitigation strategies under three repair-duration scenarios, and commits the selected strategy. All three examples use the same launcher; the Gradle tasks only supply worker class and setting presets.
+Each example has its own launcher, which can be run from the IDE on Linux or WSL. The JDK is auto-detected unless `CRAC_JAVA_HOME` is set. Settings can be changed with environment variables of the same name, except for the parcel hub, whose launcher sets a fixed repair time:
 
-Run from the repository root on Linux or WSL with stable Linux classpaths. The JDK is auto-detected unless `--jdk` or `CRAC_JAVA_HOME` is provided:
+| Launcher | Settings (default) |
+| --- | --- |
+| `AdaptiveCapacityPlanningLauncher` | `EXPLORATION_CYCLES` (1), `EXPLORATION_PROBE_MS` (0) |
+| `ProductionDemoLauncher` | `PRODUCTION_SCALE` (2), `PRODUCTION_CYCLES` (2), `PRODUCTION_HORIZON_MINUTES` (60), `PRODUCTION_REPLICATIONS` (2) |
+| `ParcelHubLauncher` | `PARCEL_HUB_REPAIR_MINUTES` (fixed to 10) |
 
-```bash
-./gradlew :modules:explore:test
-./gradlew :modules:explore:runQueueDemo
-./gradlew :modules:explore:runProductionDemo --args='--parallelism 4 --prefix production-'
-./gradlew :modules:explore:runParcelHubDemo --args='--prefix parcel-hub- --setting PARCEL_HUB_REPAIR_MINUTES=10'
-```
-
-The production task records `PRODUCTION_SCALE`, `PRODUCTION_CYCLES`, `PRODUCTION_HORIZON_MINUTES` and `PRODUCTION_REPLICATIONS` (defaults 2, 2, 60 and 2). The queueing task records `EXPLORATION_CYCLES` and `EXPLORATION_PROBE_MS` (defaults 1 and 0); the parcel task records `PARCEL_HUB_REPAIR_MINUTES` (default 10). All can be overridden with environment variables or explicit `--setting NAME=VALUE` options. Former example-specific launcher classes are replaced by `ExploreLauncher`; use named options rather than the old positional JDK/parallelism/directory arguments. Normal tests use replay and synthetic workers; actual Warp runs are separate integration checks.
+The corresponding `*Replay` objects replay the latest run in a regular JVM. The module's tests (`./gradlew :modules:explore:test`) use replay and synthetic workers, and do not require a CRaC JDK. Actual Warp runs are separate integration checks.
 
 Keep the following boundaries in mind:
 

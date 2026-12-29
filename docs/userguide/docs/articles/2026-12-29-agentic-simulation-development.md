@@ -11,12 +11,14 @@ Building such a model used to take a simulation specialist. With an AI agent, it
 !!! abstract "In short"
 
     * **Describe your process in [eight steps](#describe-your-process).** The template asks the questions, and Claude can interview you.
+    * **Start simple, and add detail in [four levels](#describe-a-process)**, as far as your decision needs it.
     * **Claude builds the model.** It has to study the `kalasim` examples first, and turns your checks into tests.
+    * **The results come as [tables, Excel files and charts](#analyze-the-results)**, so that you can check and share them.
     * **You judge the evidence.** A model that runs can still be wrong.
 
 ## Get the template {#getting-started}
 
-The [kalasim starter](https://github.com/holgerbrandl/kalasim-starter) is a small project with everything you need: a form for your process, rules for the agent, and an example model with tests.
+The [kalasim starter](https://github.com/holgerbrandl/kalasim-starter) is a small project with everything you need: a form for your process, rules for the agent, and an example model with tests and an analysis.
 
 ```bash
 git clone https://github.com/holgerbrandl/kalasim-starter.git my-model
@@ -24,7 +26,7 @@ cd my-model
 git remote remove origin
 
 ./gradlew test   # all tests should pass
-./gradlew run    # simulates the example
+./gradlew run    # simulates the example, and writes tables and charts to results/
 ```
 
 You need Git, and Java 17 or higher. On Windows, use `gradlew.bat`. Then open [Claude Code](https://claude.com/claude-code) in the new directory. Whenever you do not know how to continue, ask *What is the next step?* The rules in the template tell Claude how to find out.
@@ -63,6 +65,96 @@ Do not write any code yet.
 ```
 
 Read the result before you continue. A mistake is cheapest to fix here.
+
+### How to describe a process, from simple to complex {#describe-a-process}
+
+Question 2 is the hardest one, because you know too much. A good description answers four questions for each step:
+
+* **Who or what** does something?
+* **With what?** Which people, machines or places are occupied meanwhile?
+* **How long** does it take, and how much does that vary?
+* **What happens next?** If it is not always the same: what does it depend on, and how often does each case happen?
+
+The difference is easy to see:
+
+| Too vague | Better |
+| --- | --- |
+| "Repairs take about an hour." | "Most repairs take 30 to 60 minutes. One in ten takes more than two hours." |
+| "Urgent jobs are preferred." | "Urgent jobs go to the front of the queue, but a repair that has started is finished first." |
+| "Sometimes a part is missing." | "For 15% of the repairs, a part has to be ordered. It arrives on the next working day. Meanwhile, the mechanic works on something else." |
+| "We are flexible in the afternoon." | "If more than eight bikes are waiting at 14:00, the shop manager helps out until closing time." |
+
+You do not have to describe everything at once. As an example, here is a bicycle workshop on four levels. Each level adds to the previous one, and each can answer questions the previous one cannot.
+
+#### Level 1: One queue
+
+> A customer brings a bike. It waits until a mechanic is free, first come, first served. The mechanic repairs it in 45 minutes on average. Then the bike is done.
+
+This is the ATM again, with other names. It is enough to find out *how many mechanics* the workshop needs on a normal day. Always start here, even if your process is much more complex. The model is small enough to compare with a formula, and you see results on the first day.
+
+#### Level 2: Variants and priorities
+
+> There are two kinds of jobs. 70% are inspections, which take 30 to 40 minutes. 30% are repairs, which take 60 minutes on average, sometimes more than two hours. Customers who commute by bike pay extra, and their bikes go first. A job that has started is not interrupted.
+
+Not all bikes are the same anymore. This level answers questions such as *what does the priority service cost the other customers?* List the kinds, their shares, and what is different for each of them: duration, priority or route.
+
+#### Level 3: Several stages, and things that go wrong
+
+> 1. **Reception:** The shop manager inspects the bike in 5 to 10 minutes, and writes down the job.
+> 2. **Waiting area:** There is space for 12 bikes. If it is full, customers are sent away.
+> 3. **Repair:** One of three mechanics repairs the bike on one of two repair stands. Both are occupied until the repair is done.
+> 4. **Missing parts:** For 15% of the repairs, a part has to be ordered. The bike goes back to the waiting area, and the stand is free for another job. The part arrives on the next working day.
+> 5. **Test ride:** The shop manager tests each bike for 5 minutes. 5% go back to step 3.
+>
+> The workshop is open from 9:00 to 18:00. Mechanics take a break of 30 minutes, one after the other. About once a month, a repair stand breaks, and is repaired within a day.
+
+Now several stages compete for the same people and places, and a problem in one of them spreads to the others. Where is the bottleneck? In this workshop it may be the shop manager, who works at the first and the last stage. This level answers questions such as *is a third stand worth it, or a larger waiting area?*
+
+If a description gets this long, a drawing helps. Claude can create one from your text, and you check whether it is right:
+
+```mermaid
+flowchart LR
+    R[Reception<br>shop manager] --> W[Waiting area<br>12 bikes]
+    R -->|Full| X[Sent away]
+    W --> M[Repair<br>mechanic and stand]
+    M -->|15%: part missing,<br>next working day| W
+    M --> T[Test ride<br>shop manager]
+    T -->|5%: rework| W
+    T --> D[Done]
+```
+
+It pays off right away. In the text, a bike goes "back to step 3" after a failed test ride. Does it have to wait again, or does it go first? The drawing sends it to the waiting area. Which one is right, only you can say. And what happens if the waiting area is full by then?
+
+#### Level 4: Rules and decisions
+
+> Each morning at 9:00, the shop manager decides which jobs to promise for today. They know the bikes in the waiting area, the parts that have arrived, and the appointments, but not how many customers will come without one. Today's rule is to promise eight jobs. A broken promise costs a discount of 20 euros.
+>
+> If more than eight bikes are waiting at 14:00, the shop manager can ask a mechanic to stay until 20:00, which costs 60 euros. Is there a better rule?
+
+On this level, the process contains decisions, and you want to improve the *rule*, and not only the number of mechanics. Describe each decision with four things: **when** it is made, **what is known** at that time, **which options** there are, and **what a wrong decision costs**. What is known matters most. A model that uses the number of customers who will come later finds a brilliant rule that nobody can follow.
+
+The [packing station](2026-12-20-predict-operational-decisions.md) and the [parcel hub](2026-12-29-parcel-hub-case-study.md) are examples of this level.
+
+#### Which level do you need?
+
+Let the decision determine the level, and not the process. For each detail, ask: *could it change my decision?* If not, leave it out, and write down that you did.
+
+| Level | Typical question | What Claude uses in `kalasim` | Example to look at |
+| --- | --- | --- | --- |
+| 1. One queue | How many do we need? | [Components](../component.md) and [resources](../resource.md) | [ATM queue](../examples/atm_queue.md) |
+| 2. Variants | Who should go first? | [Priorities](../resource.md#request-priority) and [honor policies](../resource.md#request-honor-policies) | [Emergency room](../examples/emergency_room.md) |
+| 3. Several stages | Where is the bottleneck? | [Several resources](../resource.md#multiple-resources), [states](../state.md) and [interruptions](../component.md#interrupt) | [Machine shop](../examples/machine_shop.md) |
+| 4. Rules | Which rule works best? | Decision rules as parameters, tested under the same conditions | [Parcel hub](../examples/parcel_hub.md) |
+
+Then grow the model step by step. Let Claude build level 1 and check it, before you add level 2. If a result suddenly looks odd, you know which level caused it. Ask for it explicitly:
+
+```text
+Our process has level 3. Build level 1 first, and show me its results. Then
+add one level at a time, and keep all previous tests. After each level, tell
+me whether the answer to our question has changed.
+```
+
+If the answer does not change anymore, you can stop.
 
 ## Step 2: Let Claude build the model {#build-the-model}
 
@@ -105,7 +197,7 @@ class Customer(val atm: Resource, meanServiceTime: Duration) : Component() {
 }
 
 /** The model. The same seed always gives the same result. */
-class AtmQueue(config: AtmConfig = AtmConfig(), seed: Int = 42) : Environment(randomSeed = seed) {
+class AtmQueue(val config: AtmConfig = AtmConfig(), val seed: Int = 42) : Environment(randomSeed = seed) {
 
     // Resources (step 4)
     val atm = Resource("atm", capacity = config.atms)
@@ -134,23 +226,145 @@ Tests only find the mistakes someone has thought of. So ask for the others:
 
 > *Which mistakes in this model would the tests not reveal?*
 
-## Step 4: Compare your options {#compare-options}
+## Step 4: Compare your options, and analyze the results {#compare-options}
 
 ```text
 Compare the options for our decision variables, and report the objective for
-each of them. Use several seeds, and tell me how certain the result is.
-Which obvious option is missing?
+each of them. Use the same 20 seeds for each option, and tell me how certain
+the result is. Which obvious option is missing?
 ```
 
-For the ATM, the answer is clear:
+A *seed* determines the random numbers of a run. Each seed is a different series of days, with other customers. If all options face the same ones, the comparison is fair. For the ATM, with 20 runs of 100 days each, the answer is clear:
 
-| ATMs | Mean wait |
-| ---: | ---: |
-| 1 | 8.8 min |
-| 2 | **0.6 min** |
-| 3 | 0.1 min |
+| ATMs | Mean wait | 95% confidence interval | Utilization |
+| ---: | ---: | ---: | ---: |
+| 1 | 8.73 min | 8.46 to 9.01 min | 60% |
+| 2 | **0.59 min** | 0.57 to 0.60 min | 30% |
+| 3 | 0.06 min | 0.057 to 0.063 min | 20% |
 
 Two ATMs are enough to stay below 5 minutes, and a third one is hardly noticed. Note that one ATM is only busy for 60% of the time, and customers still wait for almost 9 minutes. Results like this are why it is worth simulating instead of just dividing demand by capacity.
+
+### Get the results as tables and Excel files {#analyze-the-results}
+
+A summary is not enough to convince a colleague, or to notice that something is odd. So ask for the data behind it:
+
+```text
+Export the results with Kotlin DataFrame: one row per option, one row per
+run, and one row per entity. Write CSV files, and one Excel workbook with a
+sheet per table.
+```
+
+There is no need to count anything in the model, because `kalasim` records each use of a [resource](../resource.md#monitors). With [Kotlin DataFrame](https://kotlin.github.io/dataframe/), these records become a table. Each row is described by a small class:
+
+```kotlin
+/** One row per customer who has been served. */
+data class Visit(
+    val atms: Int, val customer: String, val arrivalHour: Double,
+    val wait: Double, val service: Double
+)
+
+private fun AtmQueue.toVisits() = atm.activities.map {
+    Visit(
+        config.atms, it.requester.name,
+        arrivalHour = (it.requested - startDate).toDouble(HOURS),
+        wait = (it.honored - it.requested).toDouble(MINUTES),
+        service = (it.released - it.honored).toDouble(MINUTES)
+    )
+}
+```
+
+The runs are collected in the same way, with one `Run` each. The summary groups them by option, and calculates the confidence interval:
+
+```kotlin
+val summary = runs.groupBy("atms").aggregate {
+    val mean = mean("meanWait")
+    val margin = tQuantile(count()) * std("meanWait") / sqrt(count().toDouble())
+
+    count() into "runs"
+    mean into "meanWait"
+    mean - margin into "lower"
+    mean + margin into "upper"
+    mean("utilization") into "utilization"
+}
+```
+
+The export takes one line per table. CSV files are easy to read for other tools, such as R, Python or a BI system. For people, the Excel workbook is more convenient, with one sheet per table. `keepFile` adds a sheet to the existing file, instead of replacing it:
+
+```kotlin
+summary.writeCsv(directory.resolve("summary.csv"))
+runs.writeCsv(directory.resolve("runs.csv"))
+visits.writeCsv(directory.resolve("visits.csv"))
+
+val workbook = directory.resolve("results.xlsx")
+summary.writeExcel(workbook, sheetName = "Summary")
+runs.writeExcel(workbook, sheetName = "Runs", keepFile = true)
+visits.writeExcel(workbook, sheetName = "Visits", keepFile = true)
+```
+
+Both need just one dependency, which the template already includes: `org.jetbrains.kotlinx:dataframe`. The complete code is in [`Analysis.kt`](https://github.com/holgerbrandl/kalasim-starter/blob/main/src/main/kotlin/simulation/Analysis.kt).
+
+### Ask questions, and get charts {#visualize-the-results}
+
+Do not ask for "some charts". Ask the questions you would ask a colleague:
+
+```text
+Create charts with kandy that answer these questions:
+- Which option meets our target, and how much do the runs differ?
+- Who is worse off than the average suggests?
+- Where is the bottleneck, and when does it build up?
+
+Look at each chart before you show it to me. Tell me in one sentence what it
+shows, and what surprised you.
+```
+
+[Kandy](https://kotlin.github.io/kandy/) is the plotting library that belongs to Kotlin DataFrame. This is the code of the first chart:
+
+```kotlin
+runs.convert("atms").with { label(it) }.plot {
+    points {
+        x("atms")
+        y("meanWait") { axis.name = "Mean wait (min)" }
+        color = blue
+        size = 3.0
+        alpha = 0.5
+    }
+    hLine {
+        yIntercept.constant(TARGET)
+        color = gray
+        type = LineType.DASHED
+    }
+    layout {
+        title = "How many ATMs keep the mean wait below 5 minutes?"
+        subtitle = "One point per simulation run. Dashed line: target."
+        xAxisLabel = ""
+        size = 700 to 400
+    }
+}
+```
+
+**Which option meets the target?** With one ATM, the runs differ by more than two minutes, but all of them miss the target. With two, all of them meet it:
+
+![Mean wait per simulation run for one, two and three ATMs, compared with the target of 5 minutes](2026-12-29-agentic-simulation-development_files/wait_by_option.png)
+
+**Who is worse off than the average suggests?** With one ATM, 14% of the customers wait for more than 20 minutes, and the unluckiest one of this run waited for 105. With two ATMs, 4% wait for more than 5 minutes:
+
+![Share of customers who wait for more than 5, 10, 20 and 30 minutes, for one, two and three ATMs](2026-12-29-agentic-simulation-development_files/long_waits.png)
+
+**When does the queue build up?** With one ATM, there is no queue for most of the time. Then a few customers arrive shortly after each other, and it takes hours to recover. Nothing went wrong in these hours. It is just chance:
+
+![Number of waiting customers during the first two days, with one ATM](2026-12-29-agentic-simulation-development_files/queue.png)
+
+### Question the result {#sensitivity}
+
+The number of customers was measured, but the 6 minutes per withdrawal were only an estimate. Would you still decide the same if it was wrong?
+
+```text
+Which of our estimated numbers has the largest influence on the result?
+Vary each of them by 20% in both directions, show the effect in a chart, and
+tell me from which value on you would recommend a different option.
+```
+
+This tells you where better data is worth the effort. If the decision stays the same, a rough estimate is good enough.
 
 ## Step 5: Validate with your own data {#validate}
 
@@ -159,7 +373,7 @@ So far, the model does what *you said*. Whether this is what *really happens* is
 ```text
 Here is an export of our recorded data: <file>. Use the older part to
 estimate the inputs of the model. Then predict the most recent part, and
-show me where the model is wrong.
+show me where the model is wrong. Plot the prediction next to the data.
 ```
 
 If the model does not match, a requirement is missing or wrong. Correct it, and continue with step 2. How to collect the data, and what a comparison reveals, is described in [Validate against history](2026-12-20-predict-operational-decisions.md#validate-against-history).
@@ -242,7 +456,16 @@ A process for agentic development is therefore mostly a process against silent e
 | A new policy is only compared with weak competitors | The improvement is real, but means little | Ask which obvious competitor is missing |
 | One input is off by 10% | Nothing in the model looks wrong | [Validation with recorded data](2026-12-20-predict-operational-decisions.md#validate-against-history) |
 
-Four habits help to catch them:
+Errors in the *analysis* are just as silent. While we added the tables and charts to the template, two of them came up:
+
+| Silent error | Why it looked fine | What revealed it |
+| --- | --- | --- |
+| The confidence interval for one ATM ended just below the correct value of 9.0 minutes. It was calculated with the textbook factor 1.96, which is too small for 20 runs. | The interval looked reasonable | Comparison with queueing theory, and 300 more runs, which showed that the model was right |
+| A CSV file was read on a computer with German settings, and 7.09 minutes became 7,090,000,000,000,000 | No error message, and the file itself was correct | A test that reads the exported file, and compares it with the original |
+
+The second one can happen to your recorded data as well. The rules of the template therefore tell Claude to always specify the number format, and to check a few values.
+
+Four habits help to catch such errors:
 
 1. **Check the same number in two ways.** Compare with a formula, a second implementation or recorded data.
 2. **Turn each error into a test.** It will not come back unnoticed. The template starts with checks of this kind.

@@ -7,17 +7,23 @@
 
 News, articles, and tutorials centering simulation best practices, success stories from industries, and technical deep dives. 
 
-## Latest article
+[comment]: <> (Always list the latest 3 releases and the latest 3 other articles here. Move older entries to the year sections below.)
 
-[Agentic Simulation Development: From Requirements to Evidence](2026-12-29-agentic-simulation-development.md) (December 2026): A step-by-step guide for people who know their process. Describe it in eight steps, let Claude build the model from a template, and compare your options.
+## Latest releases
+
+* [kalasim v1.4: Explore Before You Decide](2026-12-29-kalasim-v14.md): A running simulation can try several options from its current state, and continue with the best one.
+* [kalasim v1.3: Scenario Parameters Made Simple](2026-03-04-kalasim-v13.md): Define scenarios from outside a model, state rates with units, and evaluate selected periods of a run.
+* [kalasim v1.2: Models with Millions of Components](2026-01-03-kalasim-v12.md): Faster creation of components for models at full scale, and more reliable interruptions.
+
+## Latest articles
+
+* [Agentic Simulation Development: From Requirements to Evidence](2026-12-29-agentic-simulation-development.md): A step-by-step guide for people who know their process. Describe it in eight steps, let Claude build the model from a template, and compare your options.
+* [Case Study: From a Parcel Hub to an Entire Warehouse](2026-12-29-parcel-hub-case-study.md): How to respond when a chute breaks down, from a single conveyor to a warehouse with 480,000 parcels per shift.
+* [Predict the Impact of Operational Decisions in Hours, Not Months](2026-12-20-predict-operational-decisions.md): What looking ahead is worth, shown in a complete example for a packing station, and how to check a model with your own data.
 
 ## 2026
 
-* [Case Study: From a Parcel Hub to an Entire Warehouse](2026-12-29-parcel-hub-case-study.md): How to respond when a chute breaks down, from a single conveyor to a warehouse with 480,000 parcels per shift.
-* [Predict the Impact of Operational Decisions in Hours, Not Months](2026-12-20-predict-operational-decisions.md): What looking ahead is worth, shown in a complete example for a packing station, and how to check a model with your own data.
 * [What Can You Predict in a Wafer Fab?](2026-10-05-simulation-in-semiconductor-manufacturing.md): Where simulation helps chip makers to decide, where it fails, and what published results from real fabs show.
-* [kalasim v1.3: Scenario Parameters Made Simple](2026-03-04-kalasim-v13.md): Define scenarios from outside a model, state rates with units, and evaluate selected periods of a run.
-* [kalasim v1.2: Models with Millions of Components](2026-01-03-kalasim-v12.md): Faster creation of components for models at full scale, and more reliable interruptions.
 
 ## 2024
 
