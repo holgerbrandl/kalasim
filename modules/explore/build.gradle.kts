@@ -1,7 +1,7 @@
 import org.gradle.process.CommandLineArgumentProvider
 
 plugins {
-    kotlin("jvm") version "2.3.21"
+    kotlin("jvm") version "2.4.21"
     `java-library`
     `maven-publish`
     signing

@@ -1,7 +1,7 @@
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    kotlin("jvm") version "2.3.21"
+    kotlin("jvm") version "2.4.21"
     `maven-publish`
     signing
 
@@ -78,6 +78,12 @@ val compileKotlin: KotlinCompile by tasks
 compileKotlin.compilerOptions {
     freeCompilerArgs.addAll(listOf("-Xallow-any-scripts-in-source-roots"))
 //    freeCompilerArgs.addAll(listOf("-Xcontext-receivers"))
+}
+
+// Kotlin 2.4 compiles scripts in source roots, which were ignored by earlier K2 versions. The example scripts
+// are meant to be run individually, and are not part of the test compilation.
+tasks.compileTestKotlin {
+    exclude("**/*.kts")
 }
 
 
