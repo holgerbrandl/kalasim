@@ -1,0 +1,478 @@
+# Rolling-horizon decision making with speculative exploration
+
+Discrete-event simulation (DES) is commonly used to assess the performance of a system under alternative configurations or operating policies. **Rolling-horizon decision making** goes a step further: at a decision point, evaluate the consequences of several possible actions from the current system state, select an action, advance the system and repeat the evaluation as new information becomes available.
+
+Kalasim supports this pattern through **speculative exploration** (`explore()`). Instead of building a separate simulation model for each prediction, a running model branches into alternative futures and uses the resulting performance indicators to make its next decision. The speculative futures are discarded; only their evaluation results are returned to the original simulation.
+
+The primary motivation is adaptive planning and control in systems where future performance depends on the interaction of resources, queues, ongoing activities, operational constraints and uncertainty.
+
+> **Experimental feature:** Exploration is an optional module. The execution backend uses Azul CRaC with Warp on Linux/WSL. Recorded execution segments can be debugged through deterministic replay on a standard JVM. The API is experimental; replay is not yet a second full exploration engine.
+
+## Document Outline
+
+We follow a progression from industrial engineering concepts to implementation:
+
+1. Rolling-horizon decision making — motivation, prediction horizons, decision intervals and adaptive control.
+2. Industrial engineering applications — 13 use cases covering scheduling, production planning, logistics, maintenance and predictive diagnostics.
+3. Operations research foundations — academic references to simulation optimization, dynamic scheduling, model predictive control and rollout algorithms.
+4. Alternative approaches and trade-offs — comparison with mathematical programming, dispatch heuristics, reinforcement learning and conventional simulation experiments.
+5. Modeling API — rolling-horizon controllers, nested exploration and stochastic scenario evaluation.
+6. Experiment execution — differences between ordinary Kalasim runs and exploration-enabled experiments.
+7. Technical architecture — CRaC/Warp snapshotting, process lifecycle, parallel execution and recursive result collection.
+8. Deterministic replay — segment reconstruction and IntelliJ debugging.
+
+The central positioning is rolling-horizon decision making as the application concept, speculative exploration as the modeling primitive, and CRaC/Warp as the execution technology.
+## 1. Rolling-horizon decisions
+
+Consider a production line with several machines, shared operators, jobs already in progress, uncertain processing times and new orders arriving throughout the day. A controller needs to decide whether to retain its current schedule, resequence jobs or reallocate capacity.
+
+A static planning approach computes a schedule for the entire shift. A dispatching heuristic may instead decide which job to process next using its due date or processing time. A predictive controller evaluates how alternative decisions affect the system over a future interval, taking the current queues, resource commitments and expected demand into account.
+
+For instance, every 15 simulated minutes the controller evaluates candidate policies for the next two hours. It applies the selected policy for the next 15 minutes, observes the resulting state and replans. A machine failure or an urgent order could also trigger a new decision rather than waiting for the next periodic interval.
+
+```mermaid
+flowchart TD
+    S["Current system state"] --> A["Generate feasible actions or plans"]
+    A --> E["Explore alternative futures over horizon H"]
+    E --> K["Compare predicted cost, service and risk"]
+    K --> C["Commit immediate action or policy"]
+    C --> R["Advance system until next decision"]
+    R --> S
+```
+
+The following time intervals serve different purposes:
+
+| Interval | Meaning | Example |
+| --- | --- | --- |
+| Experiment horizon | Total duration of the committed simulation | One production shift |
+| Prediction horizon H | Future simulated by each candidate evaluation | Two hours |
+| Decision interval D | Time until the next planning decision | 15 minutes |
+| Wall-clock budget | Actual computation time available to compare candidates | Before a dispatch decision is due |
+
+Typically, the prediction horizon is longer than the decision interval. A plan may contain decisions for the entire prediction horizon, but only its immediate action or committed prefix is applied. Subsequent decisions are reconsidered from the updated state. Kalasim also supports event-triggered decisions and branches with model-defined stopping conditions; neither a fixed prediction horizon nor a periodic decision interval is mandatory.
+
+```mermaid
+flowchart LR
+    T0["Decision at t"] --> T1["Decision at t + D"] --> T2["Decision at t + 2D"] --> T3["Later committed state"]
+    T0 -.-> P0["Predict from t to t + H"]
+    T1 -.-> P1["Predict from t + D to t + D + H"]
+    T2 -.-> P2["Predict from t + 2D to t + 2D + H"]
+```
+
+The solid path represents the committed trajectory. The dotted paths are temporary predictions from the successive states. The simulation clock does not advance on the committed path while alternatives are being evaluated, even though the computation consumes wall-clock time.
+
+### Why evaluate from the current state?
+
+A conventional simulation experiment can establish which staffing or dispatch policy works best on average across representative shifts. That policy may not be the best choice given the specific work in progress, machine status and order backlog now. Exploration preserves the history that led to this particular state, including unfinished operations and scheduled events, without rerunning that history for every candidate.
+
+| Conventional simulation experiment | Rolling-horizon exploration |
+| --- | --- |
+| Compare system designs or policies over complete replications. | Compare actions from a particular state during a replication. |
+| Parameters are typically selected before the run. | Decisions are selected as the simulated system evolves. |
+| Useful for strategic design, calibration and policy benchmarking. | Useful for operational planning, rescheduling and adaptive control. |
+| Produces run-level statistics. | Produces conditional forecasts and decisions at successive decision points. |
+
+The two modes complement one another. Independent full replications remain necessary to assess whether the adaptive policy actually improves performance over a fixed policy across different demand, failure and initial-state realizations.
+
+## 2. Industrial engineering applications
+
+Exploration can evaluate a discrete action, a candidate schedule, a parameter configuration or a future control policy. The following applications are supported **as modeling patterns** by the general API, rather than as prebuilt scheduling or forecasting products. The bundled runnable examples demonstrate queueing/capacity control and adaptive production.
+
+| Application | Candidate decisions or scenarios | Prediction and selection criteria |
+| --- | --- | --- |
+| Finite-capacity scheduling | Assign jobs to eligible machines, choose operation sequences and start times | Makespan, weighted tardiness, feasibility, setup losses |
+| Dynamic dispatching | FIFO, earliest due date, shortest processing time, priority weights | Flow time, throughput, on-time delivery, starvation |
+| Schedule repair | Freeze running jobs, reroute or resequence pending operations after disruptions | Recovery time, delivery performance, deviation from original plan |
+| Workforce planning | Staff a shift, reallocate skilled operators, authorize overtime | Labor cost, skill coverage, backlog, service level |
+| Capacity and bottleneck management | Enable parallel machines, redistribute resources, change buffer capacity | Marginal throughput, WIP, blocking, starvation, cost |
+| Order release and workload control | Change release timing, WIP limits, admission or batch thresholds | Cycle time, workload balance, throughput |
+| Lot sizing and changeovers | Split or consolidate batches, group product families | Inventory, setup time, lead time, tardiness |
+| Material and inventory planning | Expedite replenishment, allocate scarce parts, alter order quantities | Stockout exposure, fill rate, holding and shortage cost |
+| Transport and warehouse operations | Vehicle allocation, routes, dock sequence, picking policies | Congestion, waiting, transport cost, delivery reliability |
+| Maintenance planning | Service an asset now or later, choose maintenance windows, reroute work | Downtime, failure exposure, maintenance cost, lost production |
+| Resilience and disruption management | Compare responses to supplier delays, breakdowns, demand surges | Unmet demand, recovery time, recovery cost |
+| Energy-aware scheduling | Move flexible work to different periods, adjust operating modes | Energy cost, peak demand, delivery constraints |
+| Service systems | Reallocate staff, redirect customers, modify queue priorities | Waiting times, abandonment, service levels, overtime |
+
+These problems often have substantial combinatorial structure, but their actual performance also depends on stochastic durations, shared resources and feedback between subsystems. Exploration is particularly useful when an analytic score is insufficient to distinguish competing feasible decisions. For instance, reducing the queue at one machine may increase congestion downstream, while a longer planned maintenance window may protect against a more costly unplanned outage.
+
+Candidate schedules can originate from dispatch heuristics, a constraint solver, a mathematical optimization model or a simple parameter grid. Kalasim evaluates their consequences; the model or the candidate generator must encode the corresponding feasibility constraints, including resource eligibility, precedence, non-preemption, safety limits and calendars.
+
+### Predictive diagnostics and counterfactual analysis
+
+Rolling-horizon exploration is also useful when the goal is to **understand a developing problem**, rather than immediately optimize a schedule:
+
+- Predict bottleneck migration, queue overflow, missed orders or stockouts if current policies remain unchanged.
+- Compare hypothetical disturbances, such as a machine outage, material delay or demand surge, and estimate their operational impact.
+- Test whether relieving a suspected constraint materially improves system performance, rather than relying on utilization alone.
+- Compare mitigation strategies and identify where a small intervention produces the largest predicted improvement.
+
+For example, compare the current schedule with scenarios involving a delayed supplier shipment, a temporary capacity increase and a priority change for critical orders. Return the predicted time of the first stockout, the most affected order groups, and the estimated recovery time. Under the assumed model, these forecasts help explain why particular interventions matter.
+
+This is model-based predictive and counterfactual diagnosis, not automatic causal identification, sensor analytics or failure prediction. A digital-twin application would additionally require reliable synchronization with physical system state, forecast inputs, validated failure models, external decision interfaces and a latency budget. The current module operates on the state of a running simulation; it does not supply these integrations or actuate a physical system.
+
+## 3. Relationship to operations research
+
+Speculative exploration is an execution primitive for **state-dependent simulation evaluation**. Several established operations-research approaches motivate how it can be used:
+
+- **Rolling-horizon planning:** periodically solve a limited-horizon planning problem and carry near-term decisions forward. See Glomb, Liers and Rösel, [A rolling-horizon approach for multi-period optimization](https://doi.org/10.1016/j.ejor.2021.07.043) (2022), and Tiacci and Saetta, [Demand forecasting, lot sizing and scheduling on a rolling horizon basis](https://doi.org/10.1016/j.ijpe.2012.02.007) (2012).
+- **Dynamic scheduling:** revise schedules when operational conditions change. Ouelhadj and Petrovic's [survey of dynamic scheduling in manufacturing systems](https://doi.org/10.1007/s10951-008-0090-8) (2009) provides a useful overview. Kim and Kim's [simulation-based real-time scheduling in a flexible manufacturing system](https://doi.org/10.1016/0278-6125(94)90024-8) (1994) is a particularly close precedent for simulation-based dispatch-rule selection.
+- **Simulation optimization:** search for decisions using simulated objectives and constraints, including when those evaluations are stochastic. See Amaran et al., [Simulation optimization: a review of algorithms and applications](https://doi.org/10.1007/s10479-015-2019-x) (2016). Exploration provides evaluations; it does not implement the optimization algorithms surveyed there.
+- **Model predictive control (MPC):** repeatedly optimize future behavior from the current state and implement a near-term control action. Kalasim supports an analogous predictive decision loop for discrete-event models, but does not implement an MPC solver or its formal stability and feasibility guarantees. See Rawlings, Mayne and Diehl, [Model Predictive Control: Theory, Computation, and Design](https://sites.engineering.ucsb.edu/~jbraw/mpc/).
+- **Rollout policies:** evaluate a candidate immediate action by following a base policy into the future. This can be used to improve dispatch decisions without enumerating every possible future action sequence. See Bertsekas, Tsitsiklis and Wu, [Rollout Algorithms for Combinatorial Optimization](https://doi.org/10.1023/A:1009635226865) (1997). Their improvement guarantees have assumptions; the exploration API itself provides no such guarantee.
+
+### Alternatives and trade-offs
+
+Rolling-horizon decision making is a planning pattern, not a particular solver. Mathematical programming, heuristics and simulation evaluation can all implement parts of the same decision loop.
+
+| Approach | Advantages | Limitations and relationship to exploration |
+| --- | --- | --- |
+| Static or periodic dispatch heuristics | Fast, transparent, inexpensive; suitable for tight decision deadlines | Limited foresight into downstream effects; useful as candidate or base policies for rollouts |
+| MILP / constraint programming | Explicit decision variables and constraints; can generate feasible schedules and bounds under the formulation | Rich stochastic dynamics may be expensive or difficult to formulate; combine solver-generated schedules with DES evaluation. See [OR-Tools job-shop scheduling](https://developers.google.com/optimization/scheduling/job_shop). |
+| Stochastic programming / robust optimization | Explicit uncertainty, risk or worst-case constraints | Scenario growth and modeling complexity; exploration can independently evaluate proposed plans under modeled uncertainty |
+| Classical DES experiment / restart | Portable, simple to replicate and debug; suitable for whole-policy comparisons | Reconstructs or reruns historical state when evaluating from an intermediate decision point |
+| Model-level cloning / serialization | Potentially portable and smaller than a JVM image when all state is explicitly represented | Must reconstruct executable continuations, event ordering, resource ownership and RNG state correctly |
+| CRaC/Warp exploration | Reuses the existing executable DES model at a live decision point, including in-progress work; parallel independent futures | Native runtime dependency, snapshot and restore overhead, external side-effect constraints; no search or optimality guarantee |
+| Reinforcement learning | Potentially fast inference after training; can learn policies for repeated decisions | Requires training data or simulated experience, reward design and generalization validation; exploration can evaluate a learned policy or refine its immediate decisions |
+
+A pragmatic combination for scheduling is to generate a few feasible schedules using a solver or heuristics, evaluate them with speculative DES, and commit the best acceptable near-term action. If only a simple queue rule is needed and the available decision time is very small, the overhead of exploration may not be justified.
+
+## 4. Modeling a rolling-horizon controller
+
+The API is a suspending process interaction on an ordinary Kalasim `Component`. Each candidate is evaluated by the same scheduler, using the existing process operations such as `hold()`, `request()` and `wait()`. A fixed-horizon evaluation is just a `hold(horizon)` followed by KPI collection; no separate look-ahead API is needed.
+
+The following illustrative model fragment assumes application-defined `production`, `feasiblePolicies()`, `cost()` and `applyPolicy()` helpers. They are not built-in Kalasim functions.
+
+```kotlin
+import org.kalasim.*
+import org.kalasim.explore.*
+import kotlin.time.Duration.Companion.minutes
+
+// Inside a controller's process sequence { ... }
+repeat(8) {
+    val baseline = production.cost()
+    val candidates = feasiblePolicies() // Include the current policy.
+
+    val evaluations = explore(candidates) { policy ->
+        production.applyPolicy(policy)
+        hold(120.minutes)
+        production.cost() - baseline
+    }
+
+    // Back at the original decision point: only the results survived.
+    val best = evaluations.minBy { it.result }
+    production.applyPolicy(best.alternative)
+    hold(15.minutes)
+}
+```
+
+This code evaluates each policy for two hours and implements the selected policy for 15 minutes before replanning. For a schedule rather than a policy, commit only the appropriate immediate actions or frozen prefix.
+
+`explore(candidates) { ... }` is the core convenience member extension on the process's `SequenceScope<Component>`. The optional module also supplies the explicit C1 form, including a vararg overload:
+
+```kotlin
+val results = explore(this@Controller, candidates) { candidate ->
+    // Configure the candidate, advance the simulation, return a KPI.
+    evaluate(candidate)
+}
+
+val costs = explore(this@Controller, 2, 4, 6, 8) { capacity ->
+    production.capacity = capacity
+    hold(60.minutes)
+    production.cost()
+}
+```
+
+The vararg form accepts at least two alternatives; use an iterable for one alternative or a dynamically generated set. The non-null result type is inferred from the lambda and can be a number or a Jackson-serializable DTO, including parameterized types. Results are returned in input order as `List<ExplorationResult<P, R>>`, independent of worker completion order. Alternatives and executable lambdas themselves remain in the snapshot and are reconstructed by ordinary execution during replay.
+
+### Uncertainty and nested evaluations
+
+A useful extension of the planning loop is to compare each candidate under several future demand or failure scenarios. Nested exploration can evaluate the scenarios independently without disturbing the candidate's own state.
+
+```kotlin
+// Inside a controller's process sequence; model-specific helpers.
+val baseline = production.cost()
+val scenarioSeeds = listOf(101L, 102L, 103L, 104L)
+
+val evaluations = explore(feasiblePlans()) { plan ->
+    production.applyPlan(plan)
+
+    val trials = explore(scenarioSeeds) { seed ->
+        production.reseedFutureDemand(seed)
+        hold(120.minutes)
+        production.cost() - baseline
+    }
+
+    trials.map { it.result.toDouble() }.average()
+}
+
+production.commitFirstActions(evaluations.minBy { it.result }.alternative)
+```
+
+In this pattern the outer alternatives are decisions; the inner alternatives are uncertainty realizations. A policy-selection problem might instead nest dispatch rules within staffing plans. Nesting does not turn these possibilities into a built-in stochastic optimizer: aggregation, risk criteria and selection are part of the controller's logic.
+
+A checkpoint preserves the RNG state as well as already realized model events. To compare candidates fairly, use shared exogenous scenarios where appropriate and independent replications to estimate uncertainty. Merely using identical seeds may not align stochastic events if different policies consume random numbers in different orders; separate streams for demand, processing and failures can help. See Glasserman and Yao, [Some guidelines and guarantees for common random numbers](https://business.columbia.edu/faculty/research/some-guidelines-and-guarantees-common-random-numbers) (1992).
+
+Practical experiment design considerations:
+
+- Include the current policy as a baseline, discard infeasible candidates and use consistent incremental KPIs across branches.
+- Choose an appropriate horizon: too short can shift problems beyond its end, while too long increases cost and forecast uncertainty. Penalize terminal backlog, WIP or commitments when relevant.
+- Account for schedule churn, switching costs and resource commitments when replanning. Use risk measures and service constraints alongside expected cost as needed.
+- Do not let decisions use future random events as if they were already observed. Apply the same information assumptions to competing policies; if a scenario contains a future disturbance, the policy should react only when that information becomes available.
+- Validate the resulting adaptive policy over independent full simulation replications and monitor computation time against the decision deadline. Limit candidate counts, nesting and scenario replications; the current supervisor fails on limits or worker errors rather than returning a partial ranking.
+
+## 5. Running an exploration experiment
+
+An ordinary Kalasim application constructs its model and starts the scheduler directly:
+
+```kotlin
+fun main() {
+    val env = createSimulation {
+        // Construct ordinary model components.
+    }
+    env.run(150.minutes)
+}
+```
+
+With exploration, ordinary model components and the scheduler retain their existing semantics. Only the decision-making components call `explore()`. The experiment entry point and scheduler invocation change to support checkpointed workers and result collection.
+
+Add the optional `kalasim-explore` module (`implementation(project(":modules:explore"))` in this repository; use a matching-version artifact when published). Core provides a lightweight `ExplorationProvider` contract and `Component.explore()` without depending on CRaC or Jackson. If no provider has been registered, the first `explore()` call fails with `ExplorationNotEnabledException`, before enumerating alternatives or taking a snapshot.
+
+### Worker entry point
+
+The worker selects its backend and reads model inputs using `WorkerRun`. Register the backend once in the environment's dependency registry before running. The same worker entry point is used by CRaC and replay. Individual components do not need a special superclass, backend constructor parameter or branch identity.
+
+```kotlin
+// File: example/MyModel.kt, package example
+import org.kalasim.*
+import org.kalasim.explore.*
+import org.kalasim.explore.crac.WorkerRun
+import kotlin.time.Duration.Companion.minutes
+
+fun main(args: Array<String>) {
+    val launch = WorkerRun.open("example.MyModelKt", args)
+    lateinit var runtime: ExplorationRuntime
+
+    val env = createSimulation {
+        runtime = enableExploration(launch.backend)
+        // Construct the model using launch.settings, including its controller.
+    }
+
+    runtime.run(mainDuration = 150.minutes) {
+        mapOf("simulationTime" to env.now.toString())
+    }
+}
+```
+
+`runtime.run()` owns one scheduler invocation and reports the terminal root summary. An optional main duration installs a private technical deadline component; it stops the committed root but does not truncate a speculative future that crosses the deadline. It can be omitted for naturally terminating models. The runtime keeps branch bookkeeping separate from the model's semantic state. Separate environments require separate dependency contexts.
+
+### Experiment launcher
+
+On Linux or WSL, start a separate launcher on an ordinary JDK, rather than directly running the worker's `main()`. The launcher uses a compatible Azul CRaC JDK for its workers, manages their lifecycle and returns the final committed simulation summary.
+
+```kotlin
+import org.kalasim.explore.crac.Launcher
+import java.nio.file.Files
+import java.nio.file.Path
+
+object ExperimentLauncher {
+    @JvmStatic
+    fun main(args: Array<String>) {
+        val java = Path.of(args[0]).resolve("bin/java").toAbsolutePath()
+        val runDir = Files.createTempDirectory("kalasim-explore-")
+        val summary = Launcher(
+            java = java,
+            classpath = System.getProperty("java.class.path"),
+            runDir = runDir,
+            parallelism = 4,
+            workerMainClass = "example.MyModelKt",
+            modelSettings = mapOf("demandSeed" to "42")
+        ).run()
+        println(summary)
+    }
+}
+```
+
+The launcher passes the initial worker's event-file path and records explicit `modelSettings` in the journal. The worker must actually consume these settings when initializing its model; recording a seed is not sufficient if the model ignores it.
+
+```mermaid
+flowchart LR
+    subgraph Ordinary["Ordinary run"]
+        M["Model main"] --> R["Environment.run()"] --> S["Final state"]
+    end
+    subgraph Exploration["Exploration run"]
+        L["Experiment launcher"] --> W["Initial worker"]
+        W --> B["Register backend and runtime.run()"]
+        B --> X["Checkpoint or terminal event"]
+        X --> L
+        L --> Y["Restore additional workers"]
+        Y --> L
+        L --> Z["Final root summary"]
+    end
+```
+
+The model still executes an ordinary DES; the external process supervisor is responsible for the additional execution infrastructure. During replay, run the worker directly under the debugger instead of starting the launcher.
+
+## 6. Technical execution concept: CRaC and Warp
+
+The key difficulty in branching a process-oriented simulation is that its state is more than a collection of model variables. A process suspended in `hold()` or waiting for a resource also has an executable continuation, live local variables and a position in the scheduler. Reconstructing only the component objects or the event queue is insufficient.
+
+[Coordinated Restore at Checkpoint (CRaC)](https://crac.org/about/about-crac/) provides an API for coordinating a Java application's checkpoint and restore. [Warp](https://docs.azul.com/crac/usage/crac-engines) is Azul's Linux checkpoint engine that captures and restores the Java process. Kalasim uses this mechanism not primarily to shorten application startup, but to reproduce the **live simulation execution state at a decision point**. A compatible engine must allow multiple independent restores from the same image and repeated checkpointing in restored workers.
+
+A checkpoint preserves the model's in-memory state, pending events, resource claims, live stack and suspended sequence continuations, subject to the JVM and engine's resource compatibility. It also retains existing random-generator state. Each restore creates a separate OS process with its own speculative future. Open files, sockets and other external resources may need explicit CRaC lifecycle handling; a snapshot is not a transaction over the outside world.
+
+### One exploration: checkpoint, fork, join, resume
+
+```mermaid
+sequenceDiagram
+    participant L as External launcher
+    participant P as Parent JVM
+    participant I as Checkpoint image
+    participant A as Worker A
+    participant B as Worker B
+    participant R as Restored parent
+    L->>P: Start model and scheduler
+    P->>P: Call explore(A, B) at time t
+    P->>L: EXPLORE event (two alternatives)
+    P->>I: Core.checkpointRestore()
+    Note over P: Parent process exits after checkpoint
+    par Evaluate A
+        L->>A: Restore image with EVALUATE(0)
+        A->>I: Load image
+        A->>A: Execute branch A, advance simulated time
+        A->>L: RESULT(0, scoreA), exit
+    and Evaluate B
+        L->>B: Restore image with EVALUATE(1)
+        B->>I: Load image
+        B->>B: Execute branch B, advance simulated time
+        B->>L: RESULT(1, scoreB), exit
+    end
+    L->>L: Validate and order results
+    L->>R: Restore same image with RESUME(results)
+    R->>I: Load original image
+    R->>R: explore() returns at time t
+    R->>R: Commit selected action, continue scheduler
+```
+
+The API defines the precise boundaries of the computation:
+
+| Boundary | What happens |
+| --- | --- |
+| `runtime.run()` | Starts the scheduler invocation for the root model. |
+| Call to `explore()` | Materializes the alternatives, verifies the requesting component is current, checkpoints at that scheduler event. |
+| Branch lambda entry | An `EVALUATE` instruction selects exactly one alternative after restore. Its body runs on the active component's original sequence. |
+| Branch lambda return | The typed value is encoded as a result and the worker exits. The speculative continuation never falls through to the parent's code after `explore()`. |
+| `explore()` return | A `RESUME` instruction restores the checkpointed parent and supplies the ordered results. No branch lambda executes in this continuation. |
+| Root scheduler completion | The runtime collects the final summary and the launcher completes the experiment. |
+
+Internally, the CRaC backend publishes an `EXPLORE` event immediately before `Core.checkpointRestore()`. The initial worker uses a checkpoint directory template and `keep_running=false` so it terminates after snapshotting. The launcher waits for a successful checkpoint exit and resolves the image. When restoring, the CRaC restore-time entry point delivers an instruction-file path; it does not start a second simulation. Execution continues at the existing `checkpointRestore()` call with either `EVALUATE` or `RESUME`.
+
+The prototype uses Warp with `-XX:CRaCEngine=warp`, checkpoint options `keep_running=false,checkpoint_exit_code=42` and restore option `direct_map=false`. Checkpoint-specific options are not passed during restoration. Image files must remain available for the independent restores. See the [Azul CRaC documentation](https://docs.azul.com/crac/) for platform and resource requirements.
+
+### Nested exploration and result collection
+
+A speculative lambda may itself call `explore()`. For example, an outer staffing alternative can run for 15 minutes, explore several dispatch policies from its new state, choose a policy from those results, continue its own simulated future, and finally return an outer evaluation. The original root will still resume at the outer decision point.
+
+```mermaid
+flowchart TD
+    S1["S1: root checkpoint"] -->|EVALUATE A| S2["S2: A, nested checkpoint"]
+    S1 -->|EVALUATE B| S3["S3: B returns"]
+    S2 -->|EVALUATE A0| S4["S4: A0 returns"]
+    S2 -->|EVALUATE A1| S5["S5: A1 returns"]
+    S2 -->|RESUME A| S6["S6: A continues and returns"]
+    S1 -->|RESUME root| S7["S7: root continues"]
+    S4 -.->|result| S6
+    S5 -.->|result| S6
+    S6 -.->|result| S7
+    S3 -.->|result| S7
+```
+
+This illustrative execution graph shows two distinct dependencies. Solid arrows identify the checkpoint from which a segment is restored. Dotted arrows identify the evaluations needed to construct a parent's `RESUME` instruction. For example, S6 restores S2, not S4 or S5. It receives their results but not their model mutations.
+
+A **segment** is one OS process execution, ending at a checkpoint, branch result or final root completion. A logical branch may span several segments when it contains nested explorations. Segment IDs are assigned by the launcher and their actual numbering can depend on parallel completion order.
+
+The supervisor maintains a frame for each outstanding exploration and associates results with the frame and alternative index. Once all required results arrive, it orders them by index and schedules a parent restore. A checkpointing worker releases its execution slot before children are scheduled; no worker waits for its own children. This permits bounded parallelism across the entire tree, including nested exploration with parallelism one.
+
+For a complete successful run with F exploration calls across the tree and k_i alternatives at call i, the number of segments is `1 + sum(k_i + 1)` over those calls. Each call creates one checkpoint and requires k_i evaluation restores plus one parent restore. Nested decisions can therefore grow the total work rapidly. Checkpoint cost, image size, restore latency, actual DES runtime and available memory all matter. The prototype bounds worker concurrency, nesting depth, segment count and per-worker runtime; it does not automatically prune candidates or choose an optimal computational budget.
+
+## 7. Execution journal and deterministic replay
+
+Every journaled CRaC experiment records the worker entry point, explicit model settings, the segment ancestry, continuation instructions and observed worker events. The run directory contains:
+
+```text
+journal.json
+segment-1/
+    replay.json
+    event.json
+    results.json       # when this segment produced an exploration frame
+segment-2/
+    replay.json
+    instruction.json
+    event.json
+...
+images/                # native JVM snapshots
+summary.json           # final committed summary
+```
+
+These artifacts support inspection and deterministic replay. Replay is a standard-JVM debugging backend rather than a checkpoint engine or a full optimizer. Given a segment ID, it follows recorded checkpoint ancestry back to the initial worker, reconstructs the model from the beginning and executes only the instructions on that path:
+
+- For `EVALUATE`, enter the recorded alternative's lambda.
+- For `RESUME`, deserialize the recorded results and continue without reevaluating any sibling branches.
+- At the selected segment, invoke a stable debugger hook and execute until its recorded boundary (next checkpoint, result or root completion).
+
+For example, to debug S6 in the graph above, replay runs the root to S1, enters alternative A to reconstruct S2, substitutes the results of A0 and A1, then continues with S6. It does not need to execute B, A0 or A1 or load any image files.
+
+```mermaid
+flowchart LR
+    J["Journal + segment ID S6"] --> P["Resolve ancestry S1 → S2 → S6"]
+    P --> M["Recreate model and run to root fork"]
+    M --> E["EVALUATE A"]
+    E --> F["Reach nested fork"]
+    F --> R["RESUME with recorded A0/A1 results"]
+    R --> D["Debug S6 in normal JVM"]
+    D --> V["Validate terminal result or boundary"]
+```
+
+The benefit is ordinary source-level debugging of short-lived speculative workers without attaching a debugger to a restored JVM. JDWP-based debugging directly across native checkpoints has proven problematic in the tested Warp configuration. Replay avoids that dependency, although it reconstructs logical simulation state rather than restoring identical native memory.
+
+### Debug a segment in IntelliJ
+
+For the bundled production example, create a normal **Application** run configuration with main class `org.kalasim.explore.examples.ProductionDemoKt`, the test classpath of `modules:explore`, a standard Java 25 JDK and no program arguments. Use the following VM options with the path to your run:
+
+```text
+-Dkalasim.exploration.backend=replay
+-Dkalasim.replay.journal=/path/to/production-run/journal.json
+-Dkalasim.replay.segment=7
+```
+
+Set a breakpoint inside `org.kalasim.explore.ReplayDebug.onTargetReached()` to stop when the selected segment is reached. For model breakpoints that should ignore reconstruction, use `org.kalasim.explore.ReplayDebug.isTargetSegment` as a Kotlin breakpoint condition. Start the configuration with IntelliJ's normal Debug action. No CRaC JVM or remote debugger is needed. Use segment 1 to debug the root before its first checkpoint, or choose a later `RESUME` segment to inspect a parent after result collection.
+
+Replay checks exploration IDs, alternative counts, simulation times when present, and recorded terminal results. Setting `-Dkalasim.replay.strictResults=false` permits intentional terminal result differences, not structural divergence. It requires deterministic reconstruction with compatible model code, inputs, RNG streams and event ordering. The structural checks are not a complete proof that reconstructed model state is identical. Replay also does not automatically capture arbitrary external inputs or side effects. Preserve `journal.json` and the per-segment `replay.json` records together; the checkpoint images are unnecessary for replay.
+
+## 8. Examples and practical constraints
+
+The optional module contains two runnable examples in [`modules/explore/src/test/kotlin/org/kalasim/explore/examples/`](https://github.com/holgerbrandl/kalasim/tree/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples):
+
+- `Main.kt`: adaptive queueing and capacity control, nested alternatives, repeated seeds and speculative horizons beyond the main deadline.
+- `ProductionDemo.kt`: three production stages, stochastic demand, independent machines, staffing alternatives and nested dispatch-policy evaluations. The default configuration evaluates 60 leaf alternatives over two decision cycles.
+
+Run from the repository root on Linux or WSL with the appropriate Azul JDK and stable Linux classpaths:
+
+```bash
+./gradlew :modules:explore:test
+./gradlew :modules:explore:runQueueDemo \
+  --args='/opt/jdks/your-linux-azul-crac-jdk 4 /home/user/kalasim-runs'
+./gradlew :modules:explore:runProductionDemo \
+  --args='/opt/jdks/your-linux-azul-crac-jdk 4 /home/user/kalasim-production-runs'
+```
+
+The production launcher records `PRODUCTION_SCALE`, `PRODUCTION_CYCLES`, `PRODUCTION_HORIZON_MINUTES` and `PRODUCTION_REPLICATIONS` (defaults 2, 2, 60 and 2). The queueing launcher records `EXPLORATION_CYCLES` and `EXPLORATION_PROBE_MS`. Normal tests use replay and synthetic workers; actual Warp runs are separate integration checks.
+
+Keep the following boundaries in mind:
+
+- **Model isolation:** speculative JVM-resident state and time are discarded; the parent receives evaluation values only. Database writes, file changes and network calls are not rolled back. Avoid or isolate such effects, especially when integrating real systems.
+- **Execution environment:** the current CRaC launcher targets Warp on Linux/WSL, not stock CRIU or a shared notebook/server JVM. Compatible checkpoint resources and stable classpaths are required. Separate replay runs can use a standard JVM on other platforms if model inputs and code are portable.
+- **Resource management:** snapshots can be large and contain sensitive data. Use private run directories, monitor storage and remove unneeded images after the run. Automatic snapshot garbage collection is not part of this prototype.
+- **Decision quality:** exploration evaluates the supplied candidates; feasibility, scenario quality, objective selection, statistical validity, real-time guarantees and optimization strategy remain application responsibilities.
+
+The resulting separation is deliberate: the **model** defines the operational system and its rolling-horizon decisions, the **exploration API** defines the speculative future and its evaluation, and the **execution backend** reproduces the relevant state and collects results. This enables predictive planning and diagnostics without embedding checkpoint-specific mechanisms into ordinary simulation components.

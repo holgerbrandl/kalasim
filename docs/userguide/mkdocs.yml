@@ -94,6 +94,7 @@ nav:
 
   - Advanced:
     - advanced.md
+    - Speculative Exploration: exploration.md
 
   - About:
     - about.md

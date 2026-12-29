@@ -5,6 +5,7 @@ rootProject.name = "kalasim"
 //include(":modules:k5")
 include(":modules:animation")
 include(":modules:logistics")
+include(":modules:explore")
 include(":modules:notebook")
 include(":modules:letsplot")
 include(":modules:kravis")
