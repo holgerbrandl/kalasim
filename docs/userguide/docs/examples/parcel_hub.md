@@ -1,6 +1,12 @@
-# Counterfactual exploration of dynamic systems
+# Parcel Hub
 
-What would happen if we made a different decision at a particular point in a running simulation?
+A chute fails in a busy parcel sorting hub, and parcels start to recirculate on the conveyor. Should the hub continue as usual, slow down, or divert parcels to manual sorting?
+
+![Circular sorting conveyor with an unavailable chute A, on which parcels recirculate](parcel_hub_sorting_loop.png){: .center}
+
+The figure is schematic: it shows a third chute C, whereas the model below is limited to chutes A and B.
+
+This example demonstrates **counterfactual exploration of dynamic systems**: What would happen if we made a different decision at a particular point in a running simulation?
 
 With `explore`, a simulation can evaluate alternative futures from its current state. Each branch lets the system evolve, returns an outcome, and leaves the original trajectory unchanged. The results can be consumed directly in the simulation process to select a course of action.
 
@@ -24,10 +30,6 @@ flowchart LR
 ```
 
 A failure of chute A does not merely delay parcels destined for A. As they recirculate, they consume shared conveyor capacity and eventually prevent even parcels destined for the healthy chute B from entering. A local disruption can thus propagate throughout the hub.
-
-![Circular sorting conveyor with an unavailable chute A, on which parcels recirculate](parcel_hub_sorting_loop.png){: .center}
-
-The figure is schematic: it shows a third chute C, whereas the model below is limited to chutes A and B.
 
 The controller can respond in three ways:
 
