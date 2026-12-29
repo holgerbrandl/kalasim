@@ -244,24 +244,30 @@ class EnvTests {
             sim.run(30.minutes)
         }
 
-        runOutput.stdout shouldBeDiff """
+        // wall-time rates are timing-dependent, so we check them separately
+        val (rateLines, timelineLines) = runOutput.stdout.lines().partition { "per wall-time second" in it }
+
+        timelineLines.joinToString("\n") shouldBeDiff """
             INFO Component - BusMetrics: 13 events processed in last 10m
             INFO Component - BusMetrics: 7 events processed in last 10m
             INFO Component - BusMetrics: 13 events processed in last 10m
         """.trimIndent()
 
+        // no rates must be logged when the simulation is not running
         val postOutput = captureOutput {
             sleep(10.seconds.inWholeMilliseconds)
         }
-
-        postOutput.stdout shouldBeDiff """
-            INFO Component - BusMetrics: 0.0 events processed on average per wall-time second
-        """.trimIndent()
-
+        postOutput.stdout shouldBeDiff ""
 
         val busMetrics = sim.get<BusMetrics>()
 
         busMetrics.stop()
+        busMetrics.wtLogger!!.isAlive shouldBe false
+
+        busMetrics.eventRateWT.size shouldBeGreaterThan 0
+        busMetrics.eventRateWT.size shouldBe rateLines.size
+        busMetrics.eventRateWT.forEach { (_, rate) -> rate shouldBeGreaterThan 0.0 }
+
         busMetrics.eventDistribution.statistics["RescheduledEvent"] shouldBe 14.0
 
         // nothing must be logged after stop

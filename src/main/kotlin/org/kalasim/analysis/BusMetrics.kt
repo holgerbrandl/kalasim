@@ -1,20 +1,22 @@
-package org.kalasim.analysis;
+package org.kalasim.analysis
 
-import kotlinx.datetime.Clock
-import kotlinx.datetime.Instant
 import org.kalasim.*
 import org.kalasim.misc.*
 import org.kalasim.monitors.*
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
+import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.DurationUnit
+import kotlin.time.Instant
 
 /**
- * Logs metrics for measuring load and event distribution on the internal bus..
+ * Logs metrics for measuring load and event distribution on the internal bus.
  *
  * @property timelineInterval The duration interval in simulation time coordinates for measuring event rate in the timeline.
- * @property walltimeInterval The duration interval in walltime coordinates for measuring event rate in wall time.
+ * @property walltimeInterval The duration interval in walltime coordinates for measuring event rate in wall time. Rates are only logged while the simulation is running. Use `null` to disable.
  * @constructor Creates a BusMetrics instance.
  */
 class BusMetrics(
@@ -26,7 +28,8 @@ class BusMetrics(
     val eventDistribution = CategoryMonitor<String>("Event Types")
 
     var eventCount = 0
-    var eventCountWT = 0
+    // incremented by the simulation thread, but consumed by the wall-time logging thread
+    private val eventCountWT = AtomicInteger()
 
     var eventsTotal = 0
 
@@ -39,29 +42,30 @@ class BusMetrics(
             eventDistribution.addValue(it.eventType)
 
             eventCount++
+            eventCountWT.incrementAndGet()
             eventsTotal++
         }
 
         wtLogger = if(walltimeInterval != null) {
             thread(isDaemon = true) {
-                while(!isInterrupted) {
+                while(true) {
                     try {
                         Thread.sleep(walltimeInterval.inWholeMilliseconds)
 
+                        // always reset, so that events from an idle phase don't leak into the next run
+                        val numEvents = eventCountWT.getAndSet(0)
 
-                        if(env.running) continue // do not run if simulation has stopped
+                        if(!env.running) continue // do not log if simulation is not running
 
-                        val eventsPerSecond = eventCountWT.toDouble() / walltimeInterval.inWholeSeconds
+                        val eventsPerSecond = numEvents / walltimeInterval.toDouble(DurationUnit.SECONDS)
                         eventRateWT.add(Clock.System.now() to eventsPerSecond)
 
                         logger.info {
                             "${name}: ${eventsPerSecond.roundAny(2)} events processed on average per wall-time second"
                         }
-
-                        // reset counter
-                        eventCountWT = 0
-                    } catch(ie: InterruptedException) {
+                    } catch(_: InterruptedException) {
                         logger.info { "Stopped bus metrics" }
+                        break
                     }
                 }
             }
@@ -78,8 +82,9 @@ class BusMetrics(
         eventCount = 0
     }
 
+    /** Stops the wall-time logging, and waits until its thread has terminated. Metrics in simulation time are not affected. */
     fun stop() {
         wtLogger?.interrupt()
-//        Thread.sleep(2.seconds.inWholeMilliseconds)
+        wtLogger?.join()
     }
 }

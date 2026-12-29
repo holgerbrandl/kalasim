@@ -114,6 +114,8 @@ open class Environment(
     randomSeed: Int = DEFAULT_SEED,
 ) : SimContext, WithJson {
 
+    // volatile because it is also read by the wall-time logging thread of BusMetrics
+    @Volatile
     internal var running: Boolean = false
 
     val rg: RandomGenerator = JDKRandomGenerator(randomSeed)
