@@ -2,9 +2,8 @@
 
 package org.kalasim.benchmarks
 
-import com.systema.aps.scheduler.now
+//import com.systema.aps.scheduler.now
 import io.github.oshai.kotlinlogging.KotlinLogging
-import kotlinx.datetime.Instant
 import org.jetbrains.kotlinx.dataframe.api.toDataFrame
 import org.jetbrains.kotlinx.dataframe.io.writeCSV
 import org.kalasim.exponential
@@ -17,15 +16,17 @@ import org.kalasim.examples.shipyard.Shipyard
 import org.kalasim.misc.AmbiguousDuration
 import org.kalasim.misc.QuartoUtil
 import org.kalasim.weeks
-import util.ProdSim
-import util.largeModel
+//import util.ProdSim
+//import util.largeModel
 import java.nio.file.Path
 import java.text.SimpleDateFormat
 import java.util.*
 import kotlin.io.path.div
 import kotlin.io.path.exists
+import kotlin.time.Clock.System.now
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Instant
 import kotlin.time.measureTime
 
 
@@ -98,15 +99,15 @@ object SimpleBenchmark {
             // todo add one mmc example with metrics
 
 
-            runExperiment("prod4-1h") {
-                //BenchmarkUtil.kt
-                ProdSim(masterExcel = largeModel).run(5.days)
-            }
-
-            runExperiment("prod100-1k") {
-                //BenchmarkUtil.kt
-                ProdSim(masterExcel = largeModel, useExcelOrders=false, targetWIP = 1000).run(100.days)
-            }
+//            runExperiment("prod4-1h") {
+//                //BenchmarkUtil.kt
+//                ProdSim(masterExcel = largeModel).run(5.days)
+//            }
+//
+//            runExperiment("prod100-1k") {
+//                //BenchmarkUtil.kt
+//                ProdSim(masterExcel = largeModel, useExcelOrders=false, targetWIP = 1000).run(100.days)
+//            }
 
             runExperiment("er_small") {
                 val er = EmergencyRoom(
