@@ -34,7 +34,8 @@ PRODUCT_COLORS = [(0.04, 0.38, 0.17), (0.05, 0.20, 0.55), (0.55, 0.08, 0.10), (0
 # Boards pass through machines at this height, so there needs to be an opening
 TRANSPORT_HEIGHT = 0.95
 
-# Texture of the banner, which needs to be copied next to the layer that uses it
+# Image on the floor, which needs to be copied next to the layer that uses it. Its background has the color of the floor,
+# so the image needs to be adjusted if the floor color is changed.
 BANNER_IMAGE = Path(__file__).with_name("kalasim-banner.png")
 
 
@@ -65,18 +66,18 @@ class ModelBuilder:
         self._cylinder(0.06, 0.14, "Z", (0.0, 0.0, height), color, emissive=2.0)
 
     def picture(self, width: float, height: float, center: Vec3, file: str):
-        """Adds an upright image that faces towards -y. `center` refers to the middle of the image."""
+        """Adds an image that lies flat and is readable from the front, i.e. from -y."""
         x, y, z = center
         corners = [(0, 0), (1, 0), (1, 1), (0, 1)]
-        points = [Gf.Vec3f(x + (u - 0.5) * width, y, z + (v - 0.5) * height) for u, v in corners]
+        points = [Gf.Vec3f(x + (u - 0.5) * width, y + (v - 0.5) * height, z) for u, v in corners]
         mesh = UsdGeom.Mesh.Define(self.stage, self._next_path("Picture"))
         mesh.CreatePointsAttr(points)
         mesh.CreateFaceVertexCountsAttr([4])
         mesh.CreateFaceVertexIndicesAttr([0, 1, 2, 3])
-        mesh.CreateNormalsAttr([Gf.Vec3f(0, -1, 0)] * 4)
+        mesh.CreateNormalsAttr([Gf.Vec3f(0, 0, 1)] * 4)
         mesh.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
         mesh.CreateExtentAttr(UsdGeom.PointBased.ComputeExtent(points))
-        mesh.CreateDisplayColorAttr([Gf.Vec3f(*WHITE)])  # used by viewers without material support
+        mesh.CreateDisplayColorAttr([Gf.Vec3f(*AREA_COLORS["floor"])])  # used by viewers without material support
         UsdGeom.PrimvarsAPI(mesh).CreatePrimvar("st", Sdf.ValueTypeNames.TexCoord2fArray, UsdGeom.Tokens.vertex).Set(
             [Gf.Vec2f(*corner) for corner in corners]
         )
@@ -101,7 +102,7 @@ class ModelBuilder:
         shader = UsdShade.Shader.Define(self.stage, path.AppendChild("Shader"))
         shader.CreateIdAttr("UsdPreviewSurface")
         shader.CreateInput("diffuseColor", types.Color3f).ConnectToSource(texture.CreateOutput("rgb", types.Float3))
-        shader.CreateInput("roughness", types.Float).Set(0.6)
+        shader.CreateInput("roughness", types.Float).Set(0.6)  # same as the floor
         material.CreateSurfaceOutput().ConnectToSource(shader.CreateOutput("surface", types.Token))
         return material
 
@@ -237,15 +238,6 @@ def _charger(builder: ModelBuilder, item: SceneObject):
 @model("area")
 def _area(builder: ModelBuilder, item: SceneObject):
     builder.box(item.size, (0, 0, 0), AREA_COLORS.get(item.style, STEEL), roughness=0.6)
-
-
-def build_banner(builder: ModelBuilder):
-    """A sign on two posts that is high enough to be visible behind machines."""
-    width, height, bottom = 6.0, 1.5, 2.2
-    for x in (-width / 2 + 0.3, width / 2 - 0.3):
-        builder.box((0.1, 0.1, bottom), (x, 0, 0), STEEL, metallic=0.6)
-    builder.box((width, 0.08, height), (0, 0, bottom), WHITE)
-    builder.picture(width, height, (0, -0.05, bottom + height / 2), f"./{BANNER_IMAGE.name}")
 
 
 # Machines

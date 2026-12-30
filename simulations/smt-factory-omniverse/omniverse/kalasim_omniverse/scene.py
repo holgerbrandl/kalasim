@@ -7,7 +7,7 @@ from pathlib import Path
 from pxr import Gf, Sdf, Usd, UsdGeom, UsdLux
 
 from .assets import AssetLibrary, Overrides
-from .models import BANNER_IMAGE, TOOLS, ModelBuilder, Tool, build_banner
+from .models import BANNER_IMAGE, TOOLS, ModelBuilder, Tool
 from .trace import Trace, TraceError, Vec3
 from .tracks import Track, build_tracks
 
@@ -27,6 +27,8 @@ STATE_COLORS = {
 OTHER_STATE_COLOR = (0.80, 0.30, 0.85)
 INITIAL_STATE = "idle"
 PROCESSING_STATE = "processing"
+
+BANNER_SIZE = (5.0, 1.5)  # same aspect ratio as the image
 
 
 @dataclass(frozen=True)
@@ -286,11 +288,15 @@ class _SceneWriter:
         }
 
     def _write_banner(self):
-        """Puts the banner in the middle of the rear edge, facing the overview camera."""
-        width, depth = self.trace.size
+        """Puts the banner on the floor, in the front left corner."""
+        floors = [item for item in self.trace.objects.values() if item.type == "area" and item.style == "floor"]
+        left = min((item.position[0] - item.size[0] / 2 for item in floors), default=0.0)
+        front = min((item.position[1] - item.size[1] / 2 for item in floors), default=0.0)
+
+        width, height = BANNER_SIZE
         banner = UsdGeom.Xform.Define(self.stage, WORLD.AppendChild("Banner"))
-        banner.AddTranslateOp().Set(Gf.Vec3d(width / 2, depth - 0.1, 0))
-        build_banner(ModelBuilder(self.stage, banner.GetPath()))
+        banner.AddTranslateOp().Set(Gf.Vec3d(left + 0.1 + width / 2, front + 0.1 + height / 2, 0.01))
+        ModelBuilder(self.stage, banner.GetPath()).picture(width, height, (0, 0, 0), f"./{BANNER_IMAGE.name}")
 
     def _camera(self, path: Sdf.Path, eye: Gf.Vec3d, target: Gf.Vec3d, up: Gf.Vec3d = Gf.Vec3d(0, 0, 1)):
         camera = UsdGeom.Camera.Define(self.stage, path)
