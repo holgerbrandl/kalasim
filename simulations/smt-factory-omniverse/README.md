@@ -63,11 +63,11 @@ Use `--start` and `--end` of the connector to limit the scene to the interesting
 
 | Phase | State |
 | --- | --- |
-| Omniverse environment | [Guide](docs/omniverse_setup.md) available, installation pending |
+| Omniverse environment | Done, see [setup guide](docs/omniverse_setup.md) |
 | Factory generator, SMT line from master data | Done |
 | Visual enrichment | Stylized procedural models, can be replaced with assets |
 | Import of simulation data, animation generator | Done, based on CSV instead of JSON |
-| Playback in Omniverse | Scene passes the OpenUSD validators, not tested in Omniverse yet |
+| Playback in Omniverse | Done, confirmed in Omniverse |
 | Live connection via REST | Open |
 | Large factories | Generation tested with 100 lines |
 

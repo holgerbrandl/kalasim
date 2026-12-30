@@ -2,7 +2,7 @@
 
 The Omniverse Launcher was [deprecated](https://developer.nvidia.com/omniverse/legacy-tools) in October 2025. Applications are now built from templates of the [Kit App Template](https://github.com/NVIDIA-Omniverse/kit-app-template). This requires a few commands, but no programming.
 
-This guide is based on the NVIDIA documentation as of December 2026, with Kit 110. The steps have not been executed on the development machine of this example yet.
+This guide is based on the NVIDIA documentation as of December 2026, with Kit 110. Playback of the generated scene in Omniverse has been confirmed.
 
 ## 1. Check the requirements
 
