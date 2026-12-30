@@ -122,10 +122,11 @@ The scene consists of layers, with the strongest one listed first:
 | File | Content |
 | --- | --- |
 | `smt_factory.usda` | Root with time range, units and start camera, which combines all others. Open this one. |
-| `look.usda` | Lights and cameras |
+| `look.usda` | Lights, cameras and the kalasim banner |
 | `animation.usdc` | All time samples of positions, rotations, visibility and tools |
 | `layout.usda` | Objects with their initial positions |
 | `assets.usda` | 3D models and materials |
+| `kalasim-banner.png` | Image on the banner. Keep it next to `look.usda` when copying the scene. |
 
 `.usda` is readable text, whereas `.usdc` is the binary variant of the same format. Only the animation is binary, because it holds most of the data in large factories. Use `usdcat animation.usdc` to read it as text, if the USD command-line tools are installed.
 

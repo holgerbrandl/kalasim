@@ -7,6 +7,7 @@ shown as plain boxes.
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 from zlib import crc32
 
 from pxr import Gf, Sdf, Usd, UsdGeom, UsdShade
@@ -32,6 +33,9 @@ PRODUCT_COLORS = [(0.04, 0.38, 0.17), (0.05, 0.20, 0.55), (0.55, 0.08, 0.10), (0
 
 # Boards pass through machines at this height, so there needs to be an opening
 TRANSPORT_HEIGHT = 0.95
+
+# Texture of the banner, which needs to be copied next to the layer that uses it
+BANNER_IMAGE = Path(__file__).with_name("kalasim-banner.png")
 
 
 class ModelBuilder:
@@ -59,6 +63,47 @@ class ModelBuilder:
 
     def beacon(self, color: Color, height: float):
         self._cylinder(0.06, 0.14, "Z", (0.0, 0.0, height), color, emissive=2.0)
+
+    def picture(self, width: float, height: float, center: Vec3, file: str):
+        """Adds an upright image that faces towards -y. `center` refers to the middle of the image."""
+        x, y, z = center
+        corners = [(0, 0), (1, 0), (1, 1), (0, 1)]
+        points = [Gf.Vec3f(x + (u - 0.5) * width, y, z + (v - 0.5) * height) for u, v in corners]
+        mesh = UsdGeom.Mesh.Define(self.stage, self._next_path("Picture"))
+        mesh.CreatePointsAttr(points)
+        mesh.CreateFaceVertexCountsAttr([4])
+        mesh.CreateFaceVertexIndicesAttr([0, 1, 2, 3])
+        mesh.CreateNormalsAttr([Gf.Vec3f(0, -1, 0)] * 4)
+        mesh.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
+        mesh.CreateExtentAttr(UsdGeom.PointBased.ComputeExtent(points))
+        mesh.CreateDisplayColorAttr([Gf.Vec3f(*WHITE)])  # used by viewers without material support
+        UsdGeom.PrimvarsAPI(mesh).CreatePrimvar("st", Sdf.ValueTypeNames.TexCoord2fArray, UsdGeom.Tokens.vertex).Set(
+            [Gf.Vec2f(*corner) for corner in corners]
+        )
+        UsdShade.MaterialBindingAPI.Apply(mesh.GetPrim()).Bind(self._textured_material(file))
+
+    def _textured_material(self, file: str) -> UsdShade.Material:
+        types = Sdf.ValueTypeNames
+        UsdGeom.Scope.Define(self.stage, self.path.AppendChild("Looks"))
+        path = self.path.AppendPath("Looks/Picture")
+        material = UsdShade.Material.Define(self.stage, path)
+
+        coordinates = UsdShade.Shader.Define(self.stage, path.AppendChild("Coordinates"))
+        coordinates.CreateIdAttr("UsdPrimvarReader_float2")
+        coordinates.CreateInput("varname", types.String).Set("st")
+
+        texture = UsdShade.Shader.Define(self.stage, path.AppendChild("Texture"))
+        texture.CreateIdAttr("UsdUVTexture")
+        texture.CreateInput("file", types.Asset).Set(file)
+        texture.CreateInput("sourceColorSpace", types.Token).Set("sRGB")
+        texture.CreateInput("st", types.Float2).ConnectToSource(coordinates.CreateOutput("result", types.Float2))
+
+        shader = UsdShade.Shader.Define(self.stage, path.AppendChild("Shader"))
+        shader.CreateIdAttr("UsdPreviewSurface")
+        shader.CreateInput("diffuseColor", types.Color3f).ConnectToSource(texture.CreateOutput("rgb", types.Float3))
+        shader.CreateInput("roughness", types.Float).Set(0.6)
+        material.CreateSurfaceOutput().ConnectToSource(shader.CreateOutput("surface", types.Token))
+        return material
 
     def _cylinder(self, radius: float, height: float, axis: str, center: Vec3, color: Color, **material):
         cylinder = UsdGeom.Cylinder.Define(self.stage, self._next_path("Cylinder"))
@@ -192,6 +237,15 @@ def _charger(builder: ModelBuilder, item: SceneObject):
 @model("area")
 def _area(builder: ModelBuilder, item: SceneObject):
     builder.box(item.size, (0, 0, 0), AREA_COLORS.get(item.style, STEEL), roughness=0.6)
+
+
+def build_banner(builder: ModelBuilder):
+    """A sign on two posts that is high enough to be visible behind machines."""
+    width, height, bottom = 6.0, 1.5, 2.2
+    for x in (-width / 2 + 0.3, width / 2 - 0.3):
+        builder.box((0.1, 0.1, bottom), (x, 0, 0), STEEL, metallic=0.6)
+    builder.box((width, 0.08, height), (0, 0, bottom), WHITE)
+    builder.picture(width, height, (0, -0.05, bottom + height / 2), f"./{BANNER_IMAGE.name}")
 
 
 # Machines

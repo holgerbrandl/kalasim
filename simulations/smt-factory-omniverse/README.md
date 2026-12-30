@@ -67,7 +67,7 @@ A line begins with a station that is supplied with boards, and ends with one tha
 Layout, station sizes, object movements, timings and states originate from master data and simulation. The appearance is designed in code, and not based on CAD data:
 
 * **Shapes** are made of boxes and cylinders, see `models.py`.
-* **Decorative details** such as colors, oven chimneys and AGV wheels have no counterpart in the simulation.
+* **Decorative details** such as colors, the banner, oven chimneys and AGV wheels have no counterpart in the simulation.
 * **Tool motions** are [illustrative](docs/connector.md#animation), and repeat a fixed loop.
 * **Visual cues** make the process readable: Glass fronts and open roofs show the boards, colored oven zones indicate the temperature profile, and status lights show the equipment state.
 

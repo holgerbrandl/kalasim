@@ -1,7 +1,8 @@
 from math import dist
+from pathlib import Path
 
 import pytest
-from pxr import Usd, UsdGeom, UsdValidation
+from pxr import Usd, UsdGeom, UsdShade, UsdValidation
 
 from kalasim_omniverse.assets import load_overrides
 from kalasim_omniverse.scene import SceneOptions, write_scene
@@ -101,6 +102,16 @@ def test_scene_is_valid_and_instanced(trace_dir, tmp_path):
     assert len(models) == 5 and all(prim.IsInstance() for prim in models)
     # every instance needs to have geometry, including the one without a model
     assert all(any(child.IsA(UsdGeom.Gprim) for child in prim.GetPrototype().GetChildren()) for prim in models)
+
+
+def test_banner_uses_an_image_in_the_scene_directory(trace_dir, tmp_path):
+    scene = write_scene(load_trace(trace_dir), tmp_path / "scene")
+    stage = Usd.Stage.Open(str(scene))
+
+    picture, = (prim for prim in stage.GetPrimAtPath("/World/Banner").GetChildren() if prim.IsA(UsdGeom.Mesh))
+    material, _ = UsdShade.MaterialBindingAPI(picture).ComputeBoundMaterial()
+    texture = UsdShade.Shader(material.GetPrim().GetChild("Texture")).GetInput("file").Get()
+    assert Path(texture.resolvedPath).samefile(scene.parent / "kalasim-banner.png")
 
 
 def test_tools_move_only_while_processing(trace_dir, tmp_path):

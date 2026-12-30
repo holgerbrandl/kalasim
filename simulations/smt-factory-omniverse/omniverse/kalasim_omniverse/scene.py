@@ -1,12 +1,13 @@
 """Writes a trace as layered OpenUSD scene."""
 
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
 from pxr import Gf, Sdf, Usd, UsdGeom, UsdLux
 
 from .assets import AssetLibrary, Overrides
-from .models import TOOLS, ModelBuilder, Tool
+from .models import BANNER_IMAGE, TOOLS, ModelBuilder, Tool, build_banner
 from .trace import Trace, TraceError, Vec3
 from .tracks import Track, build_tracks
 
@@ -48,6 +49,7 @@ def write_scene(
 
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(BANNER_IMAGE, directory / BANNER_IMAGE.name)
     return _SceneWriter(trace, directory, options, end, overrides).write()
 
 
@@ -92,6 +94,7 @@ class _SceneWriter:
         with self._edit(self.look):
             self._write_lights()
             self._write_cameras()
+            self._write_banner()
 
         for layer in (self.assets, self.layout, self.animation, self.look, self.root):
             if not layer.Save():
@@ -281,6 +284,13 @@ class _SceneWriter:
                 "Perspective": {"position": overview, "target": center},
             }
         }
+
+    def _write_banner(self):
+        """Puts the banner in the middle of the rear edge, facing the overview camera."""
+        width, depth = self.trace.size
+        banner = UsdGeom.Xform.Define(self.stage, WORLD.AppendChild("Banner"))
+        banner.AddTranslateOp().Set(Gf.Vec3d(width / 2, depth - 0.1, 0))
+        build_banner(ModelBuilder(self.stage, banner.GetPath()))
 
     def _camera(self, path: Sdf.Path, eye: Gf.Vec3d, target: Gf.Vec3d, up: Gf.Vec3d = Gf.Vec3d(0, 0, 1)):
         camera = UsdGeom.Camera.Define(self.stage, path)
