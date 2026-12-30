@@ -108,6 +108,7 @@ nav:
     - Emergency Room: examples/emergency_room.md
     - Lunar Mining: animation/lunar_mining.md
     - Call Center: examples/callcenter.md
+    - SMT Factory: examples/smt_factory.md
     - Adaptive Capacity Planning: examples/adaptive-capacity-planning.md
     - Parcel Hub: examples/parcel_hub.md
 
