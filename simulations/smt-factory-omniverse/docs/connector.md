@@ -2,6 +2,8 @@
 
 The connector in `omniverse/kalasim_omniverse` turns a simulation trace into an animated OpenUSD scene. It knows nothing about SMT lines or kalasim. Any simulation that writes the csv files described below can be visualized.
 
+See the [README](../README.md) for the SMT factory itself, and the [quick start](../README.md#quick-start) for how to run the entire workflow.
+
 | Module | Responsibility |
 | --- | --- |
 | `trace.py` | Reads and validates the csv files |
@@ -109,7 +111,7 @@ Each building block is driven by data. The same trace always results in the same
 | Processing | `states.csv` | Tools such as the placement head repeat their motion as long as the state is `processing`. |
 | Lifecycle | `objects.csv` | Objects appear and disappear. |
 
-> The motion of tools is illustrative. For instance, the simulation provides the time at which a placer starts to process a board, but not the position of each component.
+> The motion of tools is illustrative. For instance, the simulation provides the time at which a placer starts to process a board, but not the position of each component. So the placement head repeats a fixed 6s loop. See the README for [what else is designed](../README.md#what-is-simulated-and-what-is-designed) rather than simulated.
 
 The orientation of an object that is carried at any time is determined by its carriers. It does not turn when it is moved on its own.
 
@@ -119,15 +121,17 @@ The scene consists of layers, with the strongest one listed first:
 
 | File | Content |
 | --- | --- |
-| `smt_factory.usda` | Root, which combines all others. Open this one. |
+| `smt_factory.usda` | Root with time range, units and start camera, which combines all others. Open this one. |
 | `look.usda` | Lights and cameras |
-| `animation.usdc` | All time samples in a binary format |
+| `animation.usdc` | All time samples of positions, rotations, visibility and tools |
 | `layout.usda` | Objects with their initial positions |
 | `assets.usda` | 3D models and materials |
 
+`.usda` is readable text, whereas `.usdc` is the binary variant of the same format. Only the animation is binary, because it holds most of the data in large factories. Use `usdcat animation.usdc` to read it as text, if the USD command-line tools are installed.
+
 As appearance is separated from layout and animation, visual improvements can't change positions, ids or times. Objects are located at `/World/<type>/<id>`, with the ids of the simulation.
 
-All objects of the same kind are instances of one prototype, which is essential for large factories.
+All objects of the same kind are instances of one prototype, which is essential for large factories. The prototypes are located below `class "Prototypes"` in `assets.usda`. A class is not rendered itself, but can be referenced by the objects in `layout.usda`.
 
 ## Generating 3D models with AI
 
@@ -177,6 +181,24 @@ Assets need to have a default prim, and their z axis must point up. USD does not
 1. Write the csv files, e.g. by adapting `CsvTrace`.
 2. Run the connector. Unknown object types are shown as boxes, so you can check layout and animation right away.
 3. Add models or assets for the new types.
+
+## Why Python, and not Kotlin?
+
+Pixar provides its OpenUSD API for C++ and Python only. The full API is large, but the connector uses just a small part of it. The concepts take more effort than the calls:
+
+* **Layer strength** determines which file wins if several define the same value.
+* **Instancing** requires each prototype to include its own materials, because references can't point to materials outside of their target.
+* **Bulk writes** of the animation use the low-level `Sdf` API for speed.
+* **Time codes** are frames, so simulated seconds need to be converted.
+
+Writing USD from Kotlin is possible, but not implemented here:
+
+| Option | Effort | Consequences |
+| --- | --- | --- |
+| Write `.usda` text directly, e.g. with a small DSL | Low for the writer | No Python needed. Animations are larger as text, there is no validation by the library, and models and keyframe computation need to be ported. |
+| Call the C++ library via Java's Foreign Function & Memory API | High | Needs a C wrapper, and native binaries for each platform |
+
+The CSV files keep the simulation independent of USD, and allow other simulators to use the same connector.
 
 ## Outlook: live connection
 

@@ -40,6 +40,15 @@ cd omniverse
 
 Open `out/scene/smt_factory.usda` in Omniverse, and press *Play*. See the [setup guide](docs/omniverse_setup.md) for how to install it.
 
+## How the USD files are generated
+
+1. **Simulation:** `SmtFactoryApp.kt` runs the model. `CsvTrace.kt` collects movements, attachments, state changes, and objects that appear or disappear. It writes them to `out/trace` at the end of the run.
+2. **Conversion:** The Python connector reads the trace, and `scene.py` writes the scene to `out/scene` with Pixar's OpenUSD API (`pxr`). Omniverse is not needed for this step.
+
+The scene consists of [five layers](docs/connector.md#structure-of-the-scene), which separate models, layout, animation and look. `smt_factory.usda` combines them.
+
+All files in `out` are ignored by Git and overwritten by the next run, so don't edit them by hand. Changes to master data require a new simulation run and conversion. For changes to models, lights or connector options, repeating the conversion is sufficient. See the connector guide for the [CSV format](docs/connector.md#csv-format), all [options](docs/connector.md#usage), and [why the connector is written in Python](docs/connector.md#why-python-and-not-kotlin).
+
 ## Generate your own factory
 
 No 3D skills are needed. What to change depends on what you want to achieve:
@@ -53,9 +62,20 @@ No 3D skills are needed. What to change depends on what you want to achieve:
 
 A line begins with a station that is supplied with boards, and ends with one that collects them. So `boards_per_load` is mandatory for the first and the last station. Any other station with `boards_per_load` is supplied with component reels. Station widths are limited to 2m.
 
+## What is simulated, and what is designed
+
+Layout, station sizes, object movements, timings and states originate from master data and simulation. The appearance is designed in code, and not based on CAD data:
+
+* **Shapes** are made of boxes and cylinders, see `models.py`.
+* **Decorative details** such as colors, oven chimneys and AGV wheels have no counterpart in the simulation.
+* **Tool motions** are [illustrative](docs/connector.md#animation), and repeat a fixed loop.
+* **Visual cues** make the process readable: Glass fronts and open roofs show the boards, colored oven zones indicate the temperature profile, and status lights show the equipment state.
+
+For a more realistic look, replace individual models with [existing USD assets](docs/connector.md#using-existing-assets). The simulation remains unchanged.
+
 ## Scaling
 
-All objects of the same kind share one 3D model. A run with 100 lines and a duration of 1h resulted in 16,977 objects and an animation file of 35MB. Simulation and export took 34s, and the scene was generated in 75s. How smoothly Omniverse plays a scene of this size has not been measured yet.
+All objects of the same kind [share one 3D model](docs/connector.md#structure-of-the-scene). A run with 100 lines and a duration of 1h resulted in 16,977 objects and an animation file of 35MB. Simulation and export took 34s, and the scene was generated in 75s. How smoothly Omniverse plays a scene of this size has not been measured yet.
 
 Use `--start` and `--end` of the connector to limit the scene to the interesting part of a run.
 
