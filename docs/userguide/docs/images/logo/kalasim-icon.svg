@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="kalasim">
+  <title>kalasim</title>
+  <clipPath id="tile"><rect x="2" y="2" width="92" height="92" rx="20"/></clipPath>
+  <g clip-path="url(#tile)">
+    <path fill="#1c3763" d="M0 0H96V96H0Z"/>
+    <path fill="#1d5491" d="M62 0H120V96H62L78.7 48Z"/>
+    <path fill="#1e71bf" d="M68.25 0H120V96H68.25L84.95 48Z"/>
+    <path fill="#2590cc" d="M74.5 0H120V96H74.5L91.2 48Z"/>
+    <path fill="#32b3b9" d="M80.75 0H120V96H80.75L97.45 48Z"/>
+    <path fill="#3fd6a6" d="M87 0H120V96H87L103.7 48Z"/>
+  </g>
+  <path fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="7" stroke-linecap="round" d="M19 46V78M40 46V78M61 46V78"/>
+  <path fill="none" stroke="#ffc02e" stroke-width="8" stroke-linecap="round" d="M19 61H40"/>
+  <circle cx="40" cy="61" r="8.5" fill="#ffc02e"/>
+  <circle cx="19" cy="26" r="8.8" fill="#ff6b57"/>
+  <rect x="31.8" y="17.8" width="16.4" height="16.4" rx="2" fill="#ffc02e"/>
+  <path fill="#3fd6a6" d="M61 16l10 10l-10 10l-10-10z"/>
+</svg>

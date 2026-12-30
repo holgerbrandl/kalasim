@@ -9,10 +9,12 @@ repo_url: https://github.com/holgerbrandl/kalasim
 edit_uri: "tree/master/docs/userguide/docs"
 
 # Copyright
-copyright: Copyright &copy; 2023 Holger Brandl
+copyright: Copyright &copy; 2027 Holger Brandl
 
 theme:
   name: material
+  logo: images/logo/kalasim-logo-dark.svg
+  favicon: images/logo/kalasim-icon-64.png
 #  highlightjs: true
 #  hljs_languages:
 #    - kotlin
@@ -21,7 +23,7 @@ theme:
     # Palette toggle for light mode
     - scheme: default
       media: "(prefers-color-scheme: light)"
-#      primary: 'deep purple'
+      primary: custom
       accent: 'pink'
       toggle:
         icon: material/brightness-7
@@ -30,7 +32,7 @@ theme:
     # Palette toggle for dark mode
     - scheme: slate
       media: "(prefers-color-scheme: dark)"
-#      primary: 'deep purple'
+      primary: custom
       accent: 'pink'
       toggle:
         icon: material/brightness-4

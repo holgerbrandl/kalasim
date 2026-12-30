@@ -1,4 +1,7 @@
-# Welcome to `kalasim`
+# Welcome to `kalasim` { .banner-title }
+
+![kalasim](images/logo/kalasim-banner.svg#only-light){ width=280 }
+![kalasim](images/logo/kalasim-banner-dark.svg#only-dark){ width=280 }
 
 [ ![Download](https://img.shields.io/github/v/release/holgerbrandl/kalasim) ](https://github.com/holgerbrandl/kalasim/releases)  [![Build Status](https://github.com/holgerbrandl/kalasim/workflows/build/badge.svg)](https://github.com/holgerbrandl/kalasim/actions?query=workflow%3Abuild)  [![slack](https://img.shields.io/badge/kotlinlang%20slack-kalasim-yellowgreen)](https://kotlinlang.slack.com/messages/kalasim/)
 [![github-discussions](https://img.shields.io/badge/discuss-kalasim-orange)](https://github.com/holgerbrandl/kalasim/discussions)
