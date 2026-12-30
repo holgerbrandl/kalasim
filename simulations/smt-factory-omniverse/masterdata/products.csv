@@ -1,0 +1,4 @@
+product,magazines_per_lot,process_factor
+controller,3,1.0
+sensor,2,0.7
+powerboard,2,1.2

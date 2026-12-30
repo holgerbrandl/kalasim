@@ -1,0 +1,6 @@
+out
+build
+.gradle
+.venv
+__pycache__
+.pytest_cache
