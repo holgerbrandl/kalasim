@@ -7,8 +7,24 @@
     <link href="https://kalasim.org/" rel="self" />
     <link href="https://kalasim.org/" />
     <id>urn:uuid:5c32a224-9258-48d2-90d1-3fef0d8345ab</id>
-    <updated>2026-12-29T18:00:00Z</updated>
+    <updated>2026-12-31T12:00:00Z</updated>
 
+
+    <entry>
+        <title>From Simulation to 3D Factory: Visualize a Model with NVIDIA Omniverse</title>
+        <link href="https://kalasim.org/articles/2026-12-31-omniverse-visualization/"/>
+        <id>urn:uuid:50a99d6a-b3b3-4bb6-bd31-f791d4835699</id>
+        <updated>2026-12-31T12:00:00Z</updated>
+        <summary>A workflow that turns a simulation run into an animated 3D scene</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Simulate with kalasim, export what happened, and generate the 3D scene from it.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
 
     <entry>
         <title>kalasim v1.4: Explore Before You Decide</title>

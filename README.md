@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/userguide/docs/images/logo/kalasim-banner-dark.svg">
+  <img src="docs/userguide/docs/images/logo/kalasim-banner.svg" alt="kalasim" width="300">
+</picture>
+
 # kalasim
 
 Discrete Event Simulator

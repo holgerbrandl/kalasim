@@ -27,6 +27,7 @@ Elaborate
 * [Call Center](examples/callcenter.md) - How many agents does a support hotline need? A resource planning analysis to find out before the real customers do.
 * [Emergency Room](examples/emergency_room.md) - Patients arrive unpredictably, injuries differ in severity, and doctors and operating rooms are limited. Who should be treated first, and which room should be prepared?
 * [Lunar Mining](animation/lunar_mining.md) - A fleet of autonomous robots searches the moon for water deposits, and ships the water to a base with very thirsty astronauts. Includes a process animation.
+* [SMT Factory](examples/smt_factory.md) - Circuit boards pass a line of tightly coupled machines, which are supplied by automated guided vehicles. Demonstrates how blocking, starvation and collision-free traffic emerge from a chain of resources.
 
 Speculative Exploration
 

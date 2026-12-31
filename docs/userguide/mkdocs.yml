@@ -9,10 +9,12 @@ repo_url: https://github.com/holgerbrandl/kalasim
 edit_uri: "tree/master/docs/userguide/docs"
 
 # Copyright
-copyright: Copyright &copy; 2023 Holger Brandl
+copyright: Copyright &copy; 2027 Holger Brandl
 
 theme:
   name: material
+  logo: images/logo/kalasim-logo-dark.svg
+  favicon: images/logo/kalasim-icon-64.png
 #  highlightjs: true
 #  hljs_languages:
 #    - kotlin
@@ -21,7 +23,7 @@ theme:
     # Palette toggle for light mode
     - scheme: default
       media: "(prefers-color-scheme: light)"
-#      primary: 'deep purple'
+      primary: custom
       accent: 'pink'
       toggle:
         icon: material/brightness-7
@@ -30,7 +32,7 @@ theme:
     # Palette toggle for dark mode
     - scheme: slate
       media: "(prefers-color-scheme: dark)"
-#      primary: 'deep purple'
+      primary: custom
       accent: 'pink'
       toggle:
         icon: material/brightness-4
@@ -66,6 +68,7 @@ nav:
   - Articles:
       - Overview: articles/articles.md
       - 2026:
+          - "From Simulation to 3D Factory: Visualize a Model with NVIDIA Omniverse": articles/2026-12-31-omniverse-visualization.md
           - Kalasim v1.4: articles/2026-12-29-kalasim-v14.md
           - "Agentic Simulation Development: From Requirements to Evidence": articles/2026-12-29-agentic-simulation-development.md
           - "Case Study: From a Parcel Hub to an Entire Warehouse": articles/2026-12-29-parcel-hub-case-study.md
@@ -108,6 +111,7 @@ nav:
     - Emergency Room: examples/emergency_room.md
     - Lunar Mining: animation/lunar_mining.md
     - Call Center: examples/callcenter.md
+    - SMT Factory: examples/smt_factory.md
     - Adaptive Capacity Planning: examples/adaptive-capacity-planning.md
     - Parcel Hub: examples/parcel_hub.md
 
