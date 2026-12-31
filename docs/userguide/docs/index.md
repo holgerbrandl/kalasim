@@ -6,9 +6,15 @@
 [ ![Download](https://img.shields.io/github/v/release/holgerbrandl/kalasim) ](https://github.com/holgerbrandl/kalasim/releases)  [![Build Status](https://github.com/holgerbrandl/kalasim/workflows/build/badge.svg)](https://github.com/holgerbrandl/kalasim/actions?query=workflow%3Abuild)  [![slack](https://img.shields.io/badge/kotlinlang%20slack-kalasim-yellowgreen)](https://kotlinlang.slack.com/messages/kalasim/)
 [![github-discussions](https://img.shields.io/badge/discuss-kalasim-orange)](https://github.com/holgerbrandl/kalasim/discussions)
 
-`kalasim` is a [discrete event simulation](theory.md#what-is-discrete-event-simulation) framework
-providing a statically typed API, dependency injection, enterprise-grade persistence, structured logging, and
-comprehensive automation capabilities for building digital twins.
+`kalasim` is a [discrete event simulation](theory.md#what-is-discrete-event-simulation) framework for building digital
+twins. Models are written in Kotlin with a compact, statically typed API, and come with dependency injection, persistence,
+structured logging and automation built in.
+
+It is made for simulation practitioners, process analysts and industrial engineers who need more than conventional
+simulation tools offer to analyze and optimize business-critical processes. It is used in industry, from automotive supply
+chain optimization to execution control in semiconductor manufacturing.
+
+## Some Examples
 
 [![Two electronics production lines with AGVs in 3D](images/showcase/smt_factory.jpg) **Manufacturing** SMT factory, in 3D with NVIDIA Omniverse](articles/2026-12-31-omniverse-visualization.md)
 [![Parcel sorting with conveyors, palletizers and docks](images/showcase/conveyor.jpg) **Logistics** Parcel sorting and palletizing, in the browser with PixiJS](examples/parcel_sorting.md)
@@ -22,50 +28,28 @@ comprehensive automation capabilities for building digital twins.
 [![Water reserves over time for 1 to 9 harvesters, with many runs each](images/showcase/fleet_sizing.jpg) **Capacity Planning** Harvester fleet sizing](animation/lunar_mining.md)
 {: .showcase .showcase-charts }
 
-`kalasim` is designed for simulation practitioners, process analysts, and industrial engineers who require advanced
-modeling capabilities beyond conventional simulation tools to analyze and optimize business-critical systems and
-processes.
+## Why kalasim?
 
-Unlike many simulation tools, `kalasim` is neither low-code nor no-code. It follows a _code-first_ philosophy, enabling
-version control, scalability, refactoring, continuous integration and deployment (CI/CD), comprehensive unit testing,
-and modern software engineering practices that ensure robust simulation development. Because models are plain, statically
-typed code, they are also well suited for [development with AI coding agents](#build-models-with-ai).
+Unlike many simulation tools, `kalasim` is neither low-code nor no-code. It is _code-first_: models are plain, statically
+typed code, so you can version, refactor, unit-test and deploy them like any other software. This also makes them well
+suited for [development with AI coding agents](#build-models-with-ai).
 
-`kalasim` is implemented in [Kotlin](https://kotlinlang.org/), leveraging
-suspendable [coroutines](https://kotlinlang.org/docs/reference/coroutines-overview.html) for intuitive process
-definitions. The framework operates on the [JVM](https://github.com/openjdk/jdk) to deliver enterprise-level performance
-and scalability, utilizes [koin](https://github.com/InsertKoinIO/koin) for dependency injection, and
-integrates [Apache Commons Math](https://commons.apache.org/proper/commons-math/) for statistical analysis and
-probability distributions. For additional technical references, see [acknowledgements](about.md#acknowledgements).
-`kalasim` maintains visualization framework independence while providing integration examples
-for [plotly.kt](https://github.com/mipt-npm/plotly.kt), [lets-plot](https://github.com/JetBrains/lets-plot-kotlin),
-and [kravis](https://github.com/holgerbrandl/kravis).
+`kalasim` is implemented in [Kotlin](https://kotlinlang.org/) and
+uses [coroutines](https://kotlinlang.org/docs/reference/coroutines-overview.html) to express process definitions
+naturally. It runs on the [JVM](https://github.com/openjdk/jdk), with event processing and memory management optimized for
+large, complex systems. [koin](https://github.com/InsertKoinIO/koin) provides dependency injection,
+and [Apache Commons Math](https://commons.apache.org/proper/commons-math/) provides statistics and probability
+distributions. See the [acknowledgements](about.md#acknowledgements) for more.
 
-## 2027 - Advancing Digital Twin Development
+We provide examples for integrating `kalasim` models with numerous visualization frameworks: for analytics,
+[plotly.kt](https://github.com/mipt-npm/plotly.kt),
+[lets-plot](https://github.com/JetBrains/lets-plot-kotlin) and [kravis](https://github.com/holgerbrandl/kravis); for animation,
+[PixiJS](articles/2026-12-31-des-visualization.md#3-replay-in-the-browser)
+and [NVIDIA Omniverse](articles/2026-12-31-omniverse-visualization.md).
 
-Building on our deep understanding of the challenges faced by simulation practitioners, we are pleased to announce
-significant enhancements to `kalasim` in 2026, further strengthening its capabilities for enterprise digital twin
-development.
-
-* **Enhanced Performance**: Significant improvements in simulation performance through optimized event processing and
-  memory management architectures, enabling accurate modeling of larger, more complex industrial systems
-* **Modern Technology Stack**: Full compatibility with Kotlin 2.2, providing access to advanced language features and
-  state-of-the-art development tooling for professional simulation engineering
-* **Industry-Validated**: `kalasim` has been successfully deployed across diverse industrial sectors—from automotive
-  supply chain optimization to precision execution control in semiconductor manufacturing—demonstrating proven
-  reliability in production-critical environments
-* **Expanding Professional Community**: A growing network of researchers, practitioners, and industrial engineers
-  actively contributing to the framework through comprehensive documentation, peer-reviewed case studies, and
-  collaborative knowledge exchange
-
----
-
-!!! tip "KotlinConf Presentation"
-
-We presented at [KotlinConf](https://kotlinconf.com/talks/389146/) in Amsterdam, joining technology leaders from cloud
-computing, mobile development, and data science for collaborative knowledge exchange. Our presentation on "Make more
-money by modeling and optimizing your business processes with Kotlin" was well-received by the professional community:
-
+For an introduction, watch
+our [KotlinConf talk](https://kotlinconf.com/talks/389146/) "Make more money by modeling and optimizing your business
+processes with Kotlin":
 
 <div class="video-wrapper">
   <iframe width="750" height="500" src="https://www.youtube.com/embed/1pqVCOZp9Ko" frameborder="0" allowfullscreen></iframe>
@@ -73,37 +57,31 @@ money by modeling and optimizing your business processes with Kotlin" was well-r
 
 [//]: # (https://www.youtube.com/watch?v=lo1BhmF5DVU)
 
----
-
-
-
 ## Core Features
 
-`kalasim` is a comprehensive [process-oriented](theory.md) discrete event simulation (DES) engine designed for
-industrial applications.
+`kalasim` is a [process-oriented](theory.md) discrete event simulation (DES) engine.
 
-* [Simulation entities](component.md) employ generative process descriptions that define interactions and dependencies
-  with other system entities
-* A well-defined, expressive process interaction vocabulary,
-  including [hold](component.md#hold), [request](component.md#request), [wait](component.md#wait),
-  and [passivate](component.md#passivate) operations
-* An [event trigger queue](basics.md#event-queue) that maintains scheduled future actions and serves as the primary
-  mechanism for simulation state progression
-* Integrated [monitoring](monitors.md) and [statistical analysis](analysis.md) capabilities throughout the entire API
+* [Simulation entities](component.md) with process descriptions that define how they interact with each other
+* An expressive vocabulary for process interaction,
+  including [hold](component.md#hold), [request](component.md#request), [wait](component.md#wait)
+  and [passivate](component.md#passivate)
+* An [event queue](basics.md#event-queue) that schedules future actions and drives the simulation
+* [Monitoring](monitors.md) and [statistical analysis](analysis.md) throughout the API
 * Experimental [speculative exploration](exploration.md) to branch a running simulation into several possible futures and
   compare their outcomes (optional module, requires Linux or WSL)
 
-Find out more about the [basics](basics.md) of a `kalasim` simulation.
+To learn more, start with the [basics](basics.md) of a `kalasim` simulation.
 
 ## First Example
 
-Let’s start with a very simple model. The example demonstrates the main mode of operation, the core API and the component process model implemented in `kalasim`. We want to build a simulation where a single car is driving around for a some time before stopping in front of a red traffic light.
+Let’s start with a very simple model, which shows the core API and how components define their process. A single car drives
+around for some time before it stops at a red traffic light.
 
 ```kotlin
 //{!api/Car.kts!}
 ```
 
-Curious about an in-depth analysis of this example? It's your lucky day, see [here](examples/car.md).
+For an in-depth analysis, see the [car example](examples/car.md).
 
 ## Build Models with AI
 
@@ -132,16 +110,10 @@ For a complete example, see [Predict the Impact of Operational Decisions in Hour
 
 ## How to Contribute
 
-We welcome contributions from the community. Please submit ideas and suggestions to the
-project [issue tracker](https://github.com/holgerbrandl/kalasim/issues).
-
-Pull requests are always appreciated and will be reviewed promptly.
+`kalasim` has a growing community of researchers, practitioners and engineers, and contributions are welcome. Please submit
+ideas and suggestions to the [issue tracker](https://github.com/holgerbrandl/kalasim/issues), or open a pull request.
 
 ## Support
 
-For questions and discussions, please visit the
-project's [discussion forum](https://github.com/holgerbrandl/kalasim/discussions).
-
-You are also invited to join our community on [kotlinlang.slack.com](http://kotlinlang.slack.com) in the `#kalasim`
-channel.
-
+For questions and discussions, please visit the [discussion forum](https://github.com/holgerbrandl/kalasim/discussions), or
+join the `#kalasim` channel on [kotlinlang.slack.com](https://kotlinlang.slack.com).
