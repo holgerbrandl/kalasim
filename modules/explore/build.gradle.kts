@@ -19,7 +19,19 @@ dependencies {
     testImplementation(project(":modules:kravisutil")) // figures of the packing example
 }
 
-tasks.test { useJUnitPlatform() }
+// Tests with real checkpoints need Linux and a Warp-capable JDK, and are therefore never part of `test` or `check`.
+tasks.test { useJUnitPlatform { excludeTags("warp") } }
+
+tasks.register<Test>("warpTest") {
+    group = "verification"
+    description = "Runs exploration tests with real Warp checkpoints (requires Linux and an Azul CRaC JDK)"
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
+    useJUnitPlatform { includeTags("warp") }
+    onlyIf("Warp requires Linux") { System.getProperty("os.name").contains("Linux", ignoreCase = true) }
+    // The discovered worker JDK is not a task input.
+    outputs.upToDateWhen { false }
+}
 
 java {
     withSourcesJar()

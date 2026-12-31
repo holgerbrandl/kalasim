@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="WarpExplorationTest (WSL)" type="JUnit" factoryName="JUnit">
+    <module name="kalasim.modules.explore.test" />
+    <target name="WSL - Ubuntu-26.04" />
+    <shortenClasspath name="ARGS_FILE" />
+    <option name="PACKAGE_NAME" value="org.kalasim.explore.crac" />
+    <option name="MAIN_CLASS_NAME" value="org.kalasim.explore.crac.WarpExplorationTest" />
+    <option name="METHOD_NAME" value="" />
+    <option name="TEST_OBJECT" value="class" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

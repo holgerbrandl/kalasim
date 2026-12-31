@@ -740,7 +740,7 @@ Each example has its own launcher, which can be run from the IDE on Linux or WSL
 | `ProductionDemoLauncher` | `PRODUCTION_SCALE` (2), `PRODUCTION_CYCLES` (2), `PRODUCTION_HORIZON_MINUTES` (60), `PRODUCTION_REPLICATIONS` (2) |
 | `LoopSorterLauncher` | `LOOP_SORTER_REPAIR_MINUTES` (fixed to 10) |
 
-The corresponding `*Replay` objects replay the latest run in a regular JVM. The module's tests (`./gradlew :modules:explore:test`) use replay and synthetic workers, and do not require a CRaC JDK. Actual Warp runs are separate integration checks.
+The corresponding `*Replay` objects replay the latest run in a regular JVM. The module's tests (`./gradlew :modules:explore:test`) use replay and synthetic workers, and do not require a CRaC JDK. Actual Warp runs are separate integration checks: use `./gradlew :modules:explore:warpTest` on Linux or WSL2 with a Warp-capable JDK, or the IntelliJ run configuration `WarpExplorationTest (WSL)` from Windows.
 
 Keep the following boundaries in mind:
 

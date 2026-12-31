@@ -2,6 +2,12 @@
 
 Successfully tested with Ubuntu 26.04, OpenJDK 25 CRaC, CRIU 4.3 and IntelliJ IDEA 2026.3 running on Windows.
 
+> **Not sufficient for `kalasim-explore`:** This guide sets up CRaC with the **CRIU** engine. The exploration launcher
+> starts its workers with Azul's **Warp** engine, which the Ubuntu packages do not include (`Cannot find CRaC engine warp`).
+> To run explorations or `warpTest`, additionally install an Azul Zulu CRaC JDK, for example in `/opt/jdks`. See the
+> [user guide](../../docs/userguide/docs/exploration.md#install-and-select-a-warp-capable-jdk). Warp needs no SUID bit.
+> The Ubuntu JDK can still be the JDK of the IntelliJ run target, because the launcher discovers the worker JDK separately.
+
 ## **1. Install a CRaC-enabled JDK in WSL**
 
 Open an Ubuntu WSL terminal:
@@ -196,6 +202,14 @@ sudo setcap -r /usr/sbin/crac-criu
 
 This cleanup is only necessary if the capability was previously assigned.
 
+### **WSL or the run target does not start**
+
+| Symptom | Cause and remedy |
+| --- | --- |
+| IntelliJ: `Deployment shell initialization failed` | Check `wsl -e uname -r` in a Windows terminal first. If it fails too, the problem is WSL and not the run configuration. |
+| WSL: `CreateVm/HCS/0x80070569` | The virtual machine lacks the "Log on as a service" right, which a group policy may remove repeatedly. Ask your administrator to grant it to `NT VIRTUAL MACHINE\Virtual Machines`. |
+| IntelliJ: `Not a valid absolute path on WslEelDescriptor` | The run configuration contains an invalid `projectPathOnTarget`. Recreate it, or use a configuration without this setting. |
+
 ## **7. Minimal setup for future installations**
 
 For an authorized Ubuntu WSL environment, the entire essential terminal setup boils down to:
@@ -229,7 +243,7 @@ No custom CRIU wrappers
 
 No additional CRaC engine arguments
 
-No Azul JDK or separate Linux VM required
+No separate Linux VM required, and no Azul JDK for CRaC with CRIU (`kalasim-explore` does need one, see above)
 
 The decisive step was setting the SUID bit on `/usr/sbin/crac-criu`. The remaining work was primarily IntelliJ's WSL integration.
 

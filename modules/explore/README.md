@@ -36,7 +36,23 @@ branch-aware conditions in application components.
 ```
 
 
-The normal tests require no CRaC engine. The exploration examples require
+The normal tests require no CRaC engine. Tests with real Warp checkpoints are
+tagged `warp`, excluded from `test` and `check`, and run on request only:
+
+```bash
+./gradlew :modules:explore:warpTest
+```
+
+They compare explored branches with ordinary simulations, and cover repeated and
+nested exploration, replay and failing branches. The worker JDK is discovered as
+usual (set `CRAC_JAVA_HOME` to select it). On Linux a missing Warp JDK fails the
+task; on other platforms the task is skipped.
+
+From Windows, use the shared IntelliJ run configuration `WarpExplorationTest (WSL)`,
+which expects a WSL run target named `WSL - Ubuntu-26.04`. Alternatively, run the
+Gradle task in a separate checkout inside WSL2.
+
+The exploration examples require
 Linux and a Warp-capable Azul CRaC JDK. Run their `*Launcher.main()` entry
 points using the module's test classpath. Each worker implements
 `ExplorableModel`; its history lives under `$KALASIM_EXPLORE_ROOT/<model-id>`
