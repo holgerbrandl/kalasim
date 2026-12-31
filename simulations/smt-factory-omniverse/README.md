@@ -1,10 +1,10 @@
 # SMT Factory in NVIDIA Omniverse
 
-How can a production simulation be shown as an animated 3D factory without modeling anything by hand? This example simulates an electronics production with kalasim, and generates an OpenUSD scene for NVIDIA Omniverse from it.
+How can a production simulation be shown as an animated 3D factory without modeling anything by hand? This example simulates a surface-mount technology (SMT) factory, which assembles circuit boards, with kalasim, and generates an OpenUSD scene for NVIDIA Omniverse from it.
 
-![Preview of two lines](docs/preview.png)
+[![Two generated lines, rendered in NVIDIA Omniverse](../../docs/userguide/docs/articles/2026-12-31-omniverse-visualization_files/lines.jpg)](https://www.youtube.com/watch?v=0TSA_eW4vJU)
 
-*Two generated lines, drawn from the USD scene with a simple software renderer. Omniverse adds materials, light and shadows.*
+*Two generated lines, rendered in Omniverse. Click the image to [watch the video](https://www.youtube.com/watch?v=0TSA_eW4vJU), or read the [article](../../docs/userguide/docs/articles/2026-12-31-omniverse-visualization.md) about the workflow.*
 
 ```
 masterdata/*.csv ──> kalasim model ──> out/trace/*.csv ──> Python connector ──> out/scene/*.usda ──> Omniverse

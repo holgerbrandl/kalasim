@@ -11,7 +11,7 @@ Surface-mount technology (SMT) lines assemble circuit boards automatically. The 
 * Automated guided vehicles (AGVs) supply the lines with material, and use the same zone concept to avoid collisions.
 * Layout and behavior are generated from master data, so the same model covers a single line as well as an entire factory.
 
-The complete model is available in [`simulations/smt-factory-omniverse`](https://github.com/holgerbrandl/kalasim/tree/master/simulations/smt-factory-omniverse/src/main/kotlin/org/kalasim/demo/smt).
+The complete model is available in [`simulations/smt-factory-omniverse`](https://github.com/holgerbrandl/kalasim/tree/master/simulations/smt-factory-omniverse/src/main/kotlin/org/kalasim/demo/smt). A [video](https://www.youtube.com/watch?v=0TSA_eW4vJU) shows it in 3D, and an [article](../articles/2026-12-31-omniverse-visualization.md) explains how the scene is generated from the simulation.
 
 ## The production process
 
