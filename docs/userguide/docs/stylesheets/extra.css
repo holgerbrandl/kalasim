@@ -45,3 +45,46 @@
     clip-path: inset(50%);
     white-space: nowrap;
 }
+
+/* linked tiles with simulation examples on the landing page */
+.md-typeset .showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .8rem;
+}
+
+.md-typeset .showcase a {
+    color: var(--md-default-fg-color--light);
+    font-size: .65rem;
+    line-height: 1.4;
+}
+
+.md-typeset .showcase img {
+    display: block;
+    width: 100%;
+    margin-bottom: .3rem;
+    border-radius: .3rem;
+    transition: box-shadow .2s, transform .2s;
+}
+
+.md-typeset .showcase a:is(:hover, :focus-visible) img {
+    box-shadow: var(--md-shadow-z2);
+    transform: translateY(-2px);
+}
+
+.md-typeset .showcase strong {
+    display: block;
+    color: var(--md-typeset-a-color);
+    font-size: .8rem;
+}
+
+/* smaller tiles for charts, in a single row if there is enough space */
+.md-typeset .showcase-charts img {
+    border: .05rem solid var(--md-default-fg-color--lightest);
+}
+
+@media screen and (min-width: 45em) {
+    .md-typeset .showcase-charts {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
