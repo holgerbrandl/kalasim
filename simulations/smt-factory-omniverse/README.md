@@ -59,6 +59,7 @@ No 3D skills are needed. What to change depends on what you want to achieve:
 | Different products | Edit `masterdata/products.csv` |
 | More lines | `--args="lines=100"` |
 | Better looking or new machines | Let a generative model create them, see [connector guide](docs/connector.md#generating-3d-models-with-ai) |
+| A video of your factory | Follow the [recording guide](docs/omniverse_setup.md#6-record-a-video) |
 
 A line begins with a station that is supplied with boards, and ends with one that collects them. So `boards_per_load` is mandatory for the first and the last station. Any other station with `boards_per_load` is supplied with component reels. Station widths are limited to 2m.
 

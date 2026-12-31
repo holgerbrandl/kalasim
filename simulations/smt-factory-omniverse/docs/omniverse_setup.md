@@ -102,6 +102,55 @@ The status lights show the state of stations and AGVs:
 
 To update the scene after another simulation run, generate it again into the same directory and reopen it. Save your own changes, such as additional cameras or lights, in a separate stage that references `smt_factory.usda`. Otherwise, they will be overwritten.
 
+## 6. Record a video
+
+A camera flight and a few scripts turn a run into a video with a title and an end card. It starts with a bird's-eye view, follows an AGV, flies back over both lines, and ends at a placer. [ffmpeg](https://ffmpeg.org) is required, e.g. with `winget install Gyan.FFmpeg`.
+
+### Create the camera flight
+
+Run from the `omniverse` directory:
+
+```powershell
+..\.venv\Scripts\python -m kalasim_omniverse.film ..\out\trace ..\out\film
+```
+
+This generates a scene of its own, because the flight needs to match the timing of the AGV. Open `out/film/film.usda` and press *Play* to review it. The flight is defined by the camera `/World/Cameras/Film`.
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--start` | `1100` | Start of the film in simulated seconds |
+| `--speedup` | `4` | Simulated seconds per second of playback |
+| `--follow` | `H1_AGV_2` | The vehicle to follow |
+
+The defaults fit the run with `lines=2 duration=1h`. For any other run, choose a time at which the vehicle is driving for at least a minute. The positions of the camera are defined in `camera_path` in `film.py`.
+
+### Render the images
+
+The path of Kit depends on where the SDK or your application was built:
+
+```powershell
+$kit = "C:\path\to\kit-sdk"
+$script = "$PWD\capture_film.py"
+$env:FILM_SCENE = "$(Resolve-Path ..\out\film\film.usda)"
+$env:FILM_OUTPUT = "$env:TEMP\kalasim_film"
+
+mkdir $env:FILM_OUTPUT -Force
+Push-Location $env:FILM_OUTPUT  # Kit may leave files in its working directory
+& "$kit\kit.exe" "$kit\apps\omni.app.editor.base.kit" --enable omni.kit.capture.viewport --no-window --/app/file/ignoreUnsavedOnExit=true --exec $script
+Pop-Location
+```
+
+No window is shown. Each of the 1,350 frames is saved as an image, which needs about 2GB. On the development machine, 1.5 to 2 frames per second were rendered. This is slower than playback in the editor, which may skip frames. To speed it up, reduce `real_time_settle_latency_frames` in `capture_film.py`, at the cost of more noise. Set `$env:FILM_STEP = 135` to save every 135th frame only.
+
+### Add title and end card
+
+```powershell
+..\.venv\Scripts\pip install pillow
+..\.venv\Scripts\python compose_film.py $env:FILM_OUTPUT ..\..\..\docs\userguide\docs\images\logo\kalasim-banner-dark.png ..\out\film\smt_factory.mp4
+```
+
+The texts are defined in `main` of `compose_film.py`. They can be changed without rendering the images again. The script uses fonts that are part of Windows.
+
 ## Troubleshooting
 
 | Problem | Solution |

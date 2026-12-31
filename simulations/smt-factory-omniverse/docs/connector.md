@@ -11,6 +11,7 @@ See the [README](../README.md) for the SMT factory itself, and the [quick start]
 | `models.py` | Procedural 3D models and tool motions |
 | `assets.py` | Instancing, replacement of models with USD assets |
 | `scene.py` | Writes layout, animation, lights and cameras |
+| `film.py` | Adds a camera flight to [record a video](omniverse_setup.md#6-record-a-video). In contrast to the other modules, it is made for SMT lines. |
 
 ## Usage
 
