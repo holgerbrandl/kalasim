@@ -9,7 +9,7 @@ There are more answers than ever, from a simple plot to a photorealistic factory
 ![Animated parcel sorting and palletizing process in the browser, with parcels queuing up in front of the shuttle](2026-12-31-des-visualization_files/conveyor_congestion.png){: .center}
 
 <p align="center">
-<i><a href="../../examples/conveyor/">Parcel Sorting and Palletizing</a>, simulated with kalasim and replayed in the browser. Can you spot the bottleneck?</i>
+<i><a href="../../examples/conveyor/">Parcel Sorting and Palletizing</a>, simulated with kalasim and replayed in the browser. Can you spot the bottleneck? The <a href="https://www.youtube.com/watch?v=vkZvEmQ05tU">video</a> shows it in motion.</i>
 </p>
 
 !!! abstract "In short"

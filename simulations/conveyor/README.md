@@ -2,7 +2,9 @@
 
 A distribution center with 24 connected conveyors, simulated with `kalasim` and animated in the browser with [PixiJS](https://pixijs.com/).
 
-![](.README_images/viewer.png)
+[![Parcel sorting and palletizing in the browser](.README_images/viewer.png)](https://www.youtube.com/watch?v=vkZvEmQ05tU)
+
+*Click the image to [watch the video](https://www.youtube.com/watch?v=vkZvEmQ05tU).*
 
 ## Getting started
 

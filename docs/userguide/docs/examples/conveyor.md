@@ -2,7 +2,9 @@
 
 In a distribution center, parcels are packed, sorted by destination and stacked on pallets. On their way, they pass 24 conveyors, a turntable, a shuttle, lifts, a sorter and robots before they are loaded on a truck. Each handover is a potential point of congestion. Where do parcels get stuck, and why?
 
-![Parcel sorting and palletizing in the browser, during a breakdown of the sorter and a palletizer](conveyor_files/viewer.png){: .center}
+<div class="video-wrapper">
+  <iframe width="700" height="394" src="https://www.youtube.com/embed/vkZvEmQ05tU" title="Parcel Sorting and Palletizing: Simulation with kalasim" frameborder="0" allowfullscreen></iframe>
+</div>
 
 **Summary**
 
@@ -120,6 +122,8 @@ The model does not know who consumes these events. `Recorder` is a regular [even
 The first line of the file contains the layout of the plant. The viewer draws what it finds there, so most changes of the model don't require changes of the viewer.
 
 ### The viewer calculates the state at any time
+
+![Parcel sorting and palletizing in the browser, during a breakdown of the sorter and a palletizer](conveyor_files/viewer.png){: .center}
 
 The browser loads the entire recording. For each frame, the viewer looks up the current movement of each parcel, and interpolates its position. It doesn't matter whether time runs forward, backward, or jumps, so the slider is easy to implement.
 
