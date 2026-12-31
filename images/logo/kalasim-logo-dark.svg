@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="kalasim">
+  <title>kalasim</title>
+  <clipPath id="tile"><rect x="2" y="2" width="92" height="92" rx="20"/></clipPath>
+  <g clip-path="url(#tile)">
+    <path fill="#24447a" d="M0 0H96V96H0Z"/>
+    <path fill="#225c9f" d="M55.3 0H120V96H55.3L72 48Z"/>
+    <path fill="#2073c4" d="M62.97 0H120V96H62.97L79.67 48Z"/>
+    <path fill="#2590cc" d="M70.65 0H120V96H70.65L87.35 48Z"/>
+    <path fill="#32b3b9" d="M78.33 0H120V96H78.33L95.03 48Z"/>
+    <path fill="#3fd6a6" d="M86 0H120V96H86L102.7 48Z"/>
+  </g>
+  <g transform="translate(36.5 48) scale(1.12) translate(-28.5 -47.5)">
+    <path fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="4.2" stroke-linecap="round" d="M12.5 34V77M28.5 34V77M44.5 34V77"/>
+    <path fill="none" stroke="#ff6b57" stroke-width="4.2" stroke-linecap="round" d="M12.5 44H28.5"/>
+    <circle cx="28.5" cy="44" r="4.8" fill="#ff6b57"/>
+    <path fill="none" stroke="#ffc02e" stroke-width="4.2" stroke-linecap="round" d="M28.5 58H44.5"/>
+    <circle cx="44.5" cy="58" r="4.8" fill="#ffc02e"/>
+    <circle cx="12.5" cy="22" r="5.9" fill="#ff6b57"/>
+    <rect x="23" y="16.5" width="11" height="11" rx="1.5" fill="#ffc02e"/>
+    <path fill="#3fd6a6" stroke="#3fd6a6" stroke-width="2" stroke-linejoin="round" d="M44.5 16.3l5.7 5.7l-5.7 5.7l-5.7-5.7z"/>
+  </g>
+</svg>

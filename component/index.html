@@ -1,0 +1,4275 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Discrete event simulator with type support, dependency injection, modern persistence and logging to enable large-scale, industrial-ready simulations">
+      
+      
+        <meta name="author" content="Holger Brandl">
+      
+      
+        <link rel="canonical" href="https://www.kalasim.org/component/">
+      
+      
+        <link rel="prev" href="../basics/">
+      
+      
+        <link rel="next" href="../resource/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/logo/kalasim-icon-64.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Components - kalasim - discrete event simulator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="pink">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#component" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="kalasim - discrete event simulator" class="md-header__button md-logo" aria-label="kalasim - discrete event simulator" data-md-component="logo">
+      
+  <img src="../images/logo/kalasim-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            kalasim - discrete event simulator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Components
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="pink"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="pink"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/holgerbrandl/kalasim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    holgerbrandl/kalasim
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href=".." class="md-tabs__link">
+          
+  
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../basics/" class="md-tabs__link">
+          
+  
+  
+  Basics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../analysis/" class="md-tabs__link">
+          
+  
+  
+  Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../articles/articles/" class="md-tabs__link">
+          
+  
+  
+  Articles
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../examples/" class="md-tabs__link">
+          
+  
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../advanced/" class="md-tabs__link">
+          
+  
+  
+  Advanced
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../about/" class="md-tabs__link">
+          
+  
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="kalasim - discrete event simulator" class="md-nav__button md-logo" aria-label="kalasim - discrete event simulator" data-md-component="logo">
+      
+  <img src="../images/logo/kalasim-logo-dark.svg" alt="logo">
+
+    </a>
+    kalasim - discrete event simulator
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/holgerbrandl/kalasim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    holgerbrandl/kalasim
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's New?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#process-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Process Definition
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Process Definition">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-extend-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Extend process
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-extend-repeatedprocess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Extend repeatedProcess
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-process-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Process Reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inlining-subprocesses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inlining Subprocesses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toggling-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Toggling processes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#process-interaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Process Interaction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Process Interaction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hold
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="hold">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#state-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State Contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        activate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="activate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#state-contract_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State Contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#misc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Misc
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passivate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        passivate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cancel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cancel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standby" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        standby
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        wait
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interrupt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        interrupt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage-of-process-interaction-methods-within-a-function-or-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage of process interaction methods within a function or method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#component-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Component Generator
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Articles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Articles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/articles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-31-simulation-snapshots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Let Your Simulation Try Every Option Before It Decides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-31-des-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discrete-Event Simulation Visualization in 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-31-omniverse-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Simulation to 3D Factory: Visualize a Model with NVIDIA Omniverse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-29-kalasim-v14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-29-agentic-simulation-development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic Simulation Development: From Requirements to Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-20-predict-operational-decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predict the Impact of Operational Decisions in Hours, Not Months
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-20-loop-sorter-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Study: From a Loop Sorter to an Entire Warehouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-10-05-simulation-in-semiconductor-manufacturing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What Can You Predict in a Wafer Fab?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-03-04-kalasim-v13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-01-03-kalasim-v12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2024
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2024
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2024-10-15-kalasim-v10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2023
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2023
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-12-19-kalasim-v012/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-08-30-kalasim-v011/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-06-13-kalasim-v010/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-04-14-kalasim-v09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2022
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2022
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2022-11-25-kalasim-at-wsc22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSC22
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2022-09-27-kalasim-v08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/lunar_mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lunar Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2021
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2021
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-11-27-kalasim-v07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-02-13-kalasim-v06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-01-12-kalasim-v05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-01-05-kalasim-v04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/car/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/bank_office/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bank Office
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/movie_theater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Movie Theater
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/car_wash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car Wash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/atm_queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ATM Queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/gas_station/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gas Station
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/bridge_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bridge Game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/machine_parts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Parts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/machine_shop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Shop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/dining_philosophers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dining Philosophers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/office_tower/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Office Tower
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ferryman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ferryman
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/emergency_room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Emergency Room
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/lunar_mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lunar Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/callcenter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/smt_factory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMT Factory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/parcel_sorting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parcel Sorting and Palletizing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/adaptive-capacity-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Capacity Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/loop_sorter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop Sorter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exploration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Exploration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    About
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#process-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Process Definition
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Process Definition">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-extend-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Extend process
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-extend-repeatedprocess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Extend repeatedProcess
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-process-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Process Reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inlining-subprocesses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inlining Subprocesses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#toggling-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Toggling processes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#process-interaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Process Interaction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Process Interaction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hold
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="hold">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#state-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State Contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        activate
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="activate">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#state-contract_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State Contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#misc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Misc
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passivate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        passivate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cancel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cancel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standby" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        standby
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        request
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wait" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        wait
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interrupt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        interrupt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage-of-process-interaction-methods-within-a-function-or-method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage of process interaction methods within a function or method
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#component-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Component Generator
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="component">Component</h1>
+<p>Components are the key elements of a simulation. A component models an entity such as a customer, a machine or a vehicle. Its <a href="#process-definition">process definition</a> describes what the entity does over time, and how it interacts with other simulation entities.</p>
+<p>A component is always in exactly one <a href="#lifecycle">lifecycle</a> state. Without a process definition, it is a passive <code>DATA</code> component. This is useful to model entities without own behavior, such as production material:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">component</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Component</span><span class="p">()</span>
+</code></pre></div>
+<p>A component with a process definition is scheduled for execution when it is created. It becomes <code>DATA</code> once it reaches the end of its process definition, or when it is <a href="#cancel">cancelled</a>. A <code>DATA</code> component can be started again with <a href="#activate"><code>activate()</code></a>.</p>
+<p>Components interact with each other through a well-defined vocabulary of <a href="#process-interaction">process interaction</a> methods.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>By default, components are named automatically using the pattern <code>[Class Name].[Instance Number]</code>. A custom name can be provided with <code>Component(name = "Foo")</code>. If the provided name ends with a dash <code>-</code>, dot <code>.</code> or underscore <code>_</code>, it is <em>auto-indexed</em>. For example, the first <code>Component("Foo-")</code> will be named <code>Foo-1</code>, the second one <code>Foo-2</code>, and so on.</p>
+</div>
+<h2 id="process-definition">Process Definition</h2>
+<p>To give a component behavior, extend <code>Component</code> and provide a <em>process definition</em> which describes its life cycle.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The process definition of a component defines its dynamics and interplay with other simulation entities. Writing down the process definition is the <strong>key</strong> modeling task when using <code>kalasim</code>.</p>
+</div>
+<p>There are 3 supported methods to provide a process definition.</p>
+<h3 id="1-extend-process">1. Extend <code>process</code></h3>
+<p>The most common method is to override <code>process()</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nc">Car</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">wait</span><span class="p">(</span><span class="n">customerArrived</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">request</span><span class="p">(</span><span class="n">driver</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hold</span><span class="p">(</span><span class="m">4.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"driving"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>val car = Car()</code> creates the component and <a href="#activate">activates</a> it, which means that its process is scheduled in the simulation's <a href="../basics/#event-queue">event queue</a> for the current simulation time.</p>
+<p>To start the process later, pass <code>at</code> (a simulation time) or <code>delay</code> (a duration) to <code>Component</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">(</span><span class="n">delay</span><span class="p">:</span><span class="w"> </span><span class="n">Duration?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">(</span><span class="n">delay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">delay</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">4.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"driving"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">car</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Car</span><span class="p">(</span><span class="n">delay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10.</span><span class="n">minutes</span><span class="p">)</span>
+</code></pre></div>
+<p>A process definition must return a <code>Sequence&lt;Component&gt;</code>, which is typically created with <code>sequence { ... }</code>. Each interaction, such as <code>hold()</code> or <code>request()</code>, is a suspension point at which the component hands back control to the simulation engine. There is usually no need to call <a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.sequences/-sequence-scope/yield.html"><code>yield</code></a> directly, because the <a href="#process-interaction">process interaction</a> methods take care of it.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>To create a component without starting its process, use <code>Component(process = Component::none)</code>. The component will then be <code>DATA</code>, even if it overrides <code>process</code> or <code>repeatedProcess</code>. To start it later, the process must be provided explicitly, as in <code>car.activate(process = Car::process)</code>.</p>
+</div>
+<h3 id="2-extend-repeatedprocess">2. Extend <code>repeatedProcess</code></h3>
+<p>Many processes are executed iteratively. This could be modeled with a loop in <a href="#1-extend-process"><code>process</code></a>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nc">Machine</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">while</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">wait</span><span class="p">(</span><span class="n">hasMaterial</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<span class="w">            </span><span class="n">hold</span><span class="p">(</span><span class="m">7.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"drilling"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>This can be expressed more concisely with <code>repeatedProcess</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nc">Machine</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">repeatedProcess</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">wait</span><span class="p">(</span><span class="n">hasMaterial</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">7.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"drilling"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A component can override either <code>process</code> or <code>repeatedProcess</code>, but not both.</p>
+<h3 id="3-process-reference">3. Process Reference</h3>
+<p>A component can also start with another process definition method of its class. To do so, pass a reference to this method via the <code>process</code> parameter of <code>Component</code>. Further process definitions may be started later with <a href="#activate"><code>activate()</code></a>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">////CraneProcess.kts</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.kalasim.*</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">Crane</span><span class="p">(</span>
+<span class="w">    </span><span class="n">process</span><span class="p">:</span><span class="w"> </span><span class="n">GeneratorFunRef?</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crane</span><span class="o">::</span><span class="n">load</span>
+<span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">(</span><span class="n">process</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">process</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">unload</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="o">&lt;</span><span class="n">Component</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// hold, request, wait ...</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">load</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="o">&lt;</span><span class="n">Component</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// hold, request, wait ...</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">createSimulation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">crane1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crane</span><span class="p">()</span><span class="w"> </span><span class="c1">// load will be activated by default</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">crane2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crane</span><span class="p">(</span><span class="n">process</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crane</span><span class="o">::</span><span class="n">load</span><span class="p">)</span><span class="w"> </span><span class="c1">// explicitly start with loading</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">crane3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crane</span><span class="p">(</span><span class="n">process</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crane</span><span class="o">::</span><span class="n">unload</span><span class="p">)</span><span class="w"> </span><span class="c1">// start with unloading instead</span>
+<span class="w">    </span><span class="n">crane3</span><span class="p">.</span><span class="na">activate</span><span class="p">(</span><span class="n">process</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Crane</span><span class="o">::</span><span class="n">load</span><span class="p">)</span><span class="w"> </span><span class="c1">// activate other process</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Here, <code>crane1</code> and <code>crane2</code> are started in the same way.</p>
+<h3 id="inlining-subprocesses">Inlining Subprocesses</h3>
+<p>To run another process definition of the same component as part of the current one, use <a href="https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.sequences/-sequence-scope/yield-all.html"><code>yieldAll(subProcess())</code></a>. The calling process continues once the subprocess has completed:</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nn">org.kalasim.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlin.time.Duration.Companion.minutes</span>
+
+<span class="n">createSimulation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">enableComponentLogger</span><span class="p">()</span>
+
+<span class="w">    </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hold</span><span class="p">(</span><span class="m">1.</span><span class="n">minute</span><span class="p">)</span>
+<span class="w">            </span><span class="c1">// to consume the sub-process we use yieldAll</span>
+<span class="w">            </span><span class="n">yieldAll</span><span class="p">(</span><span class="n">subProcess</span><span class="p">())</span>
+<span class="w">            </span><span class="c1">// it will continue here after the sub-process has been consumed</span>
+<span class="w">            </span><span class="n">hold</span><span class="p">(</span><span class="m">2.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="kd">fun</span><span class="w"> </span><span class="nf">subProcess</span><span class="p">():</span><span class="w"> </span><span class="n">Sequence</span><span class="o">&lt;</span><span class="n">Component</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hold</span><span class="p">(</span><span class="m">3.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">run</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>For smaller building blocks, see <a href="#usage-of-process-interaction-methods-within-a-function-or-method">how to extract interactions into a function</a>.</p>
+<h3 id="toggling-processes">Toggling processes</h3>
+<p>The process definition of a component can be replaced at runtime using <a href="#activate"><code>activate()</code></a>. In contrast to inlining, the previous process is abandoned. This can be done</p>
+<ol>
+<li>from within the component's own process definition,</li>
+<li>from within the process definition of another component, or</li>
+<li>outside of any process definition.</li>
+</ol>
+<p>The following example illustrates all three, as well as <a href="#inlining-subprocesses">process inlining</a>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">////Restaurant.kts</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.kalasim.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlin.time.Duration.Companion.hours</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlin.time.Duration.Companion.minutes</span>
+
+<span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Recipe</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">toString</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">Customer</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">restaurant</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="k">get</span><span class="o">&lt;</span><span class="n">Restaurant</span><span class="o">&gt;</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="o">&lt;</span><span class="n">Component</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">3.</span><span class="n">hours</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">15.</span><span class="n">minutes</span><span class="p">)</span><span class="w"> </span><span class="c1">// arrive somewhen</span>
+
+<span class="w">        </span><span class="n">restaurant</span><span class="p">.</span><span class="na">activate</span><span class="p">(</span><span class="n">process</span><span class="o">=</span><span class="n">Restaurant</span><span class="o">::</span><span class="n">cookSomething</span><span class="p">,</span><span class="w"> </span><span class="n">Recipe</span><span class="p">(</span><span class="s">"pasta"</span><span class="p">))</span>
+
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">30.</span><span class="n">minutes</span><span class="p">,</span><span class="s">"drink something while waiting for food"</span><span class="p">)</span>
+
+<span class="w">        </span><span class="c1">// wait for the food preparation to complete</span>
+<span class="w">        </span><span class="n">join</span><span class="p">(</span><span class="n">restaurant</span><span class="p">)</span>
+
+<span class="w">        </span><span class="c1">//order something else</span>
+<span class="w">        </span><span class="n">restaurant</span><span class="p">.</span><span class="na">activate</span><span class="p">(</span><span class="n">process</span><span class="o">=</span><span class="n">Restaurant</span><span class="o">::</span><span class="n">specialOffer</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">Restaurant</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">():</span><span class="w"> </span><span class="n">Sequence</span><span class="o">&lt;</span><span class="n">Component</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">2.</span><span class="n">hours</span><span class="p">,</span><span class="w"> </span><span class="s">"opening restaurant"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cookSomething</span><span class="p">(</span><span class="n">recipe</span><span class="p">:</span><span class="w"> </span><span class="n">Recipe</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">10.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"preparing </span><span class="si">$</span><span class="n">recipe</span><span class="s">"</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">log</span><span class="p">(</span><span class="s">"dinner's ready! I am serving </span><span class="si">$</span><span class="n">recipe</span><span class="s"> today"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">specialOffer</span><span class="p">():</span><span class="w"> </span><span class="n">Sequence</span><span class="o">&lt;</span><span class="n">Component</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">5.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"selecting dish of the day"</span><span class="p">)</span>
+
+<span class="w">        </span><span class="c1">// We can activate another process from within a process definition</span>
+<span class="w">        </span><span class="c1">// Provide a recipe, set the `spicy` flag and delay activation by 5 minutes</span>
+<span class="w">        </span><span class="n">activate</span><span class="p">(</span><span class="o">::</span><span class="n">cookSomethingSpecial</span><span class="p">,</span><span class="w"> </span><span class="n">Recipe</span><span class="p">(</span><span class="s">"cake"</span><span class="p">),</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">delay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">cookSomethingSpecial</span><span class="p">(</span><span class="n">recipe</span><span class="p">:</span><span class="w"> </span><span class="n">Recipe</span><span class="p">,</span><span class="w"> </span><span class="n">spicy</span><span class="p">:</span><span class="w"> </span><span class="kt">Boolean</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">20.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"preparing </span><span class="si">$</span><span class="n">recipe</span><span class="s"> ..."</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">yieldAll</span><span class="p">(</span><span class="n">prepareDesert</span><span class="p">())</span><span class="w"> </span><span class="c1">// inline sub-process</span>
+
+<span class="w">        </span><span class="n">log</span><span class="p">(</span><span class="s">"special dinner's ready!"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">log</span><span class="p">(</span><span class="s">"serving </span><span class="si">${</span><span class="k">if</span><span class="p">(</span><span class="n">spicy</span><span class="p">)</span><span class="w"> </span><span class="s">"</span><span class="n">spicy</span><span class="s">"</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s">""</span><span class="si">}</span><span class="s"> </span><span class="si">$</span><span class="n">recipe</span><span class="s"> and some desert"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// another small process without any arguments</span>
+<span class="w">    </span><span class="kd">fun</span><span class="w"> </span><span class="nf">prepareDesert</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">15.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"making a pie"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">createSimulation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">enableComponentLogger</span><span class="p">()</span>
+
+<span class="w">    </span><span class="c1">// instantiate the simulation components</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">restaurant</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dependency</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Restaurant</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// create customer</span>
+<span class="w">    </span><span class="n">Customer</span><span class="p">()</span>
+
+<span class="w">    </span><span class="c1">// run the model</span>
+<span class="w">    </span><span class="n">run</span><span class="p">()</span>
+
+<span class="w">    </span><span class="c1">// activate process with arguments from outside a process definition</span>
+<span class="w">    </span><span class="n">restaurant</span><span class="p">.</span><span class="na">activate</span><span class="p">(</span>
+<span class="w">        </span><span class="n">process</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Restaurant</span><span class="o">::</span><span class="n">cookSomething</span><span class="p">,</span>
+<span class="w">        </span><span class="n">processArgument</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Recipe</span><span class="p">(</span><span class="s">"lasagne"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// and run again</span>
+<span class="w">    </span><span class="n">run</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Note that process arguments are provided in a type-safe manner.</p>
+<h2 id="lifecycle">Lifecycle</h2>
+<p>A component is always in one of the following states, modeled by <code>org.kalasim.ComponentState</code>:</p>
+<ul>
+<li><code>CURRENT</code> - The component's process is currently being executed</li>
+<li><code>SCHEDULED</code> - The component is <a href="../basics/#event-queue">scheduled</a> for future execution</li>
+<li><code>PASSIVE</code> - The component is idle, and will remain so until another entity interacts with it</li>
+<li><code>REQUESTING</code> - The component is waiting for a <a href="../resource/">resource</a> requirement to be met</li>
+<li><code>WAITING</code> - The component is <a href="#wait">waiting</a> for a <a href="../state/">state</a> predicate to be met</li>
+<li><code>STANDBY</code> - The component was put on <a href="#standby">standby</a></li>
+<li><code>INTERRUPTED</code> - The component was <a href="#interrupt">interrupted</a></li>
+<li><code>DATA</code> - The component has no process, or its process has ended or was cancelled</li>
+</ul>
+<p>The following diagram shows how a component typically moves between these states while executing its process definition. For all possible transitions, including timeouts, <code>standby</code>, <code>cancel</code> and <code>interrupt</code>, see <a href="#process-interaction">process interaction</a>.</p>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; SCHEDULED: created with process
+    SCHEDULED --&gt; CURRENT: scheduled time reached
+    CURRENT --&gt; SCHEDULED: hold
+    CURRENT --&gt; PASSIVE: passivate
+    PASSIVE --&gt; SCHEDULED: activate
+    CURRENT --&gt; REQUESTING: request
+    REQUESTING --&gt; SCHEDULED: request honored
+    CURRENT --&gt; WAITING: wait
+    WAITING --&gt; CURRENT: condition met
+    CURRENT --&gt; DATA: process end</code></pre>
+<p>The current state is available as <code>component.componentState</code>. Its history is tracked with a <a href="../monitors/#level-monitors">level monitor</a> named <code>component.stateTimeline</code>, unless disabled in the <a href="../advanced/#continuous-simulation">tracking configuration</a>.</p>
+<p>The timeline can be used to check how long a component has been in a particular state, or to look up its state at a given time:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">passiveDuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">component</span><span class="p">.</span><span class="na">stateTimeline</span><span class="p">.</span><span class="na">total</span><span class="p">(</span><span class="n">ComponentState</span><span class="p">.</span><span class="na">PASSIVE</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">stateBefore</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">component</span><span class="p">.</span><span class="na">stateTimeline</span><span class="o">[</span><span class="n">now</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">5.</span><span class="n">minutes</span><span class="o">]</span>
+</code></pre></div>
+<p>It is also possible to print a histogram of the time spent in each state:</p>
+<div class="highlight"><pre><span></span><code><span class="n">component</span><span class="p">.</span><span class="na">stateTimeline</span><span class="p">.</span><span class="na">printHistogram</span><span class="p">()</span>
+</code></pre></div>
+<p>Accumulated durations are provided by <code>summed()</code>. After converting them to numbers, they can be printed to the console, or displayed with the selected <a href="../visualization/">graphics backend</a>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">minutesInState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">component</span><span class="p">.</span><span class="na">stateTimeline</span><span class="p">.</span><span class="na">summed</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">mapValues</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">value</span><span class="p">.</span><span class="na">toDouble</span><span class="p">(</span><span class="n">DurationUnit</span><span class="p">.</span><span class="na">MINUTES</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">minutesInState</span><span class="p">.</span><span class="na">printConsole</span><span class="p">()</span>
+<span class="n">minutesInState</span><span class="p">.</span><span class="na">display</span><span class="p">()</span>
+</code></pre></div>
+<p><img alt="" src="../component_state_summed.png" /></p>
+<h2 id="process-interaction">Process Interaction</h2>
+<p>The table below shows which interactions and events move a component from one state (rows) to another (columns):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">from/to</th>
+<th style="text-align: center;">data</th>
+<th style="text-align: center;">current</th>
+<th style="text-align: center;">scheduled</th>
+<th style="text-align: center;">passive</th>
+<th style="text-align: center;">requesting</th>
+<th style="text-align: center;">waiting</th>
+<th style="text-align: center;">standby</th>
+<th style="text-align: center;">interrupted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>data</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">activate</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>current</strong></td>
+<td style="text-align: center;">process end<br>cancel</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">hold<br>activate<sup>1</sup></td>
+<td style="text-align: center;">passivate</td>
+<td style="text-align: center;">request</td>
+<td style="text-align: center;">wait</td>
+<td style="text-align: center;">standby</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>scheduled</strong></td>
+<td style="text-align: center;">cancel</td>
+<td style="text-align: center;">scheduled time reached</td>
+<td style="text-align: center;">hold<br>activate</td>
+<td style="text-align: center;">passivate</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">interrupt</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>passive</strong></td>
+<td style="text-align: center;">cancel</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">hold<br>activate</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">interrupt</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>requesting</strong></td>
+<td style="text-align: center;">cancel</td>
+<td style="text-align: center;">timeout</td>
+<td style="text-align: center;">request honored<br>hold<br>activate</td>
+<td style="text-align: center;">passivate</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">interrupt</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>waiting</strong></td>
+<td style="text-align: center;">cancel</td>
+<td style="text-align: center;">condition met<br>timeout</td>
+<td style="text-align: center;">hold<br>activate</td>
+<td style="text-align: center;">passivate</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">interrupt</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>standby</strong></td>
+<td style="text-align: center;">cancel</td>
+<td style="text-align: center;">next event</td>
+<td style="text-align: center;">hold<br>activate</td>
+<td style="text-align: center;">passivate</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">interrupt</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>interrupted</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">activate<br>resume<sup>2</sup></td>
+<td style="text-align: center;">resume<sup>2</sup></td>
+<td style="text-align: center;">resume<sup>2</sup></td>
+<td style="text-align: center;">resume<sup>2</sup></td>
+<td style="text-align: center;">resume<sup>2</sup></td>
+<td style="text-align: center;">interrupt<sup>3</sup></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Requires a <code>process</code> argument</li>
+<li>Restores the state at the time of the interrupt</li>
+<li>Increases the interrupt level</li>
+</ol>
+<p>When called for the <code>CURRENT</code> component within its process definition, <code>hold</code>, <code>activate</code>, <code>passivate</code>, <code>cancel</code>, <code>standby</code>, <code>request</code> and <code>wait</code> suspend its execution.</p>
+<p>Some interactions can also be applied to other components, for example <code>machine.hold(5.minutes)</code>, <code>machine.activate()</code>, <code>machine.passivate()</code>, <code>machine.cancel()</code> or <code>machine.interrupt()</code>. In contrast, <code>standby</code>, <code>request</code> and <code>wait</code> can only be called by a component for itself. Calling them on behalf of another component, for example using <code>with(machine) { standby() }</code>, will fail with an error.</p>
+<p>If a component is <code>REQUESTING</code> or <code>WAITING</code>, then <code>hold()</code>, <code>activate()</code>, <code>passivate()</code> and <code>cancel()</code> terminate the pending request or wait, and set the component's <code>failed</code> property to <code>true</code>.</p>
+<p>Several interactions support a <code>priority</code>, which determines the <a href="../basics/#execution-order">execution order</a> of events scheduled for the same time. Higher priorities are executed first. Predefined values are <code>LOWEST</code>, <code>LOW</code>, <code>NORMAL</code> (default), <code>IMPORTANT</code> and <code>CRITICAL</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Several methods also accept an <code>urgent</code> flag. It currently has no effect on the execution order. Use <code>priority</code> instead.</p>
+</div>
+<h3 id="hold">hold</h3>
+<p><code>hold()</code> suspends a component for a given duration of simulation time. The component becomes <code>SCHEDULED</code>, and its process continues once the time has elapsed. This makes it the principal method to model activities that take time:</p>
+<div class="highlight"><pre><span></span><code><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">Component</span><span class="p">(</span><span class="s">"Something"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">10.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"some action"</span><span class="p">)</span>
+<span class="w">        </span><span class="c1">// ^^ This is telling kalasim to suspend execution of this process</span>
+<span class="w">        </span><span class="c1">// for 10 simulation minutes</span>
+
+<span class="w">        </span><span class="c1">// ... 10 minutes later ...</span>
+<span class="w">        </span><span class="c1">// After these 10 minutes, it will continue execution of the process</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">1.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"some other action"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Supported parameters are</p>
+<ul>
+<li><code>duration</code> - The duration for which the component should be held.</li>
+<li><code>until</code> - The simulation time until which the component should be held.</li>
+<li><code>description</code> - An optional description of the hold operation.</li>
+<li><code>priority</code> - The <a href="#process-interaction">priority</a> of the scheduled event. Defaults to <code>NORMAL</code>.</li>
+</ul>
+<p>Either <code>duration</code> or <code>until</code> must be specified, but not both.</p>
+<h4 id="state-contract">State Contract</h4>
+<p>The <a href="#lifecycle">state</a> contract when calling <code>hold()</code> is as follows</p>
+<ul>
+<li>If the component is <code>CURRENT</code>, it suspends execution and becomes <code>SCHEDULED</code> for the specified time.</li>
+<li>If the component is <code>PASSIVE</code> or <code>STANDBY</code>, it becomes <code>SCHEDULED</code> for the specified time.</li>
+<li>If the component is <code>SCHEDULED</code>, it is rescheduled for the specified time.</li>
+<li>If the component is <code>REQUESTING</code> or <code>WAITING</code>, the request or wait is terminated, <code>failed</code> is set, and the component becomes <code>SCHEDULED</code>.</li>
+<li>If the component is <code>INTERRUPTED</code> or <code>DATA</code>, an error is thrown. An interrupted component needs to be <a href="#interrupt">resumed</a> first.</li>
+</ul>
+<p>To reschedule another component, it is recommended to use the more versatile <a href="#activate"><code>activate()</code></a>.</p>
+<h3 id="activate">activate</h3>
+<p><code>activate()</code> schedules a component for execution. If no time is specified, it is scheduled for the current simulation time.</p>
+<ul>
+<li>With a <code>process</code> argument, this process is <em>started</em>, or <em>restarted</em> if it is already active.</li>
+<li>Without a <code>process</code> argument, the current process <em>continues</em> where it was suspended. If the component is <code>DATA</code>, its most recent process is started again from the beginning, using the same arguments as before.</li>
+</ul>
+<p>The following example assumes that <code>Car</code> passes its <code>process</code> parameter on to <code>Component</code>, as shown <a href="#3-process-reference">above</a>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">Car</span><span class="p">()</span><span class="w">                           </span><span class="c1">// start the default process</span>
+<span class="n">Car</span><span class="p">(</span><span class="n">process</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Component</span><span class="o">::</span><span class="n">none</span><span class="p">)</span><span class="w">  </span><span class="c1">// no process, which makes the car DATA</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">car</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Car</span><span class="p">(</span><span class="n">process</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Car</span><span class="o">::</span><span class="n">driving</span><span class="p">)</span><span class="w"> </span><span class="c1">// start car in driving mode</span>
+
+<span class="c1">// stop driving (if still ongoing) and start the refilling process</span>
+<span class="n">car</span><span class="p">.</span><span class="na">activate</span><span class="p">(</span><span class="n">process</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Car</span><span class="o">::</span><span class="n">refilling</span><span class="p">)</span>
+
+<span class="c1">// continue the current process, or start it again if it has ended</span>
+<span class="n">car</span><span class="p">.</span><span class="na">activate</span><span class="p">()</span>
+</code></pre></div>
+<p>It is also possible to activate a component at a certain time or with a delay:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ship1</span><span class="p">.</span><span class="na">activate</span><span class="p">(</span><span class="n">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">2.</span><span class="n">hours</span><span class="p">)</span>
+<span class="n">ship2</span><span class="p">.</span><span class="na">activate</span><span class="p">(</span><span class="n">delay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">50.</span><span class="n">minutes</span><span class="p">)</span>
+</code></pre></div>
+<h4 id="parameters">Parameters</h4>
+<p>Supported parameters are</p>
+<ul>
+<li><code>process</code> - The process definition to be started.</li>
+<li><code>processArgument</code> - The argument to be passed to the process. A second argument may follow for process definitions with two parameters.</li>
+<li><code>at</code> - The simulation time at which the component is scheduled. Defaults to the current time.</li>
+<li><code>delay</code> - A delay which is added to <code>at</code>. Defaults to <code>Duration.ZERO</code>.</li>
+<li><code>priority</code> - The <a href="#process-interaction">priority</a> of the scheduled event. Defaults to <code>NORMAL</code>.</li>
+<li><code>keepRequest</code>, <code>keepWait</code> - If <code>true</code>, a pending request or wait is not terminated right away, but remains pending until the activated process starts. If it is still unmet at that time, it is terminated and <code>failed</code> is set. Both default to <code>false</code>, and are only considered if a <code>process</code> is provided.</li>
+</ul>
+<h4 id="state-contract_1">State Contract</h4>
+<p>The <a href="#lifecycle">state</a> contract when calling <code>activate()</code> is as follows</p>
+<ul>
+<li>If the component is <code>CURRENT</code>, a <code>process</code> must be provided. The current process is abandoned, and the new one is scheduled for the specified time.</li>
+<li>If the component is <code>DATA</code>, the provided <code>process</code> is scheduled, or its most recent process if none is provided. If the component never had a process, the simulation will fail with an error when trying to execute it.</li>
+<li>If the component is <code>PASSIVE</code>, <code>SCHEDULED</code> or <code>STANDBY</code>, it becomes <code>SCHEDULED</code> for the specified time.</li>
+<li>If the component is <code>REQUESTING</code> or <code>WAITING</code>, the request or wait is terminated, <code>failed</code> is set, and the component becomes <code>SCHEDULED</code>. See <code>keepRequest</code> and <code>keepWait</code> for exceptions.</li>
+<li>If the component is <code>INTERRUPTED</code>, it becomes <code>SCHEDULED</code> for the specified time without having to be resumed.</li>
+</ul>
+<h4 id="misc">Misc</h4>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>It is not possible to <code>activate()</code> the <code>CURRENT</code> component without providing a <code>process</code> argument. <code>kalasim</code> will throw an error in this situation, to prevent the user from unintentionally rescheduling the current component. To continue the current process at a later time, use <a href="#hold"><code>hold()</code></a> instead.</p>
+</div>
+<p>To restart the current process from within, provide it explicitly:</p>
+<div class="highlight"><pre><span></span><code><span class="n">activate</span><span class="p">(</span><span class="n">process</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Car</span><span class="o">::</span><span class="n">process</span><span class="p">)</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It is possible to use <code>activate()</code> outside of a process definition, e.g. to <a href="#toggling-processes">toggle processes</a> after some time</p>
+<div class="highlight"><pre><span></span><code><span class="n">sim</span><span class="p">.</span><span class="na">run</span><span class="p">(</span><span class="m">10.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="n">car</span><span class="p">.</span><span class="na">activate</span><span class="p">(</span><span class="n">process</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Car</span><span class="o">::</span><span class="n">repair</span><span class="p">)</span>
+<span class="n">sim</span><span class="p">.</span><span class="na">run</span><span class="p">(</span><span class="m">10.</span><span class="n">minutes</span><span class="p">)</span>
+</code></pre></div>
+<p>However, in most situations this is better modeled within a <a href="#process-definition">process definition</a>.</p>
+</div>
+<h3 id="passivate">passivate</h3>
+<p><code>passivate()</code> makes a component <code>PASSIVE</code>. It will remain idle until it is reactivated, typically by another component calling <a href="#activate"><code>activate()</code></a>.</p>
+<ul>
+<li>If the component is <code>CURRENT</code>, it suspends execution and becomes <code>PASSIVE</code>.</li>
+<li>If the component is <code>SCHEDULED</code> or <code>STANDBY</code>, it becomes <code>PASSIVE</code>.</li>
+<li>If the component is <code>REQUESTING</code> or <code>WAITING</code>, the request or wait is terminated, <code>failed</code> is set, and the component becomes <code>PASSIVE</code>.</li>
+<li>If the component is already <code>PASSIVE</code>, <code>INTERRUPTED</code> or <code>DATA</code>, an error is thrown. Use <code>isPassive</code> to check beforehand if needed.</li>
+</ul>
+<h3 id="cancel">cancel</h3>
+<p><code>cancel()</code> ends the process of a component, which becomes <code>DATA</code>.</p>
+<ul>
+<li>If the component is <code>CURRENT</code>, its execution ends at this point. Subsequent statements of the process definition are not executed.</li>
+<li>If the component is <code>PASSIVE</code>, <code>SCHEDULED</code> or <code>STANDBY</code>, it becomes <code>DATA</code>.</li>
+<li>If the component is <code>REQUESTING</code> or <code>WAITING</code>, the request or wait is terminated, <code>failed</code> is set, and the component becomes <code>DATA</code>.</li>
+<li>If the component is <code>INTERRUPTED</code> or <code>DATA</code>, an error is thrown. An interrupted component needs to be <a href="#interrupt">resumed</a> first.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>When a process definition ends regularly, all resources still claimed by the component are released. This is not the case with <code>cancel()</code>. Make sure to <a href="../resource/#unscoped-usage">release</a> claimed resources before cancelling a component.</p>
+</div>
+<p>Examples</p>
+<ul>
+<li><a href="../examples/bank_office/#bank-office-with-balking-and-reneging">Bank Office with Reneging</a></li>
+</ul>
+<h3 id="standby">standby</h3>
+<p><code>standby()</code> suspends the current component until the next simulation event has been processed. It is typically used in a loop to re-evaluate a condition after each event:</p>
+<div class="highlight"><pre><span></span><code><span class="k">while</span><span class="p">(</span><span class="n">waitingLine</span><span class="p">.</span><span class="na">isEmpty</span><span class="p">())</span><span class="w"> </span><span class="n">standby</span><span class="p">()</span>
+</code></pre></div>
+<p>Since the component is executed again after each event, this may slow down larger simulations. If possible, prefer <a href="#wait"><code>wait()</code></a>, or <a href="#passivate"><code>passivate()</code></a> along with <a href="#activate"><code>activate()</code></a>.</p>
+<p>Examples</p>
+<ul>
+<li><a href="../examples/bank_office/#bank-office-with-standby">Bank Office with Standby</a></li>
+</ul>
+<h3 id="request">request</h3>
+<p><code>request()</code> claims a quantity from one or multiple <a href="../resource/">resources</a>. If the request can not be honored immediately, the component remains <code>REQUESTING</code> until it is.</p>
+<div class="highlight"><pre><span></span><code><span class="n">request</span><span class="p">(</span><span class="n">clerk</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="m">5.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"service"</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// the clerk is released automatically</span>
+</code></pre></div>
+<p>If multiple resources are requested, all requests need to be honored by default. To continue as soon as any of them is honored, set <code>oneOf = true</code>. See <a href="../resource/">resources</a> for quantities, priorities, honor policies and the use of <code>request</code> without a block.</p>
+<p>By default, there is no limit on the time to wait for a resource. To limit it, use either <code>failAt</code> (a simulation time) or <code>failDelay</code> (a duration). If the request is not honored in time, it is terminated, the component continues its process, and <code>failed</code> is set. This is also known as <em>reneging</em>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">request</span><span class="p">(</span><span class="n">clerk</span><span class="p">,</span><span class="w"> </span><span class="n">failDelay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">50.</span><span class="n">minutes</span><span class="p">)</span>
+
+<span class="k">if</span><span class="p">(</span><span class="n">failed</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">log</span><span class="p">(</span><span class="s">"reneged"</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="m">30.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"service"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">release</span><span class="p">(</span><span class="n">clerk</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>If a block is provided along with <code>failAt</code> or <code>failDelay</code>, it is executed even if the request has timed out. Either check <code>failed</code> inside the block, or use <code>request</code> without a block as shown above. Do not combine a block with both a timeout and <code>oneOf = true</code>, because the process will end prematurely if the request times out.</p>
+</div>
+<p>A pending request can also be terminated by another component using <a href="#activate"><code>activate()</code></a>, <a href="#hold"><code>hold()</code></a>, <a href="#passivate"><code>passivate()</code></a> or <a href="#cancel"><code>cancel()</code></a>. In all these cases <code>failed</code> is set as well. The flag is reset by the next <code>request()</code>.</p>
+<p>For different ways to model reneging, see the bank office examples <code>Bank3ClerksReneging</code>, <code>Bank3ClerksRenegingResources</code> and <code>Bank3ClerksRenegingState</code>.</p>
+<h3 id="wait">wait</h3>
+<p><code>wait()</code> suspends the current component until a <a href="../state/">state</a> meets a given condition. If the condition is not met already, the component becomes <code>WAITING</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// wait for a specific value</span>
+<span class="n">wait</span><span class="p">(</span><span class="n">engineOn</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+
+<span class="c1">// wait for a predicate</span>
+<span class="n">wait</span><span class="p">(</span><span class="n">temperature</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// wait for multiple states</span>
+<span class="n">wait</span><span class="p">(</span><span class="n">engineOn</span><span class="w"> </span><span class="n">turns</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">doorOpen</span><span class="w"> </span><span class="n">turns</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span>
+</code></pre></div>
+<p>Supported parameters are</p>
+<ul>
+<li><code>state</code> - A state variable</li>
+<li><code>waitFor</code> - The state value to wait for. Alternatively, a <code>predicate</code> can be provided.</li>
+<li><code>description</code> - The description of the wait request.</li>
+<li><code>triggerPriority</code> - The queue priority to be used along with a <a href="../state/#state-change-triggers">state change trigger</a></li>
+<li><code>failAt</code> - The simulation time at which the wait is terminated if the condition was not met. By default, it will not time out.</li>
+<li><code>failDelay</code> - As <code>failAt</code>, but expressed as a duration relative to the current time. Only one of both can be specified.</li>
+<li><code>failPriority</code> - The <a href="#process-interaction">priority</a> of the timeout event.</li>
+<li><code>all</code> - When waiting for multiple states, defines if all conditions (<code>true</code>, default) or any of them (<code>false</code>) must be met.</li>
+</ul>
+<p>If the condition was not met in time, the component continues its process and <code>failed</code> is set. The flag is also set if the wait is terminated by another component using <a href="#activate"><code>activate()</code></a>, <a href="#hold"><code>hold()</code></a>, <a href="#passivate"><code>passivate()</code></a> or <a href="#cancel"><code>cancel()</code></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A successful <code>wait()</code> does not reset <code>failed</code>. If an earlier request or wait of the same component has failed, the flag may still be <code>true</code> afterwards.</p>
+</div>
+<p>To wait for the completion of other components, use <code>join(component)</code>. It suspends the current component until all provided components are <code>DATA</code>.</p>
+<p>Examples</p>
+<ul>
+<li><a href="../examples/gas_station/">Gas Station</a></li>
+</ul>
+<h3 id="interrupt">interrupt</h3>
+<p><code>interrupt()</code> temporarily suspends another component, for example to model the breakdown of a machine. The component becomes <code>INTERRUPTED</code> until <code>resume()</code> is called:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nc">Mechanic</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">machine</span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">machine</span><span class="p">.</span><span class="na">interrupt</span><span class="p">()</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">2.</span><span class="n">hours</span><span class="p">,</span><span class="w"> </span><span class="s">"repair"</span><span class="p">)</span>
+<span class="w">        </span><span class="n">machine</span><span class="p">.</span><span class="na">resume</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>When resumed, the component returns to its previous state:</p>
+<ul>
+<li>If it was <code>SCHEDULED</code>, it continues with the remaining time.</li>
+<li>If it was <code>REQUESTING</code> or <code>WAITING</code>, it continues to do so with the remaining time until its timeout (if any). Requests and waits are not honored while being interrupted, but are re-evaluated when resuming.</li>
+<li>If it was <code>PASSIVE</code> or <code>STANDBY</code>, it returns to this state.</li>
+</ul>
+<p>A component can be interrupted multiple times. Each call increases its interrupt level, and the component resumes only after the same number of <code>resume()</code> calls. To resume regardless of the level, use <code>resume(all = true)</code>.</p>
+<p><code>CURRENT</code> and <code>DATA</code> components can not be interrupted. <code>resume()</code> can only be called for <code>INTERRUPTED</code> components.</p>
+<p>Examples</p>
+<ul>
+<li><a href="../examples/machine_parts/">Machine Parts</a></li>
+<li><a href="../examples/machine_shop/">Machine Shop</a></li>
+</ul>
+<h2 id="usage-of-process-interaction-methods-within-a-function-or-method">Usage of process interaction methods within a function or method</h2>
+<p>To reuse a series of interactions, or to structure a longer process definition, interactions can be extracted into a separate method. Since they suspend execution, they can not be called from a regular method. Instead, define a <code>suspend</code> extension function on <code>SequenceScope&lt;Component&gt;</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nc">Machine</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">setup</span><span class="p">()</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">7.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"drilling"</span><span class="p">)</span>
+
+<span class="w">        </span><span class="n">setup</span><span class="p">()</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">5.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"milling"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">suspend</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">SequenceScope</span><span class="o">&lt;</span><span class="n">Component</span><span class="o">&gt;</span><span class="p">.</span><span class="na">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">3.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"setup"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>All process interactions, including <code>passivate</code>, <code>request</code> and <code>wait</code>, can be used that way.</p>
+<h2 id="component-generator">Component Generator</h2>
+<p>The creation of components is a key function of most simulations. A <code>ComponentGenerator</code> creates components according to a given inter-arrival time (or distribution):</p>
+<div class="highlight"><pre><span></span><code><span class="n">ComponentGenerator</span><span class="p">(</span><span class="n">iat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exponential</span><span class="p">(</span><span class="m">5.</span><span class="n">minutes</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Customer</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The following arguments are required</p>
+<ul>
+<li><code>iat</code> - The inter-arrival time between two generated components. Either a fixed duration or a <a href="../basics/#duration-distributions">duration distribution</a>.</li>
+<li><code>builder</code> - A function of type <code>Environment.(counter: Int) -&gt; T</code> which creates the objects. The <code>counter</code> starts at 0, and can be used to name the objects accordingly.</li>
+</ul>
+<p>There are also additional arguments to support more advanced use-cases:</p>
+<ul>
+<li><code>startAt</code> - Time at which the generator starts its operation. If omitted, <code>now</code> is used.</li>
+<li><code>forceStart</code> - If <code>false</code> (default), the first component is generated one inter-arrival time after the start. If <code>true</code>, it is generated at the start.</li>
+<li><code>until</code> - Time up to which (inclusive) components are generated. If omitted, there is no end.</li>
+<li><code>total</code> - Maximum number of components to be generated. If omitted, there is no limit.</li>
+<li><code>name</code> - Name of the generator. The same <a href="#component">auto-indexing</a> rules apply as for other components.</li>
+<li><code>priority</code> - The <a href="#process-interaction">priority</a> with which the start of the generator is scheduled.</li>
+<li><code>keepHistory</code> - If <code>true</code>, references to all generated objects are stored, and can be accessed with <code>history</code>. Defaults to <code>false</code>.</li>
+<li><code>envProvider</code> - Provides the simulation environment to be used by the generator.</li>
+</ul>
+<p>The generated objects are not required to extend <code>org.kalasim.Component</code>, but can be of arbitrary type.</p>
+<p>Usage:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">////ComponentGeneratorExamples.kts</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.kalasim.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlin.time.Duration.Companion.days</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlin.time.Duration.Companion.hours</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlin.time.Duration.Companion.minutes</span>
+
+
+<span class="n">createSimulation</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// example 1</span>
+<span class="w">    </span><span class="c1">// we can schedule with a probabilist inter-arrival distribution</span>
+<span class="w">    </span><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">Customer</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">ComponentGenerator</span><span class="p">(</span><span class="n">uniform</span><span class="p">(</span><span class="m">5.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="m">2.</span><span class="n">hours</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">customerNo</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">Customer</span><span class="p">(</span><span class="n">customerNo</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// we can also schedule with a fixed rate</span>
+<span class="w">    </span><span class="c1">// here we create 3 strings with fixed inter-arrival duration</span>
+<span class="w">    </span><span class="n">ComponentGenerator</span><span class="p">(</span><span class="m">3.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// example 2</span>
+<span class="w">    </span><span class="c1">// we define a component with simplistic process definition</span>
+<span class="w">    </span><span class="kd">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hold</span><span class="p">(</span><span class="m">3.</span><span class="n">hours</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"driving"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">ComponentGenerator</span><span class="p">(</span><span class="n">exponential</span><span class="p">(</span><span class="m">3.</span><span class="n">minutes</span><span class="p">),</span><span class="w"> </span><span class="n">until</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">3.</span><span class="n">days</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Car</span><span class="p">()</span><span class="w"> </span><span class="c1">// when creating a component it will be automatically scheduled next</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// example 3 no-longer recommend:</span>
+<span class="w">    </span><span class="c1">// inter-arrival distribution without duration unit</span>
+<span class="w">    </span><span class="n">ComponentGenerator</span><span class="p">(</span><span class="n">uniform</span><span class="p">(</span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">).</span><span class="na">minutes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Customer</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>More examples</p>
+<ul>
+<li><a href="../examples/car_wash/">Car Wash</a></li>
+<li><a href="../examples/gas_station/">Gas Station</a></li>
+<li><a href="../examples/atm_queue/">ATM Queue</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2027 Holger Brandl
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/holgerbrandl" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/holgerbrandl" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://linkedin.com/in/holgerbrandl/" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.expand", "navigation.instant", "navigation.tabs"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mermaid-arrowheads.js"></script>
+      
+    
+  </body>
+</html>

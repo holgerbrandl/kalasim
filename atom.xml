@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<feed xmlns="http://www.w3.org/2005/Atom">
+
+    <title>The Kalasim Blog</title>
+    <subtitle>Simulation</subtitle>
+    <link href="https://kalasim.org/" rel="self" />
+    <link href="https://kalasim.org/" />
+    <id>urn:uuid:5c32a224-9258-48d2-90d1-3fef0d8345ab</id>
+    <updated>2026-12-31T18:00:00Z</updated>
+
+
+    <entry>
+        <title>Let Your Simulation Try Every Option Before It Decides</title>
+        <link href="https://kalasim.org/articles/2026-12-31-simulation-snapshots/"/>
+        <id>urn:uuid:3f5b0c52-7d0e-4c0b-9a55-2f1d6f0a8e17</id>
+        <updated>2026-12-31T18:00:00Z</updated>
+        <summary>Better decisions inside your model, without inventing yet another rule</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Why a simulation should look ahead before it makes a decision, what you gain from it, and how little it takes.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl and Claude (AI)</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>Discrete-Event Simulation Visualization in 2026</title>
+        <link href="https://kalasim.org/articles/2026-12-31-des-visualization/"/>
+        <id>urn:uuid:8d0f6c1e-5b57-4a53-9b0e-6f1c2f7a93d4</id>
+        <updated>2026-12-31T15:00:00Z</updated>
+        <summary>From plots to browser replays and 3D factories</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Which approaches exist, what each is good for, and how to use them with kalasim.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>From Simulation to 3D Factory: Visualize a Model with NVIDIA Omniverse</title>
+        <link href="https://kalasim.org/articles/2026-12-31-omniverse-visualization/"/>
+        <id>urn:uuid:50a99d6a-b3b3-4bb6-bd31-f791d4835699</id>
+        <updated>2026-12-31T12:00:00Z</updated>
+        <summary>A workflow that turns a simulation run into an animated 3D scene</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Simulate with kalasim, export what happened, and generate the 3D scene from it.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v1.4: Explore Before You Decide</title>
+        <link href="https://kalasim.org/articles/2026-12-29-kalasim-v14/"/>
+        <id>urn:uuid:4f681758-8d14-44f1-b5b6-ae2f4a7addc6</id>
+        <updated>2026-12-29T18:00:00Z</updated>
+        <summary>A running simulation can try several options from its current state</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Try several options from the current state of a running simulation, compare the outcomes, and continue with the best one.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>Agentic Simulation Development: From Requirements to Evidence</title>
+        <link href="https://kalasim.org/articles/2026-12-29-agentic-simulation-development/"/>
+        <id>urn:uuid:1f9075fb-fd14-4e6a-aabd-36a13e094257</id>
+        <updated>2026-12-29T09:00:00Z</updated>
+        <summary>A step-by-step guide for people who know their process</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Describe your process in eight steps, let Claude build the model from a template, and compare your options.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>Predict the Impact of Operational Decisions in Hours, Not Months</title>
+        <link href="https://kalasim.org/articles/2026-12-20-predict-operational-decisions/"/>
+        <id>urn:uuid:c5b09cd4-92cc-4a9e-a18f-9c959ad875fa</id>
+        <updated>2026-12-20T09:00:00Z</updated>
+        <summary>What looking ahead is worth, shown for a packing station</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>For operations managers, planners and simulation professionals: what looking ahead is worth, and how to check a model with your own data.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>Case Study: From a Loop Sorter to an Entire Warehouse</title>
+        <link href="https://kalasim.org/articles/2026-12-20-loop-sorter-case-study/"/>
+        <id>urn:uuid:ddc67ac1-0e48-46dd-8627-ea9c9abeffeb</id>
+        <updated>2026-12-20T08:00:00Z</updated>
+        <summary>Eight questions, two models, and what happens when a chute breaks down</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>How to respond when a chute breaks down, from a single conveyor to a warehouse with 480,000 parcels per shift.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>What Can You Predict in a Wafer Fab?</title>
+        <link href="https://kalasim.org/articles/2026-10-05-simulation-in-semiconductor-manufacturing/"/>
+        <id>urn:uuid:b7d0a4e2-6c1f-4f3b-9a58-2e94c7d1f06a</id>
+        <updated>2026-10-05T09:00:00Z</updated>
+        <summary>Where simulation helps chip makers to decide, and where it fails</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>What published results from real fabs show: totals are predictable, single lots are not, and averages hide the problem.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v1.3: Scenario Parameters Made Simple</title>
+        <link href="https://kalasim.org/articles/2026-03-04-kalasim-v13/"/>
+        <id>urn:uuid:3ecf9a1b-9345-4d21-a6c2-579fa5243597</id>
+        <updated>2026-03-04T18:00:00Z</updated>
+        <summary>Define scenarios from outside a model, state rates with units, and evaluate selected periods of a run.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Define scenarios from outside a model, state rates with units, and evaluate selected periods of a run.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v1.2: Models with Millions of Components</title>
+        <link href="https://kalasim.org/articles/2026-01-03-kalasim-v12/"/>
+        <id>urn:uuid:97d82fe9-668b-4f23-8f21-00d93b02e1b9</id>
+        <updated>2026-01-03T18:00:00Z</updated>
+        <summary>Faster creation of components for models at full scale, and more reliable interruptions.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Faster creation of components for models at full scale, and more reliable interruptions.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v1.0: A Consolidated Foundation for Simulation Projects</title>
+        <link href="https://kalasim.org/articles/2024-10-15-kalasim-v10/"/>
+        <id>urn:uuid:19b4f6a5-345f-4786-b111-cfe947c1f8a3</id>
+        <updated>2024-10-15T18:00:00Z</updated>
+        <summary>A smaller core, arrivals defined by rate, and an overview of what the first major version brings together.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>A smaller core, arrivals defined by rate, and an overview of what the first major version brings together.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.12: Simulate on a Real Calendar</title>
+        <link href="https://kalasim.org/articles/2023-12-19-kalasim-v012/"/>
+        <id>urn:uuid:5fced3f3-9489-468d-ade6-f98f4bdb6f92</id>
+        <updated>2023-12-19T18:00:00Z</updated>
+        <summary>Simulation time becomes a date and time, so that shifts, schedules and recorded data can be used directly.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Simulation time becomes a date and time, so that shifts, schedules and recorded data can be used directly.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.11: Faster Runs and Multi-Level Assembly</title>
+        <link href="https://kalasim.org/articles/2023-08-30-kalasim-v011/"/>
+        <id>urn:uuid:9b707392-826c-47a7-90d7-fe4eb4ca7fae</id>
+        <updated>2023-08-30T18:00:00Z</updated>
+        <summary>Less overhead per event, and a shipyard example for products with a multi-level bill of materials.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Less overhead per event, and a shipyard example for products with a multi-level bill of materials.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.10: Realistic Durations and Measured Performance</title>
+        <link href="https://kalasim.org/articles/2023-06-13-kalasim-v010/"/>
+        <id>urn:uuid:abb7a5a2-b65a-48e1-83f3-0f415cc6709e</id>
+        <updated>2023-06-13T18:00:00Z</updated>
+        <summary>Triangular and normal distributions for durations, queues with several servers, and a benchmark suite.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Triangular and normal distributions for durations, queues with several servers, and a benchmark suite.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.9: Unambiguous Time Units</title>
+        <link href="https://kalasim.org/articles/2023-04-14-kalasim-v09/"/>
+        <id>urn:uuid:b662700d-73ed-4e0a-9f37-eec1989a219d</id>
+        <updated>2023-04-14T18:00:00Z</updated>
+        <summary>Durations carry their unit, which prevents a common and hard to find modeling error.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Durations carry their unit, which prevents a common and hard to find modeling error.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.6: Queue Selection, Batching and Built-In Plots</title>
+        <link href="https://kalasim.org/articles/2021-02-13-kalasim-v06/"/>
+        <id>urn:uuid:695e3b4d-3e98-4ae3-bc20-e5a57a602755</id>
+        <updated>2021-02-13T18:00:00Z</updated>
+        <summary>Ready-made building blocks for dispatching rules and batches, and plots of simulation results.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Ready-made building blocks for dispatching rules and batches, and plots of simulation results.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.5: Stocks, Real-Time Runs and Notebooks</title>
+        <link href="https://kalasim.org/articles/2021-01-12-kalasim-v05/"/>
+        <id>urn:uuid:ff773805-1de8-4f08-93c2-568c63610018</id>
+        <updated>2021-01-12T18:00:00Z</updated>
+        <summary>Depletable resources for tanks and inventories, simulation in real time, and notebooks.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Depletable resources for tanks and inventories, simulation in real time, and notebooks.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>kalasim v0.4: Shorter Process Definitions and Interruptible Work</title>
+        <link href="https://kalasim.org/articles/2021-01-05-kalasim-v04/"/>
+        <id>urn:uuid:ac9c686c-a768-4fa2-9733-e5159113a696</id>
+        <updated>2021-01-05T18:00:00Z</updated>
+        <summary>Processes without boilerplate, and components that can be interrupted and resumed.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Processes without boilerplate, and components that can be interrupted and resumed.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>Kalasim v0.7 Released</title>
+        <link href="https://kalasim.org/articles/2021-11-27-kalasim-v07/"/>
+<!--        <link rel="alternate" type="text/html" href="http://example.org/2003/12/13/atom03.html"/>-->
+<!--        <link rel="edit" href="http://example.org/2003/12/13/atom03/edit"/>-->
+        <id>urn:uuid:053d8080-a41a-4c73-a9bf-f4d0256751aa</id>
+        <updated>2021-11-27T18:00:00Z</updated>
+        <summary>Read what's new about in kalasim v0.7</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Read about the new features in kalasim v0.7</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+<!--            <email>johndoe@example.com</email>-->
+        </author>
+    </entry>
+
+    <entry>
+        <title>Lunar Mining</title>
+        <link href="https://kalasim.org/animation/lunar_mining/"/>
+<!--        <link rel="alternate" type="text/html" href="http://example.org/2003/12/13/atom03.html"/>-->
+<!--        <link rel="edit" href="http://example.org/2003/12/13/atom03/edit"/>-->
+        <id>urn:uuid:e1858277-d6f3-4345-b53a-d27a12fc9eac</id>
+        <updated>2022-01-10T18:00:00Z</updated>
+        <summary>Mining robots scan the surface of the moon for depletable water deposits.</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Mining robots scan the surface of the moon for depletable water deposits.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+<!--            <email>johndoe@example.com</email>-->
+        </author>
+    </entry>
+
+    <entry>
+        <title>Kalasim v0.8 Released</title>
+        <link href="https://kalasim.org/articles/2022-09-27-kalasim-v08/"/>
+        <id>urn:uuid:b0a155cc-e554-40cc-b5a8-aba4010f9e0a</id>
+        <updated>2022-09-27T18:00:00Z</updated>
+        <summary>Read what's new about in kalasim v0.8</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Read about the new features in kalasim v0.8</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+
+
+    <entry>
+        <title>Kalasim v0.8 Released</title>
+        <link href="https://kalasim.org/articles/2022-11-25-kalasim-at-wsc22/"/>
+        <id>urn:uuid:de5c363f-6b76-4d87-8c11-5fbde63a8140</id>
+        <updated>2022-11-25T18:00:00Z</updated>
+        <summary>Meet the team at WSC22!</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>We will be at WSC22 in Singapore (December 11-14, 2022), presenting simulation and promoting open-source tooling for simulation professionals.</p>
+            </div>
+        </content>
+        <author>
+            <name>Holger Brandl</name>
+        </author>
+    </entry>
+</feed>

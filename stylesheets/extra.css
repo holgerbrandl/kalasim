@@ -1,0 +1,90 @@
+/* adopted from https://github.com/squidfunk/mkdocs-material/issues/748*/
+.center {
+    display: block;
+    margin: 0 auto;
+}
+
+/* brand colors, matching images/logo */
+[data-md-color-primary="custom"] {
+    --md-primary-fg-color: #14284b;
+    --md-primary-fg-color--light: #24447a;
+    --md-primary-fg-color--dark: #0d1b33;
+    --md-primary-bg-color: #ffffff;
+    --md-primary-bg-color--light: #ffffffb3;
+    --md-typeset-a-color: #1a66b8;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+    --md-typeset-a-color: #5fb4f0;
+}
+
+/* larger logo without increasing the header height */
+.md-header__button.md-logo {
+    margin: 0 .2rem;
+    padding: .4rem;
+}
+
+.md-header__button.md-logo img {
+    height: 1.6rem;
+}
+
+/* move the site title closer to the logo */
+@media screen and (min-width: 76.25em) {
+    [dir] .md-header__title {
+        margin-left: .3rem;
+    }
+}
+
+/* page title replaced by the banner, but kept for navigation and screen readers */
+.md-typeset h1.banner-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* linked tiles with simulation examples on the landing page */
+.md-typeset .showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .8rem;
+}
+
+.md-typeset .showcase a {
+    color: var(--md-default-fg-color--light);
+    font-size: .65rem;
+    line-height: 1.4;
+}
+
+.md-typeset .showcase img {
+    display: block;
+    width: 100%;
+    margin-bottom: .3rem;
+    border-radius: .3rem;
+    transition: box-shadow .2s, transform .2s;
+}
+
+.md-typeset .showcase a:is(:hover, :focus-visible) img {
+    box-shadow: var(--md-shadow-z2);
+    transform: translateY(-2px);
+}
+
+.md-typeset .showcase strong {
+    display: block;
+    color: var(--md-typeset-a-color);
+    font-size: .8rem;
+}
+
+/* smaller tiles for charts, in a single row if there is enough space */
+.md-typeset .showcase-charts img {
+    border: .05rem solid var(--md-default-fg-color--lightest);
+}
+
+@media screen and (min-width: 45em) {
+    .md-typeset .showcase-charts {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

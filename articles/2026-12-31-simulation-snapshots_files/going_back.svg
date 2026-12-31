@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 812" font-family="'Segoe UI', system-ui, Roboto, sans-serif">
+<title>Nested prediction at a decision point, which requires a copy of the full system state</title>
+<rect width="1000" height="812" rx="8" fill="#101a2e"/>
+<rect x="16" y="16" width="968" height="376" rx="10" fill="#17243d" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="40" y="57" font-size="27" fill="#f4f5f8" font-weight="700" text-anchor="start">Nested prediction at a decision point</text>
+<text x="600" y="66" font-size="19" fill="#3fd6a6" font-weight="700" text-anchor="start">Predictions within the prediction</text>
+<rect x="600" y="76" width="360" height="206" rx="10" fill="#0d1730" stroke="#3fd6a6" stroke-width="1.5" opacity="1"/>
+<path d="M540,336C544,170 556,126 620,126H806" stroke="#3fd6a6" stroke-width="2.5" fill="none"/>
+<path d="M804,118l14,8l-14,8Z" stroke="#3fd6a6" stroke-width="0" fill="#3fd6a6"/>
+<text x="636" y="114" font-size="20" fill="#f4f5f8" font-weight="600" text-anchor="start">Continue?</text>
+<text x="889" y="132" font-size="21" fill="#3fd6a6" font-weight="700" text-anchor="middle">260.50</text>
+<path d="M540,336C544,232 556,188 620,188H806" stroke="#3fd6a6" stroke-width="2.5" fill="none"/>
+<path d="M804,180l14,8l-14,8Z" stroke="#3fd6a6" stroke-width="0" fill="#3fd6a6"/>
+<text x="636" y="176" font-size="20" fill="#f4f5f8" font-weight="600" text-anchor="start">Slow down?</text>
+<text x="889" y="194" font-size="21" fill="#3fd6a6" font-weight="700" text-anchor="middle">300.50</text>
+<path d="M540,336C544,294 556,250 620,250H806" stroke="#3fd6a6" stroke-width="5" fill="none"/>
+<path d="M804,242l14,8l-14,8Z" stroke="#3fd6a6" stroke-width="0" fill="#3fd6a6"/>
+<text x="636" y="238" font-size="20" fill="#f4f5f8" font-weight="600" text-anchor="start">Sort by hand?</text>
+<rect x="828" y="230" width="122" height="38" rx="7" fill="#1d5c50" stroke="#3fd6a6" stroke-width="1.5" opacity="1"/>
+<text x="889" y="256" font-size="21" fill="#f4f5f8" font-weight="700" text-anchor="middle">168.60</text>
+<text x="889" y="98" font-size="17" fill="#b4c2da" font-weight="400" text-anchor="middle">cost</text>
+<path d="M722,282C716,304 650,316 564,327" stroke="#ffc02e" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
+<path d="M555,328l16,-10l3,16Z" stroke="#ffc02e" stroke-width="0" fill="#ffc02e"/>
+<text x="950" y="313" font-size="19" fill="#ffc02e" font-weight="700" text-anchor="end">back with the results</text>
+<path d="M40,336H78" stroke="#5fb4f0" stroke-width="6" fill="none" stroke-dasharray="6 6"/>
+<path d="M84,336H944" stroke="#5fb4f0" stroke-width="7" fill="none"/>
+<path d="M940,324l22,12l-22,12Z" stroke="#5fb4f0" stroke-width="0" fill="#5fb4f0"/>
+<text x="40" y="316" font-size="21" fill="#5fb4f0" font-weight="700" text-anchor="start">The simulation is a prediction</text>
+<text x="522" y="370" font-size="19" fill="#ff6b57" font-weight="700" text-anchor="end">Sorter exit fails</text>
+<text x="558" y="370" font-size="19" fill="#5fb4f0" font-weight="700" text-anchor="start">It continues, sorting by hand</text>
+<rect x="16" y="408" width="968" height="388" rx="10" fill="#17243d" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="40" y="449" font-size="27" fill="#f4f5f8" font-weight="700" text-anchor="start">Prerequisite: the full system state</text>
+<text x="40" y="528" font-size="23" fill="#f4f5f8" font-weight="700" text-anchor="start">Objects</text>
+<text x="600" y="516" font-size="20" fill="#f4f5f8" font-weight="400" text-anchor="start">8 parcels, each with its</text>
+<text x="600" y="542" font-size="20" fill="#f4f5f8" font-weight="400" text-anchor="start">destination and position</text>
+<rect x="205" y="506" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="220.5" y="506" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="236" y="506" width="13" height="13" rx="2.5" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="251.5" y="506" width="13" height="13" rx="2.5" fill="#ffc02e" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="205" y="523" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="220.5" y="523" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="236" y="523" width="13" height="13" rx="2.5" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="251.5" y="523" width="13" height="13" rx="2.5" fill="#ffc02e" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="273" y="506" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="288.5" y="506" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="304" y="506" width="13" height="13" rx="2.5" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="319.5" y="506" width="13" height="13" rx="2.5" fill="#ffc02e" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="273" y="523" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="288.5" y="523" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="304" y="523" width="13" height="13" rx="2.5" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="319.5" y="523" width="13" height="13" rx="2.5" fill="#ffc02e" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="341" y="506" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="356.5" y="506" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="372" y="506" width="13" height="13" rx="2.5" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="387.5" y="506" width="13" height="13" rx="2.5" fill="#ffc02e" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="341" y="523" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="356.5" y="523" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="372" y="523" width="13" height="13" rx="2.5" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="387.5" y="523" width="13" height="13" rx="2.5" fill="#ffc02e" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="409" y="506" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="424.5" y="506" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="440" y="506" width="13" height="13" rx="2.5" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="455.5" y="506" width="13" height="13" rx="2.5" fill="#ffc02e" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="409" y="523" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="424.5" y="523" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="440" y="523" width="13" height="13" rx="2.5" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="455.5" y="523" width="13" height="13" rx="2.5" fill="#ffc02e" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<rect x="477" y="506" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="492.5" y="506" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="508" y="506" width="13" height="13" rx="2.5" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="523.5" y="506" width="13" height="13" rx="2.5" fill="#ffc02e" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="477" y="523" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="492.5" y="523" width="13" height="13" rx="2.5" fill="#ff6b57" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="508" y="523" width="13" height="13" rx="2.5" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="523.5" y="523" width="13" height="13" rx="2.5" fill="#ffc02e" stroke="none" stroke-width="1.5" opacity="1"/>
+<path d="M40,562H960" stroke="#33466b" stroke-width="1.5" fill="none"/>
+<text x="40" y="598" font-size="23" fill="#f4f5f8" font-weight="700" text-anchor="start"><tspan x="40">Tracking</tspan><tspan x="40" dy="28">metrics</tspan></text>
+<text x="600" y="600" font-size="20" fill="#f4f5f8" font-weight="400" text-anchor="start">32 parcels sorted so far,</text>
+<text x="600" y="626" font-size="20" fill="#f4f5f8" font-weight="400" text-anchor="start">and all other statistics</text>
+<rect x="204" y="606" width="60" height="26" rx="4" fill="#5fb4f0" stroke="none" stroke-width="1.5" opacity="0.45"/>
+<text x="234" y="626" font-size="17" fill="#f4f5f8" font-weight="700" text-anchor="middle">16</text>
+<rect x="272" y="599.5" width="60" height="32.5" rx="4" fill="#5fb4f0" stroke="none" stroke-width="1.5" opacity="0.45"/>
+<text x="302" y="626" font-size="17" fill="#f4f5f8" font-weight="700" text-anchor="middle">20</text>
+<rect x="340" y="593" width="60" height="39" rx="4" fill="#5fb4f0" stroke="none" stroke-width="1.5" opacity="0.45"/>
+<text x="370" y="626" font-size="17" fill="#f4f5f8" font-weight="700" text-anchor="middle">24</text>
+<rect x="408" y="586.5" width="60" height="45.5" rx="4" fill="#5fb4f0" stroke="none" stroke-width="1.5" opacity="0.45"/>
+<text x="438" y="626" font-size="17" fill="#f4f5f8" font-weight="700" text-anchor="middle">28</text>
+<rect x="476" y="580" width="60" height="52" rx="4" fill="#5fb4f0" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="506" y="626" font-size="17" fill="#0b1a2e" font-weight="700" text-anchor="middle">32</text>
+<path d="M40,646H960" stroke="#33466b" stroke-width="1.5" fill="none"/>
+<text x="40" y="696" font-size="23" fill="#f4f5f8" font-weight="700" text-anchor="start">Processes</text>
+<text x="600" y="684" font-size="20" fill="#f4f5f8" font-weight="400" text-anchor="start">Each one is paused in the</text>
+<text x="600" y="710" font-size="20" fill="#f4f5f8" font-weight="400" text-anchor="start">middle of its code: step 10</text>
+<rect x="230.333" y="668" width="64" height="46" rx="6" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="0.4"/>
+<text x="262.333" y="698" font-size="18" fill="#f4f5f8" font-weight="700" text-anchor="middle">6</text>
+<rect x="298.333" y="668" width="64" height="46" rx="6" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="0.4"/>
+<text x="330.333" y="698" font-size="18" fill="#f4f5f8" font-weight="700" text-anchor="middle">7</text>
+<rect x="366.333" y="668" width="64" height="46" rx="6" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="0.4"/>
+<text x="398.333" y="698" font-size="18" fill="#f4f5f8" font-weight="700" text-anchor="middle">8</text>
+<rect x="434.333" y="668" width="64" height="46" rx="6" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="0.4"/>
+<text x="466.333" y="698" font-size="18" fill="#f4f5f8" font-weight="700" text-anchor="middle">9</text>
+<rect x="502.333" y="668" width="37.6667" height="46" rx="6" fill="#3fd6a6" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="540" y="668" width="26.3333" height="46" rx="6" fill="none" stroke="#ffc02e" stroke-width="2.5" opacity="1" stroke-dasharray="5 4"/>
+<text x="521.167" y="698" font-size="18" fill="#0b1a2e" font-weight="700" text-anchor="middle">10</text>
+<text x="200" y="772" font-size="16" fill="#b4c2da" font-weight="400" text-anchor="middle">5:00</text>
+<text x="268" y="772" font-size="16" fill="#b4c2da" font-weight="400" text-anchor="middle">6:00</text>
+<text x="336" y="772" font-size="16" fill="#b4c2da" font-weight="400" text-anchor="middle">7:00</text>
+<text x="404" y="772" font-size="16" fill="#b4c2da" font-weight="400" text-anchor="middle">8:00</text>
+<text x="472" y="772" font-size="16" fill="#b4c2da" font-weight="400" text-anchor="middle">9:00</text>
+<text x="540" y="772" font-size="21" fill="#ff6b57" font-weight="700" text-anchor="middle">10:00</text>
+<text x="600" y="772" font-size="18" fill="#b4c2da" font-weight="400" text-anchor="start">A real plant can have thousands of these</text>
+<path d="M540,336V744" stroke="#ff6b57" stroke-width="4" fill="none"/>
+<circle cx="540" cy="336" r="12" fill="#ff6b57"/>
+</svg>

@@ -1,0 +1,4596 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Discrete event simulator with type support, dependency injection, modern persistence and logging to enable large-scale, industrial-ready simulations">
+      
+      
+        <meta name="author" content="Holger Brandl">
+      
+      
+        <link rel="canonical" href="https://www.kalasim.org/exploration/">
+      
+      
+        <link rel="prev" href="../advanced/">
+      
+      
+        <link rel="next" href="../about/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/logo/kalasim-icon-64.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Speculative Exploration - kalasim - discrete event simulator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="pink">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rolling-horizon-decision-making-with-speculative-exploration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="kalasim - discrete event simulator" class="md-header__button md-logo" aria-label="kalasim - discrete event simulator" data-md-component="logo">
+      
+  <img src="../images/logo/kalasim-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            kalasim - discrete event simulator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Speculative Exploration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="pink"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="pink"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/holgerbrandl/kalasim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    holgerbrandl/kalasim
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href=".." class="md-tabs__link">
+          
+  
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../basics/" class="md-tabs__link">
+          
+  
+  
+  Basics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../analysis/" class="md-tabs__link">
+          
+  
+  
+  Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../articles/articles/" class="md-tabs__link">
+          
+  
+  
+  Articles
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../examples/" class="md-tabs__link">
+          
+  
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../advanced/" class="md-tabs__link">
+          
+  
+  
+  Advanced
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../about/" class="md-tabs__link">
+          
+  
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="kalasim - discrete event simulator" class="md-nav__button md-logo" aria-label="kalasim - discrete event simulator" data-md-component="logo">
+      
+  <img src="../images/logo/kalasim-logo-dark.svg" alt="logo">
+
+    </a>
+    kalasim - discrete event simulator
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/holgerbrandl/kalasim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    holgerbrandl/kalasim
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's New?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../component/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Articles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Articles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/articles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-31-simulation-snapshots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Let Your Simulation Try Every Option Before It Decides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-31-des-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discrete-Event Simulation Visualization in 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-31-omniverse-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Simulation to 3D Factory: Visualize a Model with NVIDIA Omniverse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-29-kalasim-v14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-29-agentic-simulation-development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic Simulation Development: From Requirements to Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-20-predict-operational-decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predict the Impact of Operational Decisions in Hours, Not Months
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-20-loop-sorter-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Study: From a Loop Sorter to an Entire Warehouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-10-05-simulation-in-semiconductor-manufacturing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What Can You Predict in a Wafer Fab?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-03-04-kalasim-v13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-01-03-kalasim-v12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2024
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2024
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2024-10-15-kalasim-v10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2023
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2023
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-12-19-kalasim-v012/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-08-30-kalasim-v011/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-06-13-kalasim-v010/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-04-14-kalasim-v09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2022
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2022
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2022-11-25-kalasim-at-wsc22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSC22
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2022-09-27-kalasim-v08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/lunar_mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lunar Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2021
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2021
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-11-27-kalasim-v07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-02-13-kalasim-v06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-01-12-kalasim-v05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-01-05-kalasim-v04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/car/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/bank_office/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bank Office
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/movie_theater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Movie Theater
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/car_wash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car Wash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/atm_queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ATM Queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/gas_station/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gas Station
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/bridge_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bridge Game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/machine_parts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Parts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/machine_shop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Shop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/dining_philosophers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dining Philosophers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/office_tower/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Office Tower
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ferryman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ferryman
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/emergency_room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Emergency Room
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/lunar_mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lunar Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/callcenter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/smt_factory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMT Factory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/parcel_sorting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parcel Sorting and Palletizing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/adaptive-capacity-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Capacity Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/loop_sorter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop Sorter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Exploration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Exploration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#document-outline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Document Outline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-rolling-horizon-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Rolling-horizon decisions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Rolling-horizon decisions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-evaluate-from-the-current-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why evaluate from the current state?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-industrial-engineering-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Industrial engineering applications
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Industrial engineering applications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#predictive-diagnostics-and-counterfactual-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Predictive diagnostics and counterfactual analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-relationship-to-operations-research" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Relationship to operations research
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Relationship to operations research">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alternatives-and-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatives and trade-offs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-modeling-a-rolling-horizon-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Modeling a rolling-horizon controller
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Modeling a rolling-horizon controller">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#uncertainty-and-nested-evaluations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uncertainty and nested evaluations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-running-an-exploration-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Running an exploration experiment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Running an exploration experiment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#worker-entry-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worker entry point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experiment-launcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experiment launcher
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Experiment launcher">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-and-select-a-warp-capable-jdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install and select a Warp-capable JDK
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intellij-idea-windows-project-linux-wsl-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IntelliJ IDEA: Windows project, Linux WSL worker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-development-with-wsl2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows development with WSL2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-technical-execution-concept-crac-and-warp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Technical execution concept: CRaC and Warp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Technical execution concept: CRaC and Warp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-exploration-checkpoint-fork-join-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One exploration: checkpoint, fork, join, resume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read-execution-segments-at-the-api-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read execution segments at the API boundary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Read execution segments at the API boundary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-1-a-single-explore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 1: a single explore()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-exploration-and-result-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested exploration and result collection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-explore-calls-in-different-component-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several explore() calls in different component processes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-execution-journal-and-deterministic-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Execution journal and deterministic replay
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Execution journal and deterministic replay">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choose-a-replay-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose a replay target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debug-an-experiment-in-intellij-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debug an experiment in IntelliJ, step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worked-example-replay-another-speculative-branch-in-the-loop-sorter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example: replay another speculative branch in the loop sorter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-examples-and-practical-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Examples and practical constraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    About
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#document-outline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Document Outline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-rolling-horizon-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Rolling-horizon decisions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Rolling-horizon decisions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-evaluate-from-the-current-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why evaluate from the current state?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-industrial-engineering-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Industrial engineering applications
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Industrial engineering applications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#predictive-diagnostics-and-counterfactual-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Predictive diagnostics and counterfactual analysis
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-relationship-to-operations-research" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Relationship to operations research
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Relationship to operations research">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alternatives-and-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatives and trade-offs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-modeling-a-rolling-horizon-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Modeling a rolling-horizon controller
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Modeling a rolling-horizon controller">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#uncertainty-and-nested-evaluations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uncertainty and nested evaluations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-running-an-exploration-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Running an exploration experiment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Running an exploration experiment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#worker-entry-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worker entry point
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#experiment-launcher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experiment launcher
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Experiment launcher">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#install-and-select-a-warp-capable-jdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install and select a Warp-capable JDK
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intellij-idea-windows-project-linux-wsl-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IntelliJ IDEA: Windows project, Linux WSL worker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#windows-development-with-wsl2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows development with WSL2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-technical-execution-concept-crac-and-warp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Technical execution concept: CRaC and Warp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Technical execution concept: CRaC and Warp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-exploration-checkpoint-fork-join-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One exploration: checkpoint, fork, join, resume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read-execution-segments-at-the-api-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read execution segments at the API boundary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Read execution segments at the API boundary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-1-a-single-explore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example 1: a single explore()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-exploration-and-result-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested exploration and result collection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-explore-calls-in-different-component-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several explore() calls in different component processes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-execution-journal-and-deterministic-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Execution journal and deterministic replay
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Execution journal and deterministic replay">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choose-a-replay-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose a replay target
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debug-an-experiment-in-intellij-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Debug an experiment in IntelliJ, step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worked-example-replay-another-speculative-branch-in-the-loop-sorter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example: replay another speculative branch in the loop sorter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-examples-and-practical-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Examples and practical constraints
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="rolling-horizon-decision-making-with-speculative-exploration">Rolling-horizon decision making with speculative exploration</h1>
+<p>Discrete-event simulation (DES) is commonly used to assess the performance of a system under alternative configurations or operating policies. <strong>Rolling-horizon decision making</strong> goes a step further: at a decision point, evaluate the consequences of several possible actions from the current system state, select an action, advance the system and repeat the evaluation as new information becomes available.</p>
+<p>Kalasim supports this pattern through <strong>speculative exploration</strong> (<code>explore()</code>). Instead of building a separate simulation model for each prediction, a running model branches into alternative futures and uses the resulting performance indicators to make its next decision. The speculative futures are discarded; only their evaluation results are returned to the original simulation.</p>
+<p>The primary motivation is adaptive planning and control in systems where future performance depends on the interaction of resources, queues, ongoing activities, operational constraints and uncertainty.</p>
+<blockquote>
+<p><strong>Experimental feature:</strong> Exploration is an optional module. The execution backend uses Azul CRaC with Warp on Linux/WSL. Recorded execution segments can be debugged through deterministic replay on a standard JVM. The API is experimental; replay is not yet a second full exploration engine.</p>
+</blockquote>
+<div class="admonition tip">
+<p class="admonition-title">New to <code>explore()</code>?</p>
+<p>The article <a href="../articles/2026-12-31-simulation-snapshots/">Let Your Simulation Try Every Option Before It Decides</a> explains the benefits and the main idea with an animation.</p>
+</div>
+<h2 id="document-outline">Document Outline</h2>
+<p>We follow a progression from industrial engineering concepts to implementation:</p>
+<ol>
+<li>Rolling-horizon decision making — motivation, prediction horizons, decision intervals and adaptive control.</li>
+<li>Industrial engineering applications — 13 use cases covering scheduling, production planning, logistics, maintenance and predictive diagnostics.</li>
+<li>Operations research foundations — academic references to simulation optimization, dynamic scheduling, model predictive control and rollout algorithms.</li>
+<li>Alternative approaches and trade-offs — comparison with mathematical programming, dispatch heuristics, reinforcement learning and conventional simulation experiments.</li>
+<li>Modeling API — rolling-horizon controllers, nested exploration and stochastic scenario evaluation.</li>
+<li>Experiment execution — differences between ordinary Kalasim runs and exploration-enabled experiments.</li>
+<li>Technical architecture — CRaC/Warp snapshotting, process lifecycle, parallel execution and recursive result collection.</li>
+<li>Deterministic replay — segment reconstruction and IntelliJ debugging.</li>
+</ol>
+<p>The central positioning is rolling-horizon decision making as the application concept, speculative exploration as the modeling primitive, and CRaC/Warp as the execution technology.</p>
+<h2 id="1-rolling-horizon-decisions">1. Rolling-horizon decisions</h2>
+<p>Consider a production line with several machines, shared operators, jobs already in progress, uncertain processing times and new orders arriving throughout the day. A controller needs to decide whether to retain its current schedule, resequence jobs or reallocate capacity.</p>
+<p>A static planning approach computes a schedule for the entire shift. A dispatching heuristic may instead decide which job to process next using its due date or processing time. A predictive controller evaluates how alternative decisions affect the system over a future interval, taking the current queues, resource commitments and expected demand into account.</p>
+<p>For instance, every 15 simulated minutes the controller evaluates candidate policies for the next two hours. It applies the selected policy for the next 15 minutes, observes the resulting state and replans. A machine failure or an urgent order could also trigger a new decision rather than waiting for the next periodic interval.</p>
+<pre class="mermaid"><code>flowchart TD
+    S["Current system state"] --&gt; A["Generate feasible actions or plans"]
+    A --&gt; E["Explore alternative futures over horizon H"]
+    E --&gt; K["Compare predicted cost, service and risk"]
+    K --&gt; C["Commit immediate action or policy"]
+    C --&gt; R["Advance system until next decision"]
+    R --&gt; S</code></pre>
+<p>The following time intervals serve different purposes:</p>
+<table>
+<thead>
+<tr>
+<th>Interval</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Experiment horizon</td>
+<td>Total duration of the committed simulation</td>
+<td>One production shift</td>
+</tr>
+<tr>
+<td>Prediction horizon H</td>
+<td>Future simulated by each candidate evaluation</td>
+<td>Two hours</td>
+</tr>
+<tr>
+<td>Decision interval D</td>
+<td>Time until the next planning decision</td>
+<td>15 minutes</td>
+</tr>
+<tr>
+<td>Wall-clock budget</td>
+<td>Actual computation time available to compare candidates</td>
+<td>Before a dispatch decision is due</td>
+</tr>
+</tbody>
+</table>
+<p>Typically, the prediction horizon is longer than the decision interval. A plan may contain decisions for the entire prediction horizon, but only its immediate action or committed prefix is applied. Subsequent decisions are reconsidered from the updated state. Kalasim also supports event-triggered decisions and branches with model-defined stopping conditions; neither a fixed prediction horizon nor a periodic decision interval is mandatory.</p>
+<pre class="mermaid"><code>flowchart LR
+    T0["Decision at t"] --&gt; T1["Decision at t + D"] --&gt; T2["Decision at t + 2D"] --&gt; T3["Later committed state"]
+    T0 -.-&gt; P0["Predict from t to t + H"]
+    T1 -.-&gt; P1["Predict from t + D to t + D + H"]
+    T2 -.-&gt; P2["Predict from t + 2D to t + 2D + H"]</code></pre>
+<p>The solid path represents the committed trajectory. The dotted paths are temporary predictions from the successive states. The simulation clock does not advance on the committed path while alternatives are being evaluated, even though the computation consumes wall-clock time.</p>
+<h3 id="why-evaluate-from-the-current-state">Why evaluate from the current state?</h3>
+<p>A conventional simulation experiment can establish which staffing or dispatch policy works best on average across representative shifts. That policy may not be the best choice given the specific work in progress, machine status and order backlog now. Exploration preserves the history that led to this particular state, including unfinished operations and scheduled events, without rerunning that history for every candidate.</p>
+<table>
+<thead>
+<tr>
+<th>Conventional simulation experiment</th>
+<th>Rolling-horizon exploration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compare system designs or policies over complete replications.</td>
+<td>Compare actions from a particular state during a replication.</td>
+</tr>
+<tr>
+<td>Parameters are typically selected before the run.</td>
+<td>Decisions are selected as the simulated system evolves.</td>
+</tr>
+<tr>
+<td>Useful for strategic design, calibration and policy benchmarking.</td>
+<td>Useful for operational planning, rescheduling and adaptive control.</td>
+</tr>
+<tr>
+<td>Produces run-level statistics.</td>
+<td>Produces conditional forecasts and decisions at successive decision points.</td>
+</tr>
+</tbody>
+</table>
+<p>The two modes complement one another. Independent full replications remain necessary to assess whether the adaptive policy actually improves performance over a fixed policy across different demand, failure and initial-state realizations.</p>
+<h2 id="2-industrial-engineering-applications">2. Industrial engineering applications</h2>
+<p>Exploration can evaluate a discrete action, a candidate schedule, a parameter configuration or a future control policy. The following applications are supported <strong>as modeling patterns</strong> by the general API, rather than as prebuilt scheduling or forecasting products. The bundled runnable examples demonstrate queueing/capacity control and adaptive production.</p>
+<table>
+<thead>
+<tr>
+<th>Application</th>
+<th>Candidate decisions or scenarios</th>
+<th>Prediction and selection criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finite-capacity scheduling</td>
+<td>Assign jobs to eligible machines, choose operation sequences and start times</td>
+<td>Makespan, weighted tardiness, feasibility, setup losses</td>
+</tr>
+<tr>
+<td>Dynamic dispatching</td>
+<td>FIFO, earliest due date, shortest processing time, priority weights</td>
+<td>Flow time, throughput, on-time delivery, starvation</td>
+</tr>
+<tr>
+<td>Schedule repair</td>
+<td>Freeze running jobs, reroute or resequence pending operations after disruptions</td>
+<td>Recovery time, delivery performance, deviation from original plan</td>
+</tr>
+<tr>
+<td>Workforce planning</td>
+<td>Staff a shift, reallocate skilled operators, authorize overtime</td>
+<td>Labor cost, skill coverage, backlog, service level</td>
+</tr>
+<tr>
+<td>Capacity and bottleneck management</td>
+<td>Enable parallel machines, redistribute resources, change buffer capacity</td>
+<td>Marginal throughput, WIP, blocking, starvation, cost</td>
+</tr>
+<tr>
+<td>Order release and workload control</td>
+<td>Change release timing, WIP limits, admission or batch thresholds</td>
+<td>Cycle time, workload balance, throughput</td>
+</tr>
+<tr>
+<td>Lot sizing and changeovers</td>
+<td>Split or consolidate batches, group product families</td>
+<td>Inventory, setup time, lead time, tardiness</td>
+</tr>
+<tr>
+<td>Material and inventory planning</td>
+<td>Expedite replenishment, allocate scarce parts, alter order quantities</td>
+<td>Stockout exposure, fill rate, holding and shortage cost</td>
+</tr>
+<tr>
+<td>Transport and warehouse operations</td>
+<td>Vehicle allocation, routes, dock sequence, picking policies</td>
+<td>Congestion, waiting, transport cost, delivery reliability</td>
+</tr>
+<tr>
+<td>Maintenance planning</td>
+<td>Service an asset now or later, choose maintenance windows, reroute work</td>
+<td>Downtime, failure exposure, maintenance cost, lost production</td>
+</tr>
+<tr>
+<td>Resilience and disruption management</td>
+<td>Compare responses to supplier delays, breakdowns, demand surges</td>
+<td>Unmet demand, recovery time, recovery cost</td>
+</tr>
+<tr>
+<td>Energy-aware scheduling</td>
+<td>Move flexible work to different periods, adjust operating modes</td>
+<td>Energy cost, peak demand, delivery constraints</td>
+</tr>
+<tr>
+<td>Service systems</td>
+<td>Reallocate staff, redirect customers, modify queue priorities</td>
+<td>Waiting times, abandonment, service levels, overtime</td>
+</tr>
+</tbody>
+</table>
+<p>These problems often have substantial combinatorial structure, but their actual performance also depends on stochastic durations, shared resources and feedback between subsystems. Exploration is particularly useful when an analytic score is insufficient to distinguish competing feasible decisions. For instance, reducing the queue at one machine may increase congestion downstream, while a longer planned maintenance window may protect against a more costly unplanned outage.</p>
+<p>Candidate schedules can originate from dispatch heuristics, a constraint solver, a mathematical optimization model or a simple parameter grid. Kalasim evaluates their consequences; the model or the candidate generator must encode the corresponding feasibility constraints, including resource eligibility, precedence, non-preemption, safety limits and calendars.</p>
+<h3 id="predictive-diagnostics-and-counterfactual-analysis">Predictive diagnostics and counterfactual analysis</h3>
+<p>Rolling-horizon exploration is also useful when the goal is to <strong>understand a developing problem</strong>, rather than immediately optimize a schedule:</p>
+<ul>
+<li>Predict bottleneck migration, queue overflow, missed orders or stockouts if current policies remain unchanged.</li>
+<li>Compare hypothetical disturbances, such as a machine outage, material delay or demand surge, and estimate their operational impact.</li>
+<li>Test whether relieving a suspected constraint materially improves system performance, rather than relying on utilization alone.</li>
+<li>Compare mitigation strategies and identify where a small intervention produces the largest predicted improvement.</li>
+</ul>
+<p>For example, compare the current schedule with scenarios involving a delayed supplier shipment, a temporary capacity increase and a priority change for critical orders. Return the predicted time of the first stockout, the most affected order groups, and the estimated recovery time. Under the assumed model, these forecasts help explain why particular interventions matter.</p>
+<p>This is model-based predictive and counterfactual diagnosis, not automatic causal identification, sensor analytics or failure prediction. A digital-twin application would additionally require reliable synchronization with physical system state, forecast inputs, validated failure models, external decision interfaces and a latency budget. The current module operates on the state of a running simulation; it does not supply these integrations or actuate a physical system.</p>
+<h2 id="3-relationship-to-operations-research">3. Relationship to operations research</h2>
+<p>Speculative exploration is an execution primitive for <strong>state-dependent simulation evaluation</strong>. Several established operations-research approaches motivate how it can be used:</p>
+<ul>
+<li><strong>Rolling-horizon planning:</strong> periodically solve a limited-horizon planning problem and carry near-term decisions forward. See Glomb, Liers and Rösel, <a href="https://doi.org/10.1016/j.ejor.2021.07.043">A rolling-horizon approach for multi-period optimization</a> (2022), and Tiacci and Saetta, <a href="https://doi.org/10.1016/j.ijpe.2012.02.007">Demand forecasting, lot sizing and scheduling on a rolling horizon basis</a> (2012).</li>
+<li><strong>Dynamic scheduling:</strong> revise schedules when operational conditions change. Ouelhadj and Petrovic's <a href="https://doi.org/10.1007/s10951-008-0090-8">survey of dynamic scheduling in manufacturing systems</a> (2009) provides a useful overview. Kim and Kim's <a href="https://doi.org/10.1016/0278-6125(94)90024-8">simulation-based real-time scheduling in a flexible manufacturing system</a> (1994) is a particularly close precedent for simulation-based dispatch-rule selection.</li>
+<li><strong>Simulation optimization:</strong> search for decisions using simulated objectives and constraints, including when those evaluations are stochastic. See Amaran et al., <a href="https://doi.org/10.1007/s10479-015-2019-x">Simulation optimization: a review of algorithms and applications</a> (2016). Exploration provides evaluations; it does not implement the optimization algorithms surveyed there.</li>
+<li><strong>Model predictive control (MPC):</strong> repeatedly optimize future behavior from the current state and implement a near-term control action. Kalasim supports an analogous predictive decision loop for discrete-event models, but does not implement an MPC solver or its formal stability and feasibility guarantees. See Rawlings, Mayne and Diehl, <a href="https://sites.engineering.ucsb.edu/~jbraw/mpc/">Model Predictive Control: Theory, Computation, and Design</a>.</li>
+<li><strong>Rollout policies:</strong> evaluate a candidate immediate action by following a base policy into the future. This can be used to improve dispatch decisions without enumerating every possible future action sequence. See Bertsekas, Tsitsiklis and Wu, <a href="https://doi.org/10.1023/A:1009635226865">Rollout Algorithms for Combinatorial Optimization</a> (1997). Their improvement guarantees have assumptions; the exploration API itself provides no such guarantee.</li>
+</ul>
+<h3 id="alternatives-and-trade-offs">Alternatives and trade-offs</h3>
+<p>Rolling-horizon decision making is a planning pattern, not a particular solver. Mathematical programming, heuristics and simulation evaluation can all implement parts of the same decision loop.</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Advantages</th>
+<th>Limitations and relationship to exploration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static or periodic dispatch heuristics</td>
+<td>Fast, transparent, inexpensive; suitable for tight decision deadlines</td>
+<td>Limited foresight into downstream effects; useful as candidate or base policies for rollouts</td>
+</tr>
+<tr>
+<td>MILP / constraint programming</td>
+<td>Explicit decision variables and constraints; can generate feasible schedules and bounds under the formulation</td>
+<td>Rich stochastic dynamics may be expensive or difficult to formulate; combine solver-generated schedules with DES evaluation. See <a href="https://developers.google.com/optimization/scheduling/job_shop">OR-Tools job-shop scheduling</a>.</td>
+</tr>
+<tr>
+<td>Stochastic programming / robust optimization</td>
+<td>Explicit uncertainty, risk or worst-case constraints</td>
+<td>Scenario growth and modeling complexity; exploration can independently evaluate proposed plans under modeled uncertainty</td>
+</tr>
+<tr>
+<td>Classical DES experiment / restart</td>
+<td>Portable, simple to replicate and debug; suitable for whole-policy comparisons</td>
+<td>Reconstructs or reruns historical state when evaluating from an intermediate decision point</td>
+</tr>
+<tr>
+<td>Model-level cloning / serialization</td>
+<td>Potentially portable and smaller than a JVM image when all state is explicitly represented</td>
+<td>Must reconstruct executable continuations, event ordering, resource ownership and RNG state correctly</td>
+</tr>
+<tr>
+<td>CRaC/Warp exploration</td>
+<td>Reuses the existing executable DES model at a live decision point, including in-progress work; parallel independent futures</td>
+<td>Native runtime dependency, snapshot and restore overhead, external side-effect constraints; no search or optimality guarantee</td>
+</tr>
+<tr>
+<td>Reinforcement learning</td>
+<td>Potentially fast inference after training; can learn policies for repeated decisions</td>
+<td>Requires training data or simulated experience, reward design and generalization validation; exploration can evaluate a learned policy or refine its immediate decisions</td>
+</tr>
+</tbody>
+</table>
+<p>A pragmatic combination for scheduling is to generate a few feasible schedules using a solver or heuristics, evaluate them with speculative DES, and commit the best acceptable near-term action. If only a simple queue rule is needed and the available decision time is very small, the overhead of exploration may not be justified.</p>
+<h2 id="4-modeling-a-rolling-horizon-controller">4. Modeling a rolling-horizon controller</h2>
+<p>The API is a suspending process interaction on an ordinary Kalasim <code>Component</code>. Each candidate is evaluated by the same scheduler, using the existing process operations such as <code>hold()</code>, <code>request()</code> and <code>wait()</code>. A fixed-horizon evaluation is just a <code>hold(horizon)</code> followed by KPI collection; no separate look-ahead API is needed.</p>
+<p>The following illustrative model fragment assumes application-defined <code>production</code>, <code>feasiblePolicies()</code>, <code>cost()</code> and <code>applyPolicy()</code> helpers. They are not built-in Kalasim functions.</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nn">org.kalasim.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.kalasim.explore.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlin.time.Duration.Companion.minutes</span>
+
+<span class="c1">// Inside a controller's process sequence { ... }</span>
+<span class="n">repeat</span><span class="p">(</span><span class="m">8</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">baseline</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">production</span><span class="p">.</span><span class="na">cost</span><span class="p">()</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">candidates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">feasiblePolicies</span><span class="p">()</span><span class="w"> </span><span class="c1">// Include the current policy.</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">evaluations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">policy</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">production</span><span class="p">.</span><span class="na">applyPolicy</span><span class="p">(</span><span class="n">policy</span><span class="p">)</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">120.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">        </span><span class="n">production</span><span class="p">.</span><span class="na">cost</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">baseline</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Back at the original decision point: only the results survived.</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">best</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">evaluations</span><span class="p">.</span><span class="na">minBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">result</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">production</span><span class="p">.</span><span class="na">applyPolicy</span><span class="p">(</span><span class="n">best</span><span class="p">.</span><span class="na">alternative</span><span class="p">)</span>
+<span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="m">15.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>This code evaluates each policy for two hours and implements the selected policy for 15 minutes before replanning. For a schedule rather than a policy, commit only the appropriate immediate actions or frozen prefix.</p>
+<p><code>explore(candidates) { ... }</code> is the core convenience member extension on the process's <code>SequenceScope&lt;Component&gt;</code>. The optional module also supplies the explicit C1 form, including a vararg overload:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="k">this</span><span class="nd">@Controller</span><span class="p">,</span><span class="w"> </span><span class="n">candidates</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">candidate</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="c1">// Configure the candidate, advance the simulation, return a KPI.</span>
+<span class="w">    </span><span class="n">evaluate</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">costs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="k">this</span><span class="nd">@Controller</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">,</span><span class="w"> </span><span class="m">8</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">capacity</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">production</span><span class="p">.</span><span class="na">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">capacity</span>
+<span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="m">60.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">    </span><span class="n">production</span><span class="p">.</span><span class="na">cost</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The vararg form accepts at least two alternatives; use an iterable for one alternative or a dynamically generated set. The non-null result type is inferred from the lambda and can be a number or a Jackson-serializable DTO, including parameterized types. Results are returned in input order as <code>List&lt;ExplorationResult&lt;P, R&gt;&gt;</code>, independent of worker completion order. Alternatives and executable lambdas themselves remain in the snapshot and are reconstructed by ordinary execution during replay.</p>
+<h3 id="uncertainty-and-nested-evaluations">Uncertainty and nested evaluations</h3>
+<p>A useful extension of the planning loop is to compare each candidate under several future demand or failure scenarios. Nested exploration can evaluate the scenarios independently without disturbing the candidate's own state.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Inside a controller's process sequence; model-specific helpers.</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">baseline</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">production</span><span class="p">.</span><span class="na">cost</span><span class="p">()</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">scenarioSeeds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="m">101L</span><span class="p">,</span><span class="w"> </span><span class="m">102L</span><span class="p">,</span><span class="w"> </span><span class="m">103L</span><span class="p">,</span><span class="w"> </span><span class="m">104L</span><span class="p">)</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">evaluations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="n">feasiblePlans</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">plan</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">production</span><span class="p">.</span><span class="na">applyPlan</span><span class="p">(</span><span class="n">plan</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">trials</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="n">scenarioSeeds</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">seed</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">        </span><span class="n">production</span><span class="p">.</span><span class="na">reseedFutureDemand</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">120.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">        </span><span class="n">production</span><span class="p">.</span><span class="na">cost</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">baseline</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">trials</span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">result</span><span class="p">.</span><span class="na">toDouble</span><span class="p">()</span><span class="w"> </span><span class="p">}.</span><span class="na">average</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="n">production</span><span class="p">.</span><span class="na">commitFirstActions</span><span class="p">(</span><span class="n">evaluations</span><span class="p">.</span><span class="na">minBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">result</span><span class="w"> </span><span class="p">}.</span><span class="na">alternative</span><span class="p">)</span>
+</code></pre></div>
+<p>In this pattern the outer alternatives are decisions; the inner alternatives are uncertainty realizations. A policy-selection problem might instead nest dispatch rules within staffing plans. Nesting does not turn these possibilities into a built-in stochastic optimizer: aggregation, risk criteria and selection are part of the controller's logic.</p>
+<p>A checkpoint preserves the RNG state as well as already realized model events. To compare candidates fairly, use shared exogenous scenarios where appropriate and independent replications to estimate uncertainty. Merely using identical seeds may not align stochastic events if different policies consume random numbers in different orders; separate streams for demand, processing and failures can help. See Glasserman and Yao, <a href="https://business.columbia.edu/faculty/research/some-guidelines-and-guarantees-common-random-numbers">Some guidelines and guarantees for common random numbers</a> (1992).</p>
+<p>Practical experiment design considerations:</p>
+<ul>
+<li>Include the current policy as a baseline, discard infeasible candidates and use consistent incremental KPIs across branches.</li>
+<li>Choose an appropriate horizon: too short can shift problems beyond its end, while too long increases cost and forecast uncertainty. Penalize terminal backlog, WIP or commitments when relevant.</li>
+<li>Account for schedule churn, switching costs and resource commitments when replanning. Use risk measures and service constraints alongside expected cost as needed.</li>
+<li>Do not let decisions use future random events as if they were already observed. Apply the same information assumptions to competing policies; if a scenario contains a future disturbance, the policy should react only when that information becomes available.</li>
+<li>Validate the resulting adaptive policy over independent full simulation replications and monitor computation time against the decision deadline. Limit candidate counts, nesting and scenario replications; the current supervisor fails on limits or worker errors rather than returning a partial ranking.</li>
+</ul>
+<h2 id="5-running-an-exploration-experiment">5. Running an exploration experiment</h2>
+<p>An ordinary Kalasim application constructs its model and starts the scheduler directly:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">env</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">createSimulation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Construct ordinary model components.</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">env</span><span class="p">.</span><span class="na">run</span><span class="p">(</span><span class="m">150.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>With exploration, ordinary model components and the scheduler retain their existing semantics. Only the decision-making components call <code>explore()</code>. The experiment entry point and scheduler invocation change to support checkpointed workers and result collection.</p>
+<p>Add the optional <code>kalasim-explore</code> module to your <code>build.gradle.kts</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">dependencies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">implementation</span><span class="p">(</span><span class="s">"com.github.holgerbrandl:kalasim-explore:1.4.0"</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Core provides a lightweight <code>ExplorationProvider</code> contract and <code>Component.explore()</code> without depending on CRaC or Jackson. If no provider has been registered, the first <code>explore()</code> call fails with <code>ExplorationNotEnabledException</code>, before enumerating alternatives or taking a snapshot.</p>
+<h3 id="worker-entry-point">Worker entry point</h3>
+<p>The worker selects its backend and reads model inputs using <code>WorkerRun</code>. Register the backend once in the environment's dependency registry before running. The same worker entry point is used by CRaC and replay. Individual components do not need a special superclass, backend constructor parameter or branch identity.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// File: example/MyModel.kt, package example</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.kalasim.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.kalasim.explore.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.kalasim.explore.crac.WorkerRun</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlin.time.Duration.Companion.minutes</span>
+
+<span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">args</span><span class="p">:</span><span class="w"> </span><span class="n">Array</span><span class="o">&lt;</span><span class="kt">String</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">launch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WorkerRun</span><span class="p">.</span><span class="na">open</span><span class="p">(</span><span class="s">"example.MyModelKt"</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">lateinit</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">runtime</span><span class="p">:</span><span class="w"> </span><span class="n">ExplorationRuntime</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">env</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">createSimulation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">runtime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">enableExploration</span><span class="p">(</span><span class="n">launch</span><span class="p">.</span><span class="na">backend</span><span class="p">)</span>
+<span class="w">        </span><span class="c1">// Construct the model using launch.settings, including its controller.</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">runtime</span><span class="p">.</span><span class="na">run</span><span class="p">(</span><span class="n">mainDuration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">150.</span><span class="n">minutes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">mapOf</span><span class="p">(</span><span class="s">"simulationTime"</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">env</span><span class="p">.</span><span class="na">now</span><span class="p">.</span><span class="na">toString</span><span class="p">())</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>runtime.run()</code> owns one scheduler invocation and reports the terminal root summary. An optional main duration installs a private technical deadline component; it stops the committed root but does not truncate a speculative future that crosses the deadline. It can be omitted for naturally terminating models. The runtime keeps branch bookkeeping separate from the model's semantic state. Separate environments require separate dependency contexts.</p>
+<h3 id="experiment-launcher">Experiment launcher</h3>
+<p>On Linux or WSL2, start the shared launcher <code>org.kalasim.explore.crac.ExploreLauncher</code> rather than running the worker's <code>main()</code> directly. The launcher can run on a standard Java 25 JDK; it starts separate Warp-enabled worker JVMs, manages their lifecycle and writes the final committed summary. No application-specific launcher class is required.</p>
+<p>Run it with the runtime classpath of your application, either from an IntelliJ Application configuration or from the command line:</p>
+<div class="highlight"><pre><span></span><code>java<span class="w"> </span>-cp<span class="w"> </span>&lt;model-and-library-classpath&gt;<span class="w"> </span>org.kalasim.explore.crac.ExploreLauncher<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--worker<span class="w"> </span>example.MyModelKt<span class="w"> </span>--setting<span class="w"> </span><span class="nv">demandSeed</span><span class="o">=</span><span class="m">42</span><span class="w"> </span>--parallelism<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
+<p>The library's programmatic <code>Launcher</code> remains available for applications requiring custom JVM arguments or supervisor limits.</p>
+<table>
+<thead>
+<tr>
+<th>Launcher argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--worker</code></td>
+<td>Required fully qualified worker main class (a top-level <code>main</code> in <code>MyModel.kt</code> becomes <code>MyModelKt</code>).</td>
+</tr>
+<tr>
+<td><code>--jdk</code></td>
+<td>Optional Linux Warp-capable JDK home or <code>bin/java</code> executable.</td>
+</tr>
+<tr>
+<td><code>--parallelism</code></td>
+<td>Maximum concurrent worker segments; default 4.</td>
+</tr>
+<tr>
+<td><code>--runs-dir</code></td>
+<td>Parent directory for fresh run directories; defaults to <code>kalasim.explore.root</code>, <code>KALASIM_EXPLORE_ROOT</code> or <code>~/kalasim-explore-runs</code>, in this order.</td>
+</tr>
+<tr>
+<td><code>--prefix</code></td>
+<td>Run directory prefix; default <code>run-</code>.</td>
+</tr>
+<tr>
+<td><code>--setting NAME=VALUE</code></td>
+<td>Explicit model setting to record; repeat for additional settings.</td>
+</tr>
+<tr>
+<td><code>--env-setting NAME=DEFAULT</code></td>
+<td>Record a named environment variable, or the supplied default if it is absent. Repeat as needed. An explicit <code>--setting</code> wins.</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>--help</code> to display the command-line options. The launcher resolves settings before it writes the journal, passes the initial worker's event-file path, and prints the actual run directory and worker JDK. The worker must consume those settings through <code>WorkerRun</code>; recording a seed is not sufficient if the model ignores it. The launcher deliberately does not capture the entire environment.</p>
+<h4 id="install-and-select-a-warp-capable-jdk">Install and select a Warp-capable JDK</h4>
+<p>The project targets Java 25. Install a Linux Azul Zulu <strong>CRaC</strong> JDK (not the ordinary Zulu JDK or a Windows build) with Warp support. See <a href="https://docs.azul.com/crac/usage/running-crac.html">Azul's CRaC setup instructions</a>, <a href="https://docs.azul.com/crac/usage/crac-engines">engine overview</a>, and <a href="https://docs.azul.com/crac/usage/vm-options">engine options</a>. Warp does not require the extra privileges of CRIU.</p>
+<p>For Windows, use a WSL2 distribution such as Ubuntu. Check <code>wsl --list --verbose</code> in PowerShell; install a distribution with <code>wsl --install -d Ubuntu</code> if needed. Inside WSL, download the Linux archive matching your CPU architecture from <a href="https://www.azul.com/downloads/">Azul's download site</a>, select a CRaC build, and extract it, for example to <code>~/jdks</code>, <code>~/.jdks</code> or <code>/opt/jdks</code>. Use the real extracted path below (the path is illustrative):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">CRAC_JAVA_HOME</span><span class="o">=</span>/opt/jdks/zulu25-crac-linux_x64
+<span class="s2">"</span><span class="nv">$CRAC_JAVA_HOME</span><span class="s2">/bin/java"</span><span class="w"> </span>-version
+<span class="s2">"</span><span class="nv">$CRAC_JAVA_HOME</span><span class="s2">/bin/java"</span><span class="w"> </span>-XX:CRaCEngine<span class="o">=</span>warp<span class="w"> </span>-XX:CRaCEngineOptions<span class="o">=</span><span class="nb">help</span>
+</code></pre></div>
+<p>The engine help should report Warp and list <code>keep_running</code>, <code>checkpoint_exit_code</code> and <code>direct_map</code>. A successful help probe is a capability check, not a proof that a particular model's open resources are checkpointable. The examples require repeated checkpoints after restore and independent parallel restores.</p>
+<p>If <code>--jdk</code> is omitted, the launcher first honors <code>CRAC_JAVA_HOME</code>. If neither is configured, it tests the controller's <code>java.home</code>, <code>JAVA_HOME</code>, <code>java</code> binaries on <code>PATH</code>, and common Linux JDK locations (<code>/opt/jdks</code>, <code>/usr/lib/jvm</code>, <code>~/.jdks</code>, <code>~/jdks</code>, SDKMAN, Gradle's provisioned JDKs, <code>/opt/azul</code>, <code>/opt/java</code> and direct JDK installations under <code>/opt</code>). It selects the first suitable Java 25+ runtime in that order, after deduplicating paths and probing actual Warp options. It does not choose the newest installation by version number. A configured but invalid JDK fails explicitly rather than silently selecting a different one; use <code>--jdk</code> to resolve ambiguity. For custom locations set <code>CRAC_JAVA_HOME</code> or pass <code>--jdk</code>.</p>
+<h4 id="intellij-idea-windows-project-linux-wsl-worker">IntelliJ IDEA: Windows project, Linux WSL worker</h4>
+<p>IntelliJ's WSL run target allows compiling a Windows-hosted project with a normal JDK while executing the controller and workers inside WSL. Alternatively, open the repository directly from the WSL filesystem. See the <a href="https://www.jetbrains.com/help/idea/how-to-use-wsl-development-environment-in-product.html">JetBrains WSL guide</a> and <a href="https://www.jetbrains.com/help/idea/run-targets.html">run targets documentation</a>.</p>
+<ol>
+<li>Import the Gradle project. In <strong>Project Structure → SDKs</strong> and <strong>Settings → Build, Execution, Deployment → Build Tools → Gradle</strong>, configure a regular JDK 25 for the project/Gradle build. Keep the Gradle JDK separate from the CRaC worker runtime if build tooling is incompatible with the CRaC JDK.</li>
+<li>In <strong>Run → Edit Configurations</strong>, add an <strong>Application</strong> configuration. For a Windows-hosted project, choose <strong>Run on → New targets → WSL</strong>, select your distribution, and configure its Java runtime using the Linux path to the installed Azul CRaC JDK (or a standard Linux JDK 25 if the worker JDK will be discovered separately). For a WSL-hosted project, select the corresponding Linux JDK directly. Do not select a Windows JDK for a Linux target.</li>
+<li>Set the main class to <code>org.kalasim.explore.crac.ExploreLauncher</code> and select the <code>modules:explore</code> <strong>test</strong> classpath for bundled examples (the exact module display name depends on IntelliJ's Gradle import). For your own model, select its runtime classpath. Set the working directory to the project root on the target.</li>
+<li>
+<p>For the loop-sorter example, enter the following in <strong>Program arguments</strong>. Adapt the Linux paths and omit <code>--jdk</code> if auto-detection finds your installation. <code>--env-setting</code> records the effective repair duration in the journal even when no environment variable is set.</p>
+<div class="highlight"><pre><span></span><code>--worker org.kalasim.explore.examples.parcels.LoopSorterModel
+--env-setting LOOP_SORTER_REPAIR_MINUTES=10
+--parallelism 4
+--runs-dir /home/user/kalasim-explore-runs
+--prefix loop-sorter-
+</code></pre></div>
+</li>
+<li>
+<p>Leave CRaC-specific <strong>VM options</strong> empty: the launcher sets the correct checkpoint and restore flags for each worker. In <strong>Shorten command line</strong>, prefer <code>none</code> where the platform permits it, so <code>java.class.path</code> contains the real application paths. The launcher's child processes must be able to access those files using Linux paths. If IDE staging or classpath mapping is unreliable, start the launcher from a WSL terminal, using a checkout on the Linux filesystem.</p>
+</li>
+<li>Use <strong>Run</strong> (Shift+F10) to execute the experiment. Keep the generated <code>journal.json</code> and segment records. For normal source debugging, create a second Application configuration for deterministic replay (see below). In <strong>Settings → Build Tools → Gradle → Build and run using</strong>, select <strong>IntelliJ IDEA</strong> if Gradle delegation prevents a normal Application debugger from attaching.</li>
+</ol>
+<p>Prefer the native WSL filesystem over <code>/mnt/c</code> for checkpoints and run directories, for predictable Linux file semantics and performance. <a href="#windows-development-with-wsl2">Sharing runs between Windows and WSL2</a> describes how to access them from Windows, and when a shared Windows directory is an acceptable trade-off. If IntelliJ stages many dependencies under <code>/tmp</code>, monitor its available space. Do not remove staging files during an active run or while planning to restore a native image. Do not inject a JDWP agent into the checkpointed workers; replay uses the standard JVM debugger instead.</p>
+<h4 id="windows-development-with-wsl2">Windows development with WSL2</h4>
+<p>A worker object that implements <code>ExplorableModel</code> can be launched with <code>model.launch()</code> and replayed with <code>model.latestRun().replay()</code>, without copying run paths. Its recordings are stored in <code>&lt;exploration root&gt;/&lt;modelId&gt;</code>. The exploration root is resolved in this order:</p>
+<ol>
+<li>JVM property <code>kalasim.explore.root</code></li>
+<li>Environment variable <code>KALASIM_EXPLORE_ROOT</code></li>
+<li><code>kalasim-explore-runs</code> in the user's home directory</li>
+</ol>
+<p>On Windows, a common workflow runs <code>model.launch()</code> in a Linux JVM under WSL2 (for CRaC/Warp) and <code>model.latestRun().replay()</code> in a standard Windows JVM under the IntelliJ debugger. The two JVMs have different home directories and path syntax, so their default roots differ. <code>latestRun()</code> only finds the recordings if both roots refer to the same physical directory.</p>
+<pre class="mermaid"><code>flowchart TD
+    E[Explore in WSL2] --&gt; L[Root as Linux path]
+    D[Debug in Windows] --&gt; W[Root as Windows path]
+    L --&gt; R[Same physical exploration root]
+    W --&gt; R
+    R --&gt; M[Model-specific directory]
+    M --&gt; J[Recorded runs and journals]</code></pre>
+<p>The root is resolved in the current JVM. <code>kalasim</code> neither translates WSL paths nor supports a separate checkpoint root. Set <code>KALASIM_EXPLORE_ROOT</code> in both run configurations, using one of these layouts (paths assume the default drive mounts and an <code>Ubuntu</code> distribution):</p>
+<table>
+<thead>
+<tr>
+<th>Storage location</th>
+<th>WSL2 JVM (exploration)</th>
+<th>Windows JVM (replay)</th>
+<th>Suitable for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows drive</td>
+<td><code>/mnt/c/kalasim-explore-runs</code></td>
+<td><code>C:\kalasim-explore-runs</code></td>
+<td>Convenient setup, small experiments</td>
+</tr>
+<tr>
+<td>WSL filesystem</td>
+<td><code>/home/user/kalasim-explore-runs</code></td>
+<td><code>\\wsl.localhost\Ubuntu\home\user\kalasim-explore-runs</code></td>
+<td>I/O-intensive experiments</td>
+</tr>
+</tbody>
+</table>
+<p>Set the shared <strong>root</strong>, not the directory of an individual model, because <code>ExplorableModel</code> appends its <code>modelId</code>. Remove any conflicting <code>-Dkalasim.explore.root=...</code> option. <code>ExploreLauncher</code>'s command line writes directly to the root or to <code>--runs-dir</code>, without a model directory; open such runs with <code>model.openRun(...)</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Checkpoint I/O on a Windows drive</p>
+<p>WSL2 accesses <code>/mnt/c</code> more slowly than its native filesystem, and CRaC/Warp can generate substantial checkpoint I/O. Before using a Windows drive for large experiments, benchmark your model and verify that checkpoint and restore work there. See <a href="https://learn.microsoft.com/en-us/windows/wsl/filesystems#file-storage-and-performance-across-file-systems">Microsoft's filesystem performance guidance</a>.</p>
+</div>
+<p><strong>Keep runs on the WSL filesystem.</strong> Windows can read the journals through a UNC path, while the checkpoints stay on the native filesystem. Determine the Windows path inside WSL:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">KALASIM_EXPLORE_ROOT</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/kalasim-explore-runs"</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$KALASIM_EXPLORE_ROOT</span><span class="s2">"</span>
+wslpath<span class="w"> </span>-w<span class="w"> </span><span class="s2">"</span><span class="nv">$KALASIM_EXPLORE_ROOT</span><span class="s2">"</span><span class="w">   </span><span class="c1"># use the output as Windows replay root</span>
+</code></pre></div>
+<p><strong>Share a Windows directory.</strong> When launching WSL from Windows, <code>WSLENV</code> can translate the path automatically. In PowerShell:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">$env:KALASIM_EXPLORE_ROOT</span> <span class="p">=</span> <span class="s1">'C:\kalasim-explore-runs'</span>
+<span class="nv">$entries</span> <span class="p">=</span> <span class="p">@(</span><span class="nv">$env:WSLENV</span> <span class="n">-split</span> <span class="s1">':'</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span>
+    <span class="nv">$_</span> <span class="o">-and</span> <span class="nv">$_</span> <span class="o">-notmatch</span> <span class="s1">'^KALASIM_EXPLORE_ROOT(/.*)?$'</span>
+<span class="p">})</span>
+<span class="nv">$env:WSLENV</span> <span class="p">=</span> <span class="p">(</span><span class="nv">$entries</span> <span class="p">+</span> <span class="s1">'KALASIM_EXPLORE_ROOT/p'</span><span class="p">)</span> <span class="n">-join</span> <span class="s1">':'</span>
+<span class="n">wsl</span><span class="p">.</span><span class="n">exe</span> <span class="p">--</span> <span class="n">printenv</span> <span class="n">KALASIM_EXPLORE_ROOT</span>
+</code></pre></div>
+<p>The last command should print <code>/mnt/c/kalasim-explore-runs</code>. The <code>/p</code> flag translates the path between Windows and WSL. To persist the setup, save both variables as Windows user environment variables, preserving other <code>WSLENV</code> entries, and restart IntelliJ. If the IDE does not forward them to the WSL target, set the variable explicitly in both run configurations. See <a href="https://learn.microsoft.com/en-us/windows/wsl/filesystems#share-environment-variables-between-windows-and-wsl-with-wslenv">Microsoft's WSL interoperability guide</a>.</p>
+<p><strong>Copy a recording.</strong> Without a shared root, copy <code>journal.json</code> and all <code>segment-N/replay.json</code> files to a Windows directory, preserving the directory layout, and open the copy with <code>model.openRun(...)</code>. Replay does not require the CRaC images.</p>
+<p>In all cases, the model code and its external inputs must be compatible with the replay environment. See <a href="#7-execution-journal-and-deterministic-replay">Execution journal and deterministic replay</a>.</p>
+<pre class="mermaid"><code>flowchart LR
+    subgraph Ordinary["Ordinary run"]
+        M["Model main"] --&gt; R["Environment.run()"] --&gt; S["Final state"]
+    end
+    subgraph Exploration["Exploration run"]
+        L["Experiment launcher"] --&gt; W["Initial worker"]
+        W --&gt; B["Register backend and runtime.run()"]
+        B --&gt; X["Checkpoint or terminal event"]
+        X --&gt; L
+        L --&gt; Y["Restore additional workers"]
+        Y --&gt; L
+        L --&gt; Z["Final root summary"]
+    end</code></pre>
+<p>The model still executes an ordinary DES; the external process supervisor is responsible for the additional execution infrastructure. During replay, run the worker directly under the debugger instead of starting the launcher.</p>
+<h2 id="6-technical-execution-concept-crac-and-warp">6. Technical execution concept: CRaC and Warp</h2>
+<p>The key difficulty in branching a process-oriented simulation is that its state is more than a collection of model variables. A process suspended in <code>hold()</code> or waiting for a resource also has an executable continuation, live local variables and a position in the scheduler. Reconstructing only the component objects or the event queue is insufficient.</p>
+<p><a href="https://crac.org/about/about-crac/">Coordinated Restore at Checkpoint (CRaC)</a> provides an API for coordinating a Java application's checkpoint and restore. <a href="https://docs.azul.com/crac/usage/crac-engines">Warp</a> is Azul's Linux checkpoint engine that captures and restores the Java process. Kalasim uses this mechanism not primarily to shorten application startup, but to reproduce the <strong>live simulation execution state at a decision point</strong>. A compatible engine must allow multiple independent restores from the same image and repeated checkpointing in restored workers.</p>
+<p>A checkpoint preserves the model's in-memory state, pending events, resource claims, live stack and suspended sequence continuations, subject to the JVM and engine's resource compatibility. It also retains existing random-generator state. Each restore creates a separate OS process with its own speculative future. Open files, sockets and other external resources may need explicit CRaC lifecycle handling; a snapshot is not a transaction over the outside world.</p>
+<h3 id="one-exploration-checkpoint-fork-join-resume">One exploration: checkpoint, fork, join, resume</h3>
+<pre class="mermaid"><code>sequenceDiagram
+    participant L as External launcher
+    participant P as Parent JVM
+    participant I as Checkpoint image
+    participant A as Worker A
+    participant B as Worker B
+    participant R as Restored parent
+    L-&gt;&gt;P: Start model and scheduler
+    P-&gt;&gt;P: Call explore(A, B) at time t
+    P-&gt;&gt;L: EXPLORE event (two alternatives)
+    P-&gt;&gt;I: Core.checkpointRestore()
+    Note over P: Parent process exits after checkpoint
+    par Evaluate A
+        L-&gt;&gt;A: Restore image with EVALUATE(0)
+        A-&gt;&gt;I: Load image
+        A-&gt;&gt;A: Execute branch A, advance simulated time
+        A-&gt;&gt;L: RESULT(0, scoreA), exit
+    and Evaluate B
+        L-&gt;&gt;B: Restore image with EVALUATE(1)
+        B-&gt;&gt;I: Load image
+        B-&gt;&gt;B: Execute branch B, advance simulated time
+        B-&gt;&gt;L: RESULT(1, scoreB), exit
+    end
+    L-&gt;&gt;L: Validate and order results
+    L-&gt;&gt;R: Restore same image with RESUME(results)
+    R-&gt;&gt;I: Load original image
+    R-&gt;&gt;R: explore() returns at time t
+    R-&gt;&gt;R: Commit selected action, continue scheduler</code></pre>
+<p>The API defines the precise boundaries of the computation:</p>
+<table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runtime.run()</code></td>
+<td>Starts the scheduler invocation for the root model.</td>
+</tr>
+<tr>
+<td>Call to <code>explore()</code></td>
+<td>Materializes the alternatives, verifies the requesting component is current, checkpoints at that scheduler event.</td>
+</tr>
+<tr>
+<td>Branch lambda entry</td>
+<td>An <code>EVALUATE</code> instruction selects exactly one alternative after restore. Its body runs on the active component's original sequence.</td>
+</tr>
+<tr>
+<td>Branch lambda return</td>
+<td>The typed value is encoded as a result and the worker exits. The speculative continuation never falls through to the parent's code after <code>explore()</code>.</td>
+</tr>
+<tr>
+<td><code>explore()</code> return</td>
+<td>A <code>RESUME</code> instruction restores the checkpointed parent and supplies the ordered results. No branch lambda executes in this continuation.</td>
+</tr>
+<tr>
+<td>Root scheduler completion</td>
+<td>The runtime collects the final summary and the launcher completes the experiment.</td>
+</tr>
+</tbody>
+</table>
+<p>Internally, the CRaC backend publishes an <code>EXPLORE</code> event immediately before <code>Core.checkpointRestore()</code>. The initial worker uses a checkpoint directory template and <code>keep_running=false</code> so it terminates after snapshotting. The launcher waits for a successful checkpoint exit and resolves the image. When restoring, the CRaC restore-time entry point delivers an instruction-file path; it does not start a second simulation. Execution continues at the existing <code>checkpointRestore()</code> call with either <code>EVALUATE</code> or <code>RESUME</code>.</p>
+<p>The prototype uses Warp with <code>-XX:CRaCEngine=warp</code>, checkpoint options <code>keep_running=false,checkpoint_exit_code=42</code> and restore option <code>direct_map=false</code>. Checkpoint-specific options are not passed during restoration. Image files must remain available for the independent restores. See the <a href="https://docs.azul.com/crac/">Azul CRaC documentation</a> for platform and resource requirements.</p>
+<h3 id="read-execution-segments-at-the-api-boundary">Read execution segments at the API boundary</h3>
+<p>A segment is a physical worker execution, not a Kalasim component and not necessarily an entire logical branch. It starts at the model entry point or at a restored <code>explore()</code> call; it ends at the next checkpoint, the return of a speculative lambda, or root completion. The original component's stack and all other component continuations are captured together. The labels S1, S2, etc. below are illustrative IDs; the journal provides the actual IDs. Solid arrows denote checkpoint ancestry, dotted arrows denote result dependencies.</p>
+<h4 id="example-1-a-single-explore">Example 1: a single <code>explore()</code></h4>
+<div class="highlight"><pre><span></span><code><span class="c1">// Within one component's process sequence; evaluate() is model-specific.</span>
+<span class="n">hold</span><span class="p">(</span><span class="m">10.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="s">"A"</span><span class="p">,</span><span class="w"> </span><span class="s">"B"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">alternative</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">applyAlternative</span><span class="p">(</span><span class="n">alternative</span><span class="p">)</span>
+<span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="m">5.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">    </span><span class="n">evaluate</span><span class="p">()</span>
+<span class="p">}</span>
+<span class="n">commit</span><span class="p">(</span><span class="n">results</span><span class="p">.</span><span class="na">minBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">result</span><span class="w"> </span><span class="p">}.</span><span class="na">alternative</span><span class="p">)</span>
+<span class="n">hold</span><span class="p">(</span><span class="m">10.</span><span class="n">minutes</span><span class="p">)</span>
+</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["S1: root initialization and hold; ends at explore() at t=10"]
+    S2["S2: A lambda entry at t=10; return KPI at t=15"]
+    S3["S3: B lambda entry at t=10; return KPI at t=15"]
+    S4["S4: explore() returns at t=10; commit; continue to root completion"]
+    S1 --&gt;|EVALUATE index 0| S2
+    S1 --&gt;|EVALUATE index 1| S3
+    S1 --&gt;|RESUME| S4
+    S2 -.-&gt;|KPI A| S4
+    S3 -.-&gt;|KPI B| S4</code></pre>
+<p>The parent is not waiting at t=15: its clock is still t=10 when it receives the results. Replaying <code>first</code> targets S1; replaying S2 enters only alternative A; replaying <code>root</code> reconstructs S1 then S4 and skips both lambdas. The exact segment ID of S4 can also be selected numerically.</p>
+<h3 id="nested-exploration-and-result-collection">Nested exploration and result collection</h3>
+<p>The following model fragment illustrates a nested fork, with a second decision only within alternative A:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="s">"A"</span><span class="p">,</span><span class="w"> </span><span class="s">"B"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">choice</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">applyAlternative</span><span class="p">(</span><span class="n">choice</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">choice</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"A"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">nested</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="s">"A0"</span><span class="p">,</span><span class="w"> </span><span class="s">"A1"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">scenario</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">applyScenario</span><span class="p">(</span><span class="n">scenario</span><span class="p">)</span>
+<span class="w">            </span><span class="n">hold</span><span class="p">(</span><span class="m">5.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">            </span><span class="n">score</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">nested</span><span class="p">.</span><span class="na">minOf</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">result</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">5.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">        </span><span class="n">score</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="n">commit</span><span class="p">(</span><span class="n">results</span><span class="p">.</span><span class="na">minBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">result</span><span class="w"> </span><span class="p">}.</span><span class="na">alternative</span><span class="p">)</span>
+</code></pre></div>
+<p>A's continuation returns its aggregate result only after the nested outcomes have been collected; the code after the outer <code>explore()</code> is executed only by the resumed root.</p>
+<p>A speculative lambda may itself call <code>explore()</code>. For example, an outer staffing alternative can run for 15 minutes, explore several dispatch policies from its new state, choose a policy from those results, continue its own simulated future, and finally return an outer evaluation. The original root will still resume at the outer decision point.</p>
+<pre class="mermaid"><code>flowchart TD
+    S1["S1: root checkpoint"] --&gt;|EVALUATE A| S2["S2: A, nested checkpoint"]
+    S1 --&gt;|EVALUATE B| S3["S3: B returns"]
+    S2 --&gt;|EVALUATE A0| S4["S4: A0 returns"]
+    S2 --&gt;|EVALUATE A1| S5["S5: A1 returns"]
+    S2 --&gt;|RESUME A| S6["S6: A continues and returns"]
+    S1 --&gt;|RESUME root| S7["S7: root continues"]
+    S4 -.-&gt;|result| S6
+    S5 -.-&gt;|result| S6
+    S6 -.-&gt;|result| S7
+    S3 -.-&gt;|result| S7</code></pre>
+<p>This illustrative execution graph shows two distinct dependencies. Solid arrows identify the checkpoint from which a segment is restored. Dotted arrows identify the evaluations needed to construct a parent's <code>RESUME</code> instruction. For example, S6 restores S2, not S4 or S5. It receives their results but not their model mutations.</p>
+<p>A <strong>segment</strong> is one OS process execution, ending at a checkpoint, branch result or final root completion. A logical branch may span several segments when it contains nested explorations. Segment IDs are assigned by the launcher and their actual numbering can depend on parallel completion order.</p>
+<p>The supervisor maintains a frame for each outstanding exploration and associates results with the frame and alternative index. Once all required results arrive, it orders them by index and schedules a parent restore. A checkpointing worker releases its execution slot before children are scheduled; no worker waits for its own children. This permits bounded parallelism across the entire tree, including nested exploration with parallelism one.</p>
+<p>For a complete successful run with F exploration calls across the tree and k_i alternatives at call i, the number of segments is <code>1 + sum(k_i + 1)</code> over those calls. Each call creates one checkpoint and requires k_i evaluation restores plus one parent restore. Nested decisions can therefore grow the total work rapidly. Checkpoint cost, image size, restore latency, actual DES runtime and available memory all matter. The prototype bounds worker concurrency, nesting depth, segment count and per-worker runtime; it does not automatically prune candidates or choose an optimal computational budget.</p>
+<h3 id="several-explore-calls-in-different-component-processes">Several <code>explore()</code> calls in different component processes</h3>
+<p>Exploration belongs to the whole running environment, not to an isolated component. A process definition is not an OS process, and the Kalasim scheduler determines which component reaches the next fork. Consider two independently scheduled controllers, with model-specific configuration and evaluation functions:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nc">ControllerA</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">10.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="s">"A1"</span><span class="p">,</span><span class="w"> </span><span class="s">"A2"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">candidate</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">applyA</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+<span class="w">            </span><span class="n">hold</span><span class="p">(</span><span class="m">2.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">            </span><span class="n">scoreA</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">commitA</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="na">minBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">result</span><span class="w"> </span><span class="p">}.</span><span class="na">alternative</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">class</span><span class="w"> </span><span class="nc">ControllerB</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">20.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="s">"B1"</span><span class="p">,</span><span class="w"> </span><span class="s">"B2"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">candidate</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">            </span><span class="n">applyB</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+<span class="w">            </span><span class="n">hold</span><span class="p">(</span><span class="m">3.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">            </span><span class="n">scoreB</span><span class="p">()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">commitB</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="na">minBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">result</span><span class="w"> </span><span class="p">}.</span><span class="na">alternative</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Here A's speculative horizons end at minute 12, before B is scheduled to explore at minute 20. Both controllers share the same environment. The two forks are sequential on the committed path, even though their callers are different components.</p>
+<pre class="mermaid"><code>flowchart TD
+    S1["S1: root reaches ControllerA.explore() at t=10"]
+    S2["S2: A1 lambda t=10 to 12; RESULT"]
+    S3["S3: A2 lambda t=10 to 12; RESULT"]
+    S4["S4: A explore returns at t=10; commit A; B reaches explore at t=20"]
+    S5["S5: B1 lambda t=20 to 23; RESULT"]
+    S6["S6: B2 lambda t=20 to 23; RESULT"]
+    S7["S7: B explore returns at t=20; commit B; root COMPLETE"]
+    S1 --&gt;|EVALUATE A1| S2
+    S1 --&gt;|EVALUATE A2| S3
+    S1 --&gt;|RESUME A| S4
+    S2 -.-&gt; S4
+    S3 -.-&gt; S4
+    S4 --&gt;|EVALUATE B1| S5
+    S4 --&gt;|EVALUATE B2| S6
+    S4 --&gt;|RESUME B| S7
+    S5 -.-&gt; S7
+    S6 -.-&gt; S7</code></pre>
+<p><code>root</code> reconstructs S1 → S4 → S7 in one standard JVM, injecting both sets of results. To debug B1, select S5: replay follows S1 → S4 → S5, substituting A's results and executing B1. None of A's speculative branches or B2 is recomputed.</p>
+<p>If A instead simulates far enough into the future to reach B's decision event, B's <code>explore()</code> runs <strong>inside A's speculative future</strong> and creates a nested fork there. A separate B decision may still occur later on the committed trajectory. The global scheduler, not component identity or source-code nesting, determines the actual segment tree. Two decisions scheduled for the same simulation time are still processed in the scheduler's event order, not as concurrent scheduler calls. Control horizons and event ordering when designing such controllers to avoid unintended recursive exploration and excessive segment growth.</p>
+<h2 id="7-execution-journal-and-deterministic-replay">7. Execution journal and deterministic replay</h2>
+<p>Every journaled CRaC experiment records the worker entry point, explicit model settings, the segment ancestry, continuation instructions and observed worker events. The run directory contains:</p>
+<div class="highlight"><pre><span></span><code>journal.json
+segment-1/
+    replay.json
+    event.json
+    results.json       # when this segment produced an exploration frame
+segment-2/
+    replay.json
+    instruction.json
+    event.json
+...
+images/                # native JVM snapshots
+summary.json           # final committed summary
+</code></pre></div>
+<p>These artifacts support inspection and deterministic replay. Replay is a standard-JVM debugging backend rather than a checkpoint engine or a full optimizer. Given a segment ID, it follows recorded checkpoint ancestry back to the initial worker, reconstructs the model from the beginning and executes only the instructions on that path:</p>
+<ul>
+<li>For <code>EVALUATE</code>, enter the recorded alternative's lambda.</li>
+<li>For <code>RESUME</code>, deserialize the recorded results and continue without reevaluating any sibling branches.</li>
+<li>At the selected segment, invoke a stable debugger hook and execute until its recorded boundary (next checkpoint, result or root completion).</li>
+</ul>
+<p>For example, to debug S6 in the graph above, replay runs the root to S1, enters alternative A to reconstruct S2, substitutes the results of A0 and A1, then continues with S6. It does not need to execute B, A0 or A1 or load any image files.</p>
+<pre class="mermaid"><code>flowchart TD
+    J["Journal + segment ID S6"] --&gt; P["Resolve ancestry S1 → S2 → S6"]
+    P --&gt; M["Recreate model and run to root fork"]
+    M --&gt; E["EVALUATE A"]
+    E --&gt; F["Reach nested fork"]
+    F --&gt; R["RESUME with recorded A0/A1 results"]
+    R --&gt; D["Debug S6 in normal JVM"]
+    D --&gt; V["Validate terminal result or boundary"]</code></pre>
+<p>The benefit is ordinary source-level debugging of short-lived speculative workers without attaching a debugger to a restored JVM. JDWP-based debugging directly across native checkpoints has proven problematic in the tested Warp configuration. Replay avoids that dependency, although it reconstructs logical simulation state rather than restoring identical native memory.</p>
+<h3 id="choose-a-replay-target">Choose a replay target</h3>
+<p>The target is a <strong>physical execution segment</strong>, except that <code>root</code> is a convenient alias for the completed committed trajectory. Use the same <code>kalasim.replay.segment</code> property for all three modes:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Reconstructed execution</th>
+<th>Where replay stops</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>first</code> (or <code>1</code>)</td>
+<td>Start the initial model from scratch; no exploration results are substituted.</td>
+<td>At its first checkpoint (or root completion if it never explores).</td>
+</tr>
+<tr>
+<td><code>root</code></td>
+<td>Start the model from scratch and follow only its committed <code>RESUME</code> ancestry, injecting recorded results at every encountered exploration.</td>
+<td>At final root completion.</td>
+</tr>
+<tr>
+<td>Positive integer, e.g. <code>10</code></td>
+<td>Follow the recorded ancestry into that exact segment, entering <code>EVALUATE</code> branches and substituting <code>RESUME</code> results as required.</td>
+<td>At the selected segment's next checkpoint, branch result or root completion.</td>
+</tr>
+</tbody>
+</table>
+<p><code>root</code> scans the journal's segment records for the unique <code>COMPLETE</code> event and verifies that the checkpoint ancestry never enters an <code>EVALUATE</code> branch. It does not assume the highest numbered segment is the root. This works with existing journals and does not change the journal format. An incomplete run may have no <code>COMPLETE</code> record; use <code>first</code> or an existing numeric segment to investigate it instead. In particular, replaying segment 1 does <strong>not</strong> reach code after its first <code>explore()</code> call, while <code>root</code> does.</p>
+<h3 id="debug-an-experiment-in-intellij-step-by-step">Debug an experiment in IntelliJ, step by step</h3>
+<ol>
+<li>Run the desired experiment with <code>ExploreLauncher</code>. Copy the printed run directory. The run must contain <code>journal.json</code> and the relevant <code>segment-N/replay.json</code> files. For <code>root</code> retain all the segment records so the completed root can be found. <code>images/</code>, <code>event.json</code>, <code>instruction.json</code> and <code>results.json</code> are not needed by replay itself.</li>
+<li>Create a separate <strong>Application</strong> configuration in <strong>Run → Edit Configurations</strong>. Use the <strong>worker</strong> class from <code>journal.json</code>, not <code>ExploreLauncher</code>. For the loop-sorter example this is <code>org.kalasim.explore.examples.parcels.LoopSorterModel</code>; for production it is <code>org.kalasim.explore.examples.ProductionDemo</code>. Select the test classpath of <code>modules:explore</code> for these examples, a regular Java 25 JDK, and leave <strong>Program arguments</strong> empty. No Warp JVM arguments, <code>CRAC_JAVA_HOME</code> or remote JDWP attachment are required.</li>
+<li>
+<p>Select a JVM that can read the journal's path. Run locally on Windows with a Windows-accessible copy of the journal and all <code>segment-N/replay.json</code> files (preserving directory names), or select the WSL target and a Linux JDK to read the original Linux path. To avoid copying, <a href="#windows-development-with-wsl2">share the exploration root</a> between both environments. For example, enter these <strong>VM options</strong> for a WSL replay:</p>
+<div class="highlight"><pre><span></span><code>-Dkalasim.exploration.backend=replay
+-Dkalasim.replay.journal=/home/user/kalasim-explore-runs/loop-sorter-123456/journal.json
+-Dkalasim.replay.segment=root
+</code></pre></div>
+<p>Replace the journal path with the actual run path; quote it if it contains spaces. On Windows use the path to the copied <code>journal.json</code> instead. <code>WorkerRun.open()</code> loads the backend and the original model settings, including the actual repair duration, from that journal. You do not need to re-enter the settings as environment variables.
+4. Set breakpoints in the model and press <strong>Debug</strong> (Shift+F9). Use an unconditional breakpoint for initialization or any point along the whole committed trajectory. For a selected physical segment, set a breakpoint inside <code>org.kalasim.explore.ReplayDebug.onTargetReached()</code> to stop just before its continuation, or add this Kotlin condition to model breakpoints:</p>
+<div class="highlight"><pre><span></span><code><span class="n">org</span><span class="p">.</span><span class="na">kalasim</span><span class="p">.</span><span class="na">explore</span><span class="p">.</span><span class="na">ReplayDebug</span><span class="p">.</span><span class="na">isTargetSegment</span>
+</code></pre></div>
+<p>That condition is true only in the selected <strong>physical</strong> segment, even when the target is <code>root</code>; it is not true during reconstruction of earlier root segments. It is also not set until the replay runtime starts. Remove the condition to debug earlier model initialization and committed decisions. <code>ReplayDebug.currentSegment</code> can be inspected to see the currently reconstructed segment. Disable Gradle delegation if it prevents normal Application debugging.
+5. Inspect the console's <code>REPLAY path</code>, <code>REPLAY EVALUATE</code>, <code>REPLAY RESUME</code> and <code>REPLAY TARGET</code> messages. Step through the model as in any standard JVM. The target finishes at its recorded boundary. Replay validates the checkpoint structure (IDs, counts and times when available) and terminal JSON outcomes. Add <code>-Dkalasim.replay.strictResults=false</code> only when intentionally changing the model's terminal result; structural checks remain enabled.</p>
+</li>
+</ol>
+<h3 id="worked-example-replay-another-speculative-branch-in-the-loop-sorter">Worked example: replay another speculative branch in the loop sorter</h3>
+<p>The counterfactual loop-sorter controller reaches its first <code>explore()</code> at minute 10, after a chute failure. The outer alternatives are <code>CONTINUE</code>, <code>THROTTLE</code> and <code>DIVERT</code>, in that order. Each strategy calls another <code>explore()</code> over repair durations 2, 10 and 20 minutes. The nine leaves run the sorter for a 30-minute horizon and return an <code>Outcome</code>; the three resumed strategy segments aggregate them into <code>Evaluation</code> objects. Finally the committed root chooses the strategy with minimum expected cost and creates <code>Repair(sorter, actualRepairMinutes)</code>. A successful complete experiment produces 17 segments (1 root start + 3 outer evaluations + 9 leaf evaluations + 3 outer resumes + 1 root resume). Exact intermediate IDs depend on worker completion order.</p>
+<p>For the committed trajectory, leave the target as <code>root</code> and set a breakpoint on <code>val best = evaluations.minBy { it.result.expectedCost }</code> or <code>Repair(sorter, actualRepairMinutes)</code>. All nine counterfactual outcomes are supplied from the recorded outer <code>RESUME</code> instruction. No alternative lambda runs. With <code>first</code>, both breakpoints are beyond the target and will not be reached.</p>
+<p>To investigate a particular counterfactual, for instance <strong>THROTTLE with a 10-minute repair</strong>, select its numeric leaf segment rather than the root. Use the following in a WSL terminal (<code>jq</code> is optional, install it through your distribution if necessary):</p>
+<div class="highlight"><pre><span></span><code><span class="nv">RUN</span><span class="o">=</span>/home/user/kalasim-explore-runs/loop-sorter-123456
+cat<span class="w"> </span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">/journal.json"</span>
+<span class="c1"># Columns: segment, source checkpoint, instruction, alternative index, event</span>
+jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'[.id, (.sourceSegment // "-"), (.instruction.kind // "START"),</span>
+<span class="s1">        (.instruction.alternativeIndex // "-"), (.event.kind // "PENDING")] | @tsv'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">"</span>/segment-*/replay.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-n
+</code></pre></div>
+<p>The indices are zero-based. First find the outer <code>EVALUATE</code> of index 1 (THROTTLE) whose <code>sourceSegment</code> is 1. Its nested checkpoint produced the repair alternatives; find its child <code>EVALUATE</code> of index 1 (10 minutes). The following query performs those two ancestry lookups on this particular model without assuming the actual numeric IDs:</p>
+<div class="highlight"><pre><span></span><code>jq<span class="w"> </span>-s<span class="w"> </span>-r<span class="w"> </span><span class="s1">'</span>
+<span class="s1">  (map(select(.sourceSegment == 1 and .instruction.kind == "EVALUATE"</span>
+<span class="s1">        and .instruction.alternativeIndex == 1)) | .[0].id) as $outer</span>
+<span class="s1">  | .[] | select($outer != null and .sourceSegment == $outer</span>
+<span class="s1">      and .instruction.kind == "EVALUATE" and .instruction.alternativeIndex == 1) | .id</span>
+<span class="s1">'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$RUN</span><span class="s2">"</span>/segment-*/replay.json
+</code></pre></div>
+<p>If this prints <code>10</code>, inspect <code>cat "$RUN/segment-10/replay.json"</code> and change only the target VM option to <code>-Dkalasim.replay.segment=10</code>. If it prints another number, use that number. The replay path reconstructs the original root to its failure, enters the outer THROTTLE lambda, reaches the nested decision, and executes the 10-minute repair trial. Set a breakpoint on the inner <code>Repair(sorter, repairMinutes)</code>, in <code>LoopSorter.sort()</code> or <code>LoopSorter.induct()</code>, or on <code>sorter.outcome(before, strategy, repairMinutes)</code>. The controller never reaches the actual committed repair in this leaf replay: it ends when the speculative <code>Outcome</code> is returned.</p>
+<pre class="mermaid"><code>flowchart TD
+    J["Select leaf by journal ancestry"] --&gt; A["Recreate root to failure at t=10"]
+    A --&gt; B["EVALUATE THROTTLE"]
+    B --&gt; C["Reach nested explore repair durations"]
+    C --&gt; D["EVALUATE repair=10; target breakpoint"]
+    D --&gt; E["Run 30 simulated minutes; return Outcome"]
+    E --&gt; F["Validate recorded leaf result; stop"]</code></pre>
+<p>To investigate why the expected cost for THROTTLE was aggregated as it was, instead select the <code>RESUME</code> child of that strategy's checkpoint. It reconstructs the outer strategy and injects its three recorded repair outcomes before running the code after the inner <code>explore()</code>. For a model with several sequential decision points the same mechanism injects earlier committed decisions before entering a later speculative branch. This is path-based replay, not rerunning or restoring every sibling.</p>
+<p>Replay requires deterministic model execution with compatible source code, settings, external inputs, seeds and event ordering. Its structural and terminal checks are not a complete proof that reconstructed model state is identical. Replay does not automatically record arbitrary external inputs or undo side effects, and it reconstructs logical simulation state rather than native memory.</p>
+<h2 id="8-examples-and-practical-constraints">8. Examples and practical constraints</h2>
+<p>The optional module contains runnable examples in <a href="https://github.com/holgerbrandl/kalasim/tree/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples"><code>modules/explore/src/test/kotlin/org/kalasim/explore/examples/</code></a>:</p>
+<ul>
+<li><code>AdaptiveCapacityPlanning.kt</code>: adaptive queueing and capacity control, nested alternatives, repeated seeds and speculative horizons beyond the main deadline.</li>
+<li><code>ProductionDemo.kt</code>: three production stages, stochastic demand, independent machines, staffing alternatives and nested dispatch-policy evaluations. The default configuration evaluates 60 leaf alternatives over two decision cycles.</li>
+<li><code>parcels/LoopSorter.kt</code>: a chute failure in a sorting hub. Evaluates three mitigation strategies under three repair-duration scenarios, and commits the selected strategy.</li>
+</ul>
+<p>Each example has its own launcher, which can be run from the IDE on Linux or WSL. The JDK is auto-detected unless <code>CRAC_JAVA_HOME</code> is set. Settings can be changed with environment variables of the same name, except for the loop sorter, whose launcher sets a fixed repair time:</p>
+<table>
+<thead>
+<tr>
+<th>Launcher</th>
+<th>Settings (default)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AdaptiveCapacityPlanningLauncher</code></td>
+<td><code>EXPLORATION_CYCLES</code> (1), <code>EXPLORATION_PROBE_MS</code> (0)</td>
+</tr>
+<tr>
+<td><code>ProductionDemoLauncher</code></td>
+<td><code>PRODUCTION_SCALE</code> (2), <code>PRODUCTION_CYCLES</code> (2), <code>PRODUCTION_HORIZON_MINUTES</code> (60), <code>PRODUCTION_REPLICATIONS</code> (2)</td>
+</tr>
+<tr>
+<td><code>LoopSorterLauncher</code></td>
+<td><code>LOOP_SORTER_REPAIR_MINUTES</code> (fixed to 10)</td>
+</tr>
+</tbody>
+</table>
+<p>The corresponding <code>*Replay</code> objects replay the latest run in a regular JVM. The module's tests (<code>./gradlew :modules:explore:test</code>) use replay and synthetic workers, and do not require a CRaC JDK. Actual Warp runs are separate integration checks: use <code>./gradlew :modules:explore:warpTest</code> on Linux or WSL2 with a Warp-capable JDK, or the IntelliJ run configuration <code>WarpExplorationTest (WSL)</code> from Windows.</p>
+<p>Keep the following boundaries in mind:</p>
+<ul>
+<li><strong>Model isolation:</strong> speculative JVM-resident state and time are discarded; the parent receives evaluation values only. Database writes, file changes and network calls are not rolled back. Avoid or isolate such effects, especially when integrating real systems.</li>
+<li><strong>Execution environment:</strong> the current CRaC launcher targets Warp on Linux/WSL, not stock CRIU or a shared notebook/server JVM. Compatible checkpoint resources and stable classpaths are required. Separate replay runs can use a standard JVM on other platforms if model inputs and code are portable.</li>
+<li><strong>Resource management:</strong> snapshots can be large and contain sensitive data. Use private run directories, monitor storage and remove unneeded images after the run. Automatic snapshot garbage collection is not part of this prototype.</li>
+<li><strong>Decision quality:</strong> exploration evaluates the supplied candidates; feasibility, scenario quality, objective selection, statistical validity, real-time guarantees and optimization strategy remain application responsibilities.</li>
+</ul>
+<p>The resulting separation is deliberate: the <strong>model</strong> defines the operational system and its rolling-horizon decisions, the <strong>exploration API</strong> defines the speculative future and its evaluation, and the <strong>execution backend</strong> reproduces the relevant state and collects results. This enables predictive planning and diagnostics without embedding checkpoint-specific mechanisms into ordinary simulation components.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2027 Holger Brandl
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/holgerbrandl" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/holgerbrandl" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://linkedin.com/in/holgerbrandl/" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.expand", "navigation.instant", "navigation.tabs"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mermaid-arrowheads.js"></script>
+      
+    
+  </body>
+</html>

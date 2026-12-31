@@ -1,0 +1,4192 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Discrete event simulator with type support, dependency injection, modern persistence and logging to enable large-scale, industrial-ready simulations">
+      
+      
+        <meta name="author" content="Holger Brandl">
+      
+      
+        <link rel="canonical" href="https://www.kalasim.org/articles/2026-12-20-predict-operational-decisions/">
+      
+      
+        <link rel="prev" href="../2026-12-29-agentic-simulation-development/">
+      
+      
+        <link rel="next" href="../2026-12-20-loop-sorter-case-study/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/logo/kalasim-icon-64.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Predict the Impact of Operational Decisions in Hours, Not Months - kalasim - discrete event simulator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="pink">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#predict-the-impact-of-operational-decisions-in-hours-not-months" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="kalasim - discrete event simulator" class="md-header__button md-logo" aria-label="kalasim - discrete event simulator" data-md-component="logo">
+      
+  <img src="../../images/logo/kalasim-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            kalasim - discrete event simulator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Predict the Impact of Operational Decisions in Hours, Not Months
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="pink"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="pink"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/holgerbrandl/kalasim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    holgerbrandl/kalasim
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../basics/" class="md-tabs__link">
+          
+  
+  
+  Basics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../analysis/" class="md-tabs__link">
+          
+  
+  
+  Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../articles/" class="md-tabs__link">
+          
+  
+  
+  Articles
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../advanced/" class="md-tabs__link">
+          
+  
+  
+  Advanced
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../about/" class="md-tabs__link">
+          
+  
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="kalasim - discrete event simulator" class="md-nav__button md-logo" aria-label="kalasim - discrete event simulator" data-md-component="logo">
+      
+  <img src="../../images/logo/kalasim-logo-dark.svg" alt="logo">
+
+    </a>
+    kalasim - discrete event simulator
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/holgerbrandl/kalasim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    holgerbrandl/kalasim
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's New?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../component/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Articles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Articles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-31-simulation-snapshots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Let Your Simulation Try Every Option Before It Decides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-31-des-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discrete-Event Simulation Visualization in 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-31-omniverse-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Simulation to 3D Factory: Visualize a Model with NVIDIA Omniverse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-29-kalasim-v14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-29-agentic-simulation-development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic Simulation Development: From Requirements to Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predict the Impact of Operational Decisions in Hours, Not Months
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predict the Impact of Operational Decisions in Hours, Not Months
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-example-a-packing-station" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step: staffing a packing station
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step by step: staffing a packing station">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-from-requirements-to-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: From requirements to a model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-from-acceptance-criteria-to-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: From acceptance criteria to tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-let-the-agent-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Let the agent experiment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-look-ahead-before-deciding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Look ahead before deciding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-ask-why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Ask why
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validate-against-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can I trust it? Validate against history
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Can I trust it? Validate against history">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#capture-what-happens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capture what happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compare-in-small-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare in small steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-backtest-reveals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a backtest reveals
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gitops-for-predictive-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running it every day: GitOps for predictive models
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running it every day: GitOps for predictive models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-recommendation-to-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From recommendation to automation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-else-this-applies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where else this applies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Where else this applies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-to-expect-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to expect improvements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to be careful about
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-kalasim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why kalasim fits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-insights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The model in pictures
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-20-loop-sorter-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Study: From a Loop Sorter to an Entire Warehouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-10-05-simulation-in-semiconductor-manufacturing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What Can You Predict in a Wafer Fab?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-03-04-kalasim-v13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-01-03-kalasim-v12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2024
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2024
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2024-10-15-kalasim-v10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2023
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2023
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2023-12-19-kalasim-v012/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2023-08-30-kalasim-v011/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2023-06-13-kalasim-v010/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2023-04-14-kalasim-v09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2022
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2022
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2022-11-25-kalasim-at-wsc22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSC22
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2022-09-27-kalasim-v08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../animation/lunar_mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lunar Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2021
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2021
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2021-11-27-kalasim-v07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2021-02-13-kalasim-v06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2021-01-12-kalasim-v05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2021-01-05-kalasim-v04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/car/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/bank_office/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bank Office
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/movie_theater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Movie Theater
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/car_wash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car Wash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/atm_queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ATM Queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/gas_station/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gas Station
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/bridge_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bridge Game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/machine_parts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Parts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/machine_shop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Shop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/dining_philosophers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dining Philosophers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/office_tower/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Office Tower
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ferryman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ferryman
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/emergency_room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Emergency Room
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../animation/lunar_mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lunar Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/callcenter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/smt_factory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMT Factory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/parcel_sorting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parcel Sorting and Palletizing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/adaptive-capacity-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Capacity Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/loop_sorter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop Sorter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exploration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Exploration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    About
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-example-a-packing-station" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step by step: staffing a packing station
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step by step: staffing a packing station">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-from-requirements-to-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: From requirements to a model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-from-acceptance-criteria-to-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: From acceptance criteria to tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-let-the-agent-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Let the agent experiment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-look-ahead-before-deciding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Look ahead before deciding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-ask-why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Ask why
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validate-against-history" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Can I trust it? Validate against history
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Can I trust it? Validate against history">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#capture-what-happens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capture what happens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compare-in-small-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compare in small steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-backtest-reveals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a backtest reveals
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gitops-for-predictive-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running it every day: GitOps for predictive models
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Running it every day: GitOps for predictive models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-recommendation-to-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From recommendation to automation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-else-this-applies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where else this applies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Where else this applies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-to-expect-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to expect improvements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What to be careful about
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-kalasim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why kalasim fits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-insights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The model in pictures
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="predict-the-impact-of-operational-decisions-in-hours-not-months">Predict the Impact of Operational Decisions in Hours, Not Months</h1>
+<p><em>What looking ahead is worth, shown for a packing station. December 20, 2026</em></p>
+<p>It is 1 pm, and orders are piling up. Do you call in extra people now, or wait and see? If you call too early, they stand idle. If you call too late, the backlog stays with you for the rest of the day.</p>
+<p>Operations are full of such decisions: how many people to schedule, which job to run next, when to stop a machine for maintenance. Simulation can answer them by trying each option on a model first. Yet it was rarely used for everyday decisions, because building a model took a specialist weeks or months.</p>
+<p>AI agents change this. You state what the model has to do and how you will check it, and an agent builds it, tests it and runs the experiments. A first useful result takes hours. This article shows what you can do with such a model. How the development with an agent works is described in <a href="../2026-12-29-agentic-simulation-development/">Agentic Simulation Development</a>.</p>
+<div class="admonition abstract">
+<p class="admonition-title">In short</p>
+<ul>
+<li><strong>Looking ahead can pay off.</strong> In our example, a packing station with invented data, trying each option before deciding cut the cost per shift by 16% compared to the best simple rule.</li>
+<li><strong>Trust has to be earned with your own data.</strong> A model can run perfectly and still be wrong. Compare its predictions with what really happened before you rely on it.</li>
+<li><strong>People stay in charge.</strong> Start with recommendations, and automate step by step.</li>
+</ul>
+</div>
+<p>What to look for depends on your role:</p>
+<table>
+<thead>
+<tr>
+<th>If you are...</th>
+<th>You will find</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operations manager</td>
+<td>What it can bring, and what it takes</td>
+<td><a href="#where-else-this-applies">Where it applies</a>, then <a href="#getting-started">how to start</a></td>
+</tr>
+<tr>
+<td>Planner or shift lead</td>
+<td>How a daily staffing decision is improved, step by step</td>
+<td><a href="#the-example-a-packing-station">The example</a></td>
+</tr>
+<tr>
+<td>Simulation professional</td>
+<td>How to check a predictive model, and how to develop it with an agent</td>
+<td><a href="#validate-against-history">Validation</a>, then <a href="../2026-12-29-agentic-simulation-development/">the development process</a></td>
+</tr>
+<tr>
+<td>Responsible for the IT side</td>
+<td>How models are changed, approved and run safely</td>
+<td><a href="#gitops-for-predictive-models">Running it every day</a>, then <a href="#why-kalasim">why <code>kalasim</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>You do not need to be able to program. There is some code in the example, but the text explains what it does. All results come from <a href="https://github.com/holgerbrandl/kalasim/tree/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/packing">code in the <code>kalasim</code> repository</a> that you, or your agent, can run.</p>
+<h2 id="the-example-a-packing-station">Step by step: staffing a packing station</h2>
+<p>The requirements fit on half a page. They are kept <a href="https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/packing/REQUIREMENTS.md">next to the code</a>, so that an agent can work against them:</p>
+<div class="highlight"><pre><span></span><code><span class="gu">## Purpose</span>
+Decide every 30 minutes how many flex packers to call.
+
+<span class="gu">## Process</span>
+<span class="k">-</span><span class="w"> </span>Orders arrive all day, with two peaks. Some days are busier than others.
+<span class="k">-</span><span class="w"> </span>3 core packers. Packing takes 6 minutes on average, and never less than 2.
+<span class="k">-</span><span class="w"> </span>Up to 4 flex packers. They arrive 15 minutes after the call.
+
+<span class="gu">## Objective</span>
+Minimize the cost of flex packers (EUR 30/h) and of waiting orders (EUR 9/h each).
+
+<span class="gu">## Acceptance</span>
+<span class="k">-</span><span class="w"> </span>No order gets lost.
+<span class="k">-</span><span class="w"> </span>All policies are compared for the same orders.
+<span class="k">-</span><span class="w"> </span>For past shifts, the recorded mean wait is within the 80% prediction interval
+  in about 80% of the cases.
+</code></pre></div>
+<p>A shift takes ten hours, and we charge another EUR 1 for each order still waiting at the end.<sup id="fnref:costs"><a class="footnote-ref" href="#fn:costs">1</a></sup> The prompts below are condensed versions of what you could ask an agent.</p>
+<h3 id="step-1-from-requirements-to-a-model">Step 1: From requirements to a model</h3>
+<blockquote>
+<p><em>Build a model for these requirements. Put all assumptions in one place, and tell me what is missing or ambiguous.</em></p>
+</blockquote>
+<p>The core of the model is the life of an order:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">station</span><span class="p">:</span><span class="w"> </span><span class="n">PackingStation</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">packingTime</span><span class="p">:</span><span class="w"> </span><span class="n">Duration</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">arrival</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now</span>
+
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">station</span><span class="p">.</span><span class="na">arrived</span><span class="o">++</span>
+<span class="w">        </span><span class="n">station</span><span class="p">.</span><span class="na">waiting</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="k">this</span><span class="nd">@Order</span>
+<span class="w">        </span><span class="n">request</span><span class="p">(</span><span class="n">station</span><span class="p">.</span><span class="na">packers</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">station</span><span class="p">.</span><span class="na">waiting</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="k">this</span><span class="nd">@Order</span>
+<span class="w">            </span><span class="n">station</span><span class="p">.</span><span class="na">finishedWaits</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">station</span><span class="p">.</span><span class="na">minutesSince</span><span class="p">(</span><span class="n">arrival</span><span class="p">)</span>
+<span class="w">            </span><span class="n">hold</span><span class="p">(</span><span class="n">packingTime</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">station</span><span class="p">.</span><span class="na">packed</span><span class="o">++</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>An order arrives, waits, requests a packer, is packed, and is done. You do not need to know Kotlin to notice if a step is missing, such as a quality check before shipping.</p>
+<p>The assumptions are collected in one class, <code>StationConfig</code>, which can be reviewed by someone who never looks at the rest:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">StationConfig</span><span class="p">(</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">corePackers</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">maxFlexPackers</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">callLeadTime</span><span class="p">:</span><span class="w"> </span><span class="n">Duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">15.</span><span class="n">minutes</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">decisionInterval</span><span class="p">:</span><span class="w"> </span><span class="n">Duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">30.</span><span class="n">minutes</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">flexCostPerMinute</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.5</span><span class="p">,</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">waitCostPerMinute</span><span class="p">:</span><span class="w"> </span><span class="kt">Double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.15</span><span class="p">,</span>
+<span class="w">    </span><span class="cm">/** Forecast orders per minute, by hour of the shift. */</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">forecast</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">Double</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="m">0.4</span><span class="p">,</span><span class="w"> </span><span class="m">0.4</span><span class="p">,</span><span class="w"> </span><span class="m">0.7</span><span class="p">,</span><span class="w"> </span><span class="m">0.7</span><span class="p">,</span><span class="w"> </span><span class="m">0.4</span><span class="p">,</span><span class="w"> </span><span class="m">0.4</span><span class="p">,</span><span class="w"> </span><span class="m">0.8</span><span class="p">,</span><span class="w"> </span><span class="m">0.8</span><span class="p">,</span><span class="w"> </span><span class="m">0.4</span><span class="p">,</span><span class="w"> </span><span class="m">0.3</span><span class="p">),</span>
+<span class="w">    </span><span class="c1">// ...</span>
+<span class="p">)</span>
+</code></pre></div>
+<h3 id="step-2-from-acceptance-criteria-to-tests">Step 2: From acceptance criteria to tests</h3>
+<blockquote>
+<p><em>Which checks would reveal that this model is wrong, even though it runs?</em></p>
+</blockquote>
+<p>This is the most valuable question to ask, because many mistakes are <a href="../2026-12-29-agentic-simulation-development/#silent-errors">silent</a>: the model runs, and gives a wrong answer. The example has five <a href="https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/packing/PackingStationTest.kt">tests</a>:</p>
+<ul>
+<li>Each order that arrived is either packed, being packed or waiting.</li>
+<li>The same random seed gives exactly the same shift.</li>
+<li>Some shifts are busier than others, as required.</li>
+<li>With a single packer and constant demand, the mean wait matches the result known from <a href="https://en.wikipedia.org/wiki/Pollaczek%E2%80%93Khinchine_formula">queueing theory</a>, here 6.5 minutes, within 5%.</li>
+<li>Calling packers in response to the queue is cheaper than any fixed crew.</li>
+</ul>
+<p>The third test has a history. It was missing at first, and the other four passed. The model claimed that days differ, but because of a subtle mistake in the random numbers, demand was almost identical on all of them. The comparison of policies looked entirely plausible, and was wrong. The mistake only surfaced when the backtest <a href="#validate-against-history">described below</a> reported waits that did not fit the earlier results. We fixed it, turned the requirement into a test, and repeated all experiments. This took minutes, but it needed a second, independent look at the numbers.</p>
+<p>These tests show that the model does what the requirements say. Whether the requirements describe <em>your</em> packing station is a different question.</p>
+<h3 id="step-3-let-the-agent-experiment">Step 3: Let the agent experiment</h3>
+<blockquote>
+<p><em>Compare simple policies. Tune them on one set of shifts, and report the results for another one.</em></p>
+</blockquote>
+<p>We compare three kinds of simple policies:</p>
+<ul>
+<li><strong>Fixed</strong>: the same number of flex packers during the entire shift.</li>
+<li><strong>Reactive</strong>: one flex packer for each <em>k</em> waiting orders.</li>
+<li><strong>Timetable</strong>: enough packers for the forecast demand, regardless of the queue.</li>
+</ul>
+<p>The agent simulates 200 shifts for each of 17 variants to find the best setting. All 3,400 shifts, plus the test shifts, take about ten seconds on a laptop:</p>
+<table>
+<thead>
+<tr>
+<th>Best setting per policy</th>
+<th style="text-align: right;">Mean cost per shift</th>
+<th style="text-align: right;">Mean wait</th>
+<th style="text-align: right;">Flex hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three core packers only</td>
+<td style="text-align: right;">EUR 2,721</td>
+<td style="text-align: right;">49.8 min</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr>
+<td>Fixed: 2 flex packers</td>
+<td style="text-align: right;">EUR 806</td>
+<td style="text-align: right;">4.0 min</td>
+<td style="text-align: right;">19.5</td>
+</tr>
+<tr>
+<td>Timetable: 80% target load</td>
+<td style="text-align: right;">EUR 645</td>
+<td style="text-align: right;">1.3 min</td>
+<td style="text-align: right;">19.0</td>
+</tr>
+<tr>
+<td>Reactive: one per 3 waiting orders</td>
+<td style="text-align: right;">EUR 636</td>
+<td style="text-align: right;">5.7 min</td>
+<td style="text-align: right;">11.3</td>
+</tr>
+</tbody>
+</table>
+<p>The timetable was not part of the first version of this comparison. It was added because the predictive controller in the next step uses the forecast as well, and beating only policies <em>without</em> a forecast would have been too easy. Ask your agent which obvious competitor is missing. It is a quick way to find out how much a result is worth.</p>
+<h3 id="step-4-look-ahead-before-deciding">Step 4: Look ahead before deciding</h3>
+<p>Each of the simple policies ignores something. The reactive one does not see the next peak coming, and the timetable does not notice that today is a quiet day. What if the shift lead could try each option first?</p>
+<blockquote>
+<p><em>Every 30 minutes, simulate each crew size from the current state of the station in several possible futures. Call the crew with the lowest expected cost.</em></p>
+</blockquote>
+<p>This is what <a href="../../exploration/">speculative exploration</a> is made for. The running simulation branches into alternative futures, and continues with the best decision:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">candidates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="m">0.</span><span class="p">.</span><span class="na">station</span><span class="p">.</span><span class="na">config</span><span class="p">.</span><span class="na">maxFlexPackers</span><span class="p">).</span><span class="na">flatMap</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">flex</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="p">(</span><span class="m">1L</span><span class="p">..</span><span class="na">futures</span><span class="p">).</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Candidate</span><span class="p">(</span><span class="n">flex</span><span class="p">,</span><span class="w"> </span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">outcomes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">(</span><span class="n">flex</span><span class="p">,</span><span class="w"> </span><span class="n">future</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="c1">// Do not peek: replace the actual demand by a sample from the forecast.</span>
+<span class="w">    </span><span class="n">station</span><span class="p">.</span><span class="na">demand</span><span class="p">.</span><span class="na">setSeed</span><span class="p">(</span><span class="n">mixSeed</span><span class="p">(</span><span class="o">-</span><span class="n">future</span><span class="p">))</span>
+<span class="w">    </span><span class="n">station</span><span class="p">.</span><span class="na">demandLevel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.0</span>
+
+<span class="w">    </span><span class="n">staff</span><span class="p">(</span><span class="n">flex</span><span class="p">)</span>
+<span class="w">    </span><span class="n">repeat</span><span class="p">(</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">staff</span><span class="p">(</span><span class="n">station</span><span class="p">.</span><span class="na">reactiveCrew</span><span class="p">(</span><span class="n">ordersPerPacker</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">station</span><span class="p">.</span><span class="na">result</span><span class="p">().</span><span class="na">cost</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Each branch starts with the orders that are waiting right now. It calls the candidate crew for the next 30 minutes, falls back to the reactive rule for another hour, and reports the cost. There are five crew sizes and six futures, hence 30 branches per decision.</p>
+<p>Note the first two lines of the branch. Without them, the controller would see the <em>actual</em> future demand, and the results would be excellent and meaningless. This is another silent error, and one worth looking for in every predictive model.</p>
+<pre class="mermaid"><code>flowchart LR
+    S[Current state&lt;br&gt;of the station] --&gt; C0[0 flex packers]
+    S --&gt; C1[1 flex packer]
+    S --&gt; C2[...]
+    S --&gt; C4[4 flex packers]
+    C0 --&gt; E[Compare mean cost&lt;br&gt;over 6 futures]
+    C1 --&gt; E
+    C2 --&gt; E
+    C4 --&gt; E
+    E --&gt; D[Call the best crew]
+    D --&gt;|30 minutes later| S</code></pre>
+<p>We tested the controller on 20 shifts that were not used for tuning:</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align: right;">Mean cost per shift</th>
+<th style="text-align: right;">Mean wait</th>
+<th style="text-align: right;">Flex hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed: 2 flex packers</td>
+<td style="text-align: right;">EUR 844</td>
+<td style="text-align: right;">4.5 min</td>
+<td style="text-align: right;">19.5</td>
+</tr>
+<tr>
+<td>Reactive: one per 3 waiting orders</td>
+<td style="text-align: right;">EUR 672</td>
+<td style="text-align: right;">6.1 min</td>
+<td style="text-align: right;">11.6</td>
+</tr>
+<tr>
+<td>Timetable: 80% target load</td>
+<td style="text-align: right;">EUR 661</td>
+<td style="text-align: right;">1.6 min</td>
+<td style="text-align: right;">19.0</td>
+</tr>
+<tr>
+<td><strong>Predictive</strong></td>
+<td style="text-align: right;"><strong>EUR 552</strong></td>
+<td style="text-align: right;">3.5 min</td>
+<td style="text-align: right;">11.8</td>
+</tr>
+</tbody>
+</table>
+<p>The predictive controller is 16% cheaper than the best simple policy. It needs about as few flex hours as the reactive policy, but uses them at the right time. On average it saves EUR 109 per shift compared to the timetable, with a 95% confidence interval from EUR 56 to EUR 162.</p>
+<p>It did not win every time, though. The timetable was cheaper in 3 of the 20 shifts, and these were the three busiest ones. The controller assumes a normal day in its predictions, so it most likely calls too few packers on unusually busy ones. This points directly to the next refinement: estimate the level of the day from the orders received so far. The <a href="#model-insights">figures at the end</a> show both effects.</p>
+<h3 id="step-5-ask-why">Step 5: Ask why</h3>
+<p>A prediction is easier to accept if it can be explained. Here are two decisions from the first test shift, with the expected cost of the shift up to the end of the 90-minute lookahead:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Flex packers</th>
+<th style="text-align: right;">60 minutes into the shift</th>
+<th style="text-align: right;">120 minutes into the shift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"><strong>EUR 46.3</strong></td>
+<td style="text-align: right;">EUR 137.6</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">EUR 49.9</td>
+<td style="text-align: right;">EUR 124.9</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">EUR 58.3</td>
+<td style="text-align: right;"><strong>EUR 121.6</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">EUR 72.8</td>
+<td style="text-align: right;">EUR 128.4</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">EUR 87.6</td>
+<td style="text-align: right;">EUR 140.3</td>
+</tr>
+</tbody>
+</table>
+<p>After 60 minutes, extra packers would mostly be idle. An hour later the first peak begins, and two of them pay off. The table also shows that calling just one would cost only slightly more, so it is not a decision to argue about.</p>
+<p>Every run is recorded, and can be <a href="../../exploration/#7-execution-journal-and-deterministic-replay">replayed</a> step by step in a debugger. We recorded the shift on Linux and replayed it on Windows, with an identical result. An agent can use the same recording to answer "why did you call two packers?" with evidence instead of a plausible story.</p>
+<div class="admonition note">
+<p class="admonition-title">Exploration is experimental</p>
+<p>The module is optional, needs Linux or WSL and a specific JDK, and has to be built from source at the time of writing. The model, the tests and the simple policies run on any regular JVM.</p>
+</div>
+<h2 id="validate-against-history">Can I trust it? Validate against history</h2>
+<p>A model earns trust by predicting what has already happened. This is the step that separates a demo from a tool for decisions, and it should not be skipped because building the model was so easy. The approach is well established. Sargent's <a href="https://www.informs-sim.org/wsc05papers/014.pdf">overview of validation techniques</a> describes it as <em>historical data validation</em>: build the model with one part of the data, and test it with the rest.</p>
+<h3 id="capture-what-happens">Capture what happens</h3>
+<p>You need less than you may think, but it has to be recorded consistently. A list of events is enough for a start:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+<th>Needed for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case</td>
+<td>Order <code>A-1042</code></td>
+<td>Following an order through the process</td>
+</tr>
+<tr>
+<td>Activity</td>
+<td><code>arrived</code>, <code>packing started</code>, <code>packed</code></td>
+<td>Separating waiting from working</td>
+</tr>
+<tr>
+<td>Timestamp</td>
+<td><code>2026-11-03T14:07:31Z</code></td>
+<td>Arrival patterns, durations, waits</td>
+</tr>
+<tr>
+<td>Resource</td>
+<td>Packer 3</td>
+<td>Capacity, skills, shift plans</td>
+</tr>
+<tr>
+<td>Attributes</td>
+<td>7 items, fragile</td>
+<td>Explaining why durations differ</td>
+</tr>
+<tr>
+<td><strong>Decisions</strong></td>
+<td>2 flex packers called at 14:00</td>
+<td>Reproducing the past, and comparing with alternatives</td>
+</tr>
+</tbody>
+</table>
+<p>Decisions are the field most often missing. Without them, you cannot tell whether a queue was short because demand was low or because someone had called for help.</p>
+<p>In many cases, the events already exist somewhere. These open standards and tools help to collect them:</p>
+<table>
+<thead>
+<tr>
+<th>Source of events</th>
+<th>Standards and tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business systems (orders, warehouse, tickets)</td>
+<td><a href="https://debezium.io/">Debezium</a> streams changes from databases, without changing the application</td>
+</tr>
+<tr>
+<td>Machines and production lines</td>
+<td><a href="https://opcfoundation.org/">OPC UA</a> for access to machine data, <a href="https://sparkplug.eclipse.org/">Sparkplug</a> for consistent data via MQTT</td>
+</tr>
+<tr>
+<td>Goods in supply chains</td>
+<td><a href="https://ref.gs1.org/standards/epcis">EPCIS</a>, a GS1 standard for what happened to an object, when, where and why</td>
+</tr>
+<tr>
+<td>Hospitals</td>
+<td><a href="https://hl7.org/fhir/">HL7 FHIR</a> for exchanging clinical and administrative data</td>
+</tr>
+<tr>
+<td>Software and services</td>
+<td><a href="https://opentelemetry.io/">OpenTelemetry</a> for traces, metrics and logs</td>
+</tr>
+<tr>
+<td>Exchange format for event logs</td>
+<td><a href="https://www.ocel-standard.org/">OCEL 2.0</a>, for events that relate to several objects such as order, parcel and truck</td>
+</tr>
+<tr>
+<td>Process discovery and analysis</td>
+<td><a href="https://github.com/process-intelligence-solutions/pm4py">PM4Py</a>, open-source process mining in Python</td>
+</tr>
+<tr>
+<td>Storage and queries</td>
+<td><a href="https://duckdb.org/">DuckDB</a> for event logs in files, without a server</td>
+</tr>
+</tbody>
+</table>
+<p>Process mining is a good partner for simulation. It shows how the process <em>really</em> runs, including the shortcuts nobody mentions in an interview, and so helps to correct the requirements before the model is built.</p>
+<p>If nothing is recorded yet, begin with three timestamps per order. A few weeks of simple but complete data are more useful than years of data with gaps. If people can be identified from the data, clarify data protection and involve employee representatives first.</p>
+<h3 id="compare-in-small-steps">Compare in small steps</h3>
+<blockquote>
+<p><em>Here is an export of our order events since September. Use September and October to estimate the inputs. Then predict November, and show me where the model is wrong.</em></p>
+</blockquote>
+<ol>
+<li><strong>Check the data.</strong> Look for missing events, wrong time zones and orders that were packed before they arrived.</li>
+<li><strong>Check the inputs.</strong> Compare arrival patterns and durations with the assumptions in the requirements.</li>
+<li><strong>Replay the past.</strong> Feed the recorded arrivals and decisions into the model, and compare waits and throughput with the records.</li>
+<li><strong>Compare ranges, not just averages.</strong> Simulate each shift many times. If the model is right, about 80% of the recorded values are within its 80% prediction interval.</li>
+<li><strong>Use data the model has not seen.</strong> Keep the most recent weeks aside. A model that was tuned to a period will always look good in it.</li>
+<li><strong>Do not stop.</strong> Repeat the comparison each week, as processes change.</li>
+</ol>
+<pre class="mermaid"><code>flowchart LR
+    E[Recorded events] --&gt; I[Older data:&lt;br&gt;estimate inputs]
+    E --&gt; H[Recent data:&lt;br&gt;kept aside]
+    I --&gt; M[Model]
+    H --&gt;|Arrivals and decisions| M
+    M --&gt; P[Predicted waits]
+    H --&gt;|Recorded waits| C{Do they match?}
+    P --&gt; C
+    C --&gt;|No| R[Refine requirements]
+    R --&gt; M
+    C --&gt;|Yes| U[Use for decisions]</code></pre>
+<h3 id="what-a-backtest-reveals">What a backtest reveals</h3>
+<p>We tried this with <a href="https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/packing/PackingBacktest.kt">60 past shifts</a>, and simulated each of them 100 times with the recorded arrivals. Our station does not exist, so the history is synthetic as well. This has an advantage: we can choose whether the model is right. In the first case, packing takes six minutes in reality, as the model assumes. In the second case it takes 6.6 minutes, for example because nobody mentioned the time to fetch cartons:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Actual packing time</th>
+<th style="text-align: right;">Recorded mean wait</th>
+<th style="text-align: right;">Predicted mean wait</th>
+<th style="text-align: right;">Shifts within the 80% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">6.0 min, as assumed</td>
+<td style="text-align: right;">3.8 min</td>
+<td style="text-align: right;">4.0 min</td>
+<td style="text-align: right;">50 of 60 (83%)</td>
+</tr>
+<tr>
+<td style="text-align: right;">6.6 min</td>
+<td style="text-align: right;">7.2 min</td>
+<td style="text-align: right;">4.0 min</td>
+<td style="text-align: right;">18 of 60 (30%)</td>
+</tr>
+</tbody>
+</table>
+<p>An error of just 10% in one input nearly doubles the actual wait compared to the prediction. Nobody would notice this by looking at the model, but the <a href="#model-insights">backtest</a> leaves no doubt. An agent can then search for the cause in the event log, and propose a corrected requirement.</p>
+<p>There is one thing history cannot tell. It contains the outcomes of decisions that were made, and not of those that were <em>not</em> made. A good backtest shows that the model understands the process. Whether a new policy keeps its promise has to be confirmed in operation, step by step, <a href="#from-recommendation-to-automation">as described below</a>.</p>
+<h2 id="gitops-for-predictive-models">Running it every day: GitOps for predictive models</h2>
+<p>A predictive model that supports daily decisions is production software, even if it started as a quick question. Its requirements will change often: new packers, new products, a better forecast. Who changed what, why, and did it get better?</p>
+<p><a href="https://opengitops.dev/">GitOps</a> answers this for infrastructure. The desired state is declared in files, versioned, pulled automatically, and continuously compared with what is actually running. The same principles fit predictive models:</p>
+<table>
+<thead>
+<tr>
+<th>GitOps principle</th>
+<th>For a predictive model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Declarative</td>
+<td>Requirements, model, policy and limits are files in a repository</td>
+</tr>
+<tr>
+<td>Versioned and immutable</td>
+<td>Each recommendation can be traced back to an exact version, and each version can be restored</td>
+</tr>
+<tr>
+<td>Pulled automatically</td>
+<td>The operational service fetches the approved version by itself</td>
+</tr>
+<tr>
+<td>Continuously reconciled</td>
+<td>Predictions are compared with reality, and deviations result in a proposed change</td>
+</tr>
+</tbody>
+</table>
+<p>What runs in operations is then described by a small file. This is a sketch, as the format depends on your platform:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># operations/packing-station.yaml</span>
+<span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">packing-station@sha256:4f1c...</span><span class="w">   </span><span class="c1"># exact build of the approved model</span>
+<span class="nt">policy</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">predictive</span>
+<span class="w">  </span><span class="nt">ordersPerPacker</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">  </span><span class="nt">futures</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<span class="nt">limits</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">maxFlexPackers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="w">  </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recommend</span><span class="w">                       </span><span class="c1"># shadow | recommend | automatic</span>
+<span class="nt">fallback</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">timetable</span><span class="w">                     </span><span class="c1"># used if no prediction is available in time</span>
+</code></pre></div>
+<p>Suppose an agent finds that demand peaks have shifted by an hour. It does not adjust the live system. It opens a pull request:</p>
+<pre class="mermaid"><code>flowchart LR
+    O[Operations data] --&gt; A[Agent detects&lt;br&gt;deviation]
+    A --&gt; P[Pull request:&lt;br&gt;requirement and model]
+    P --&gt; T[Automated tests&lt;br&gt;and backtest]
+    T --&gt; H[Person reviews&lt;br&gt;and approves]
+    H --&gt; G[Main branch]
+    G --&gt; R[Service pulls&lt;br&gt;approved version]
+    R --&gt; O</code></pre>
+<p>A pipeline runs the tests, the backtest and the comparison of policies for each proposal. The <a href="https://github.com/holgerbrandl/kalasim-starter">kalasim starter</a> already contains the first part, and you add the others for your model:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># .github/workflows/model.yml</span>
+<span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pull_request</span>
+<span class="nt">jobs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">verify</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-java@v4</span>
+<span class="w">        </span><span class="nt">with</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> distribution</span><span class="p">:</span><span class="w"> </span><span class="nv">temurin</span><span class="p p-Indicator">,</span><span class="nt"> java-version</span><span class="p">:</span><span class="w"> </span><span class="nv">25</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./gradlew test</span><span class="w">      </span><span class="c1"># behavior of the model</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./gradlew backtest</span><span class="w">  </span><span class="c1"># your own task: predictions for past shifts</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./gradlew compare</span><span class="w">   </span><span class="c1"># your own task: old and new policy for the same shifts</span>
+</code></pre></div>
+<p>This has practical advantages, in particular if agents do most of the work:</p>
+<ul>
+<li><strong>Small, reviewable changes.</strong> "Peak moved from 14:00 to 15:00, expected cost drops by 3%" can be judged in a minute.</li>
+<li><strong>Agents get the same rules as people.</strong> An agent can propose anything, but it cannot approve its own proposal if the main branch is protected.</li>
+<li><strong>Parallel ideas.</strong> Several agents can try different policies on separate branches. The same tests decide which are worth a look.</li>
+<li><strong>Fast recovery.</strong> If a new version disappoints, revert the commit. The previous behavior is back, not just a similar one.</li>
+<li><strong>An audit trail for free.</strong> Requirement, reason, evidence and approval are stored together.</li>
+</ul>
+<p>Visual tools can be put under version control too. The benefit is limited, however, if a model is stored in a format that cannot be meaningfully compared or merged.</p>
+<h3 id="from-recommendation-to-automation">From recommendation to automation</h3>
+<p>Do not start with a system that acts on its own. Raise the level of automation as evidence accumulates:</p>
+<ol>
+<li><strong>Shadow</strong>: the controller predicts, nobody acts on it, and predictions are compared with what happened.</li>
+<li><strong>Recommend</strong>: the shift lead sees the recommendation with the predicted costs, and decides.</li>
+<li><strong>Automatic within limits</strong>: routine decisions are executed. Everything outside of the limits goes to a person.</li>
+</ol>
+<p><code>kalasim</code> provides the simulation and the exploration for this. Connecting it to your live data, estimating the current state, and triggering actions are your integration work, which is also where an agent can help.</p>
+<h2 id="where-else-this-applies">Where else this applies</h2>
+<p>A packing station is a simple case of a common pattern: limited capacity, uncertain demand, and decisions whose effects show up later. The following table lists typical <em>starting points</em>, not reported case studies.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Decision to look ahead for</th>
+<th>What can be optimized</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manufacturing</td>
+<td>Which job next, when to change over or do maintenance</td>
+<td>Throughput, tardiness, work in progress</td>
+</tr>
+<tr>
+<td>Semiconductor fabs</td>
+<td>Lot dispatching, tool allocation, queue-time limits</td>
+<td>Cycle time, scrap risk, tool utilization</td>
+</tr>
+<tr>
+<td>Logistics and warehousing</td>
+<td>Dock assignment, crew size, order release</td>
+<td>Waiting, overtime, missed departures</td>
+</tr>
+<tr>
+<td>Healthcare</td>
+<td>Staffing, bed allocation, surgery sequence</td>
+<td>Length of stay, overtime, cancellations</td>
+</tr>
+<tr>
+<td>Energy</td>
+<td>When to run flexible loads or charge storage</td>
+<td>Peak demand, energy cost</td>
+</tr>
+<tr>
+<td>Service centers</td>
+<td>Moving staff between queues, callbacks</td>
+<td>Waiting, abandonment, staffing cost</td>
+</tr>
+<tr>
+<td>Research labs and core facilities</td>
+<td>Instrument scheduling, sample batching</td>
+<td>Turnaround time, idle instruments, expired samples</td>
+</tr>
+<tr>
+<td>Clinical studies</td>
+<td>Opening sites, visit capacity, drug supply</td>
+<td>Recruitment time, supply waste</td>
+</tr>
+<tr>
+<td>Telescopes and beamlines</td>
+<td>Re-planning after weather or downtime</td>
+<td>Useful observation time</td>
+</tr>
+</tbody>
+</table>
+<p>Published work shows different parts of the pattern:</p>
+<ul>
+<li><strong>Semiconductor manufacturing.</strong> In a <a href="https://www.informs-sim.org/wsc25papers/inv161.pdf">panel at the Winter Simulation Conference 2025</a>, experts describe how simulation moved from offline studies towards near-real-time decisions, such as the production schedule for the next four hours, with data pulled automatically from factory systems. <a href="../2026-10-05-simulation-in-semiconductor-manufacturing/">What Can You Predict in a Wafer Fab?</a> looks at published results.</li>
+<li><strong>Emergency departments.</strong> <a href="https://doi.org/10.1007/978-3-032-29924-6_55">Planas et al. (2026)</a> use a digital twin, calibrated with historical data from a hospital, to predict overload and search for a better staffing. For a simulated surge of 30 patients, they found that two to three hours remain to act. The benefit was shown in simulation, not in the running hospital.</li>
+<li><strong>Production and transport.</strong> <a href="https://arxiv.org/abs/2608.09343">Li and Li (2026)</a> let a language model improve scheduling heuristics by analyzing traces of the worst simulated runs. In a single simulated case, the median improvement over conventional methods was about 14 to 15 points on a scale of 100.</li>
+</ul>
+<p>In research, there is another benefit: a model with its assumptions, seeds and history in a repository is a <em>reproducible</em> result, which others can check and extend.</p>
+<h3 id="where-to-expect-improvements">Where to expect improvements</h3>
+<p>The potential depends on your process, and we would not trust a general percentage. The example does show where to look:</p>
+<ul>
+<li><strong>From a fixed crew to a simple plan</strong> (EUR 806 to EUR 636 per shift on the tuning shifts): the largest step in our example, and it needs no prediction at run time. Take it first.</li>
+<li><strong>From a simple plan to prediction</strong> (EUR 661 to EUR 552 per shift on the test shifts): pays off if decisions take effect with a delay, and days differ from each other.</li>
+<li><strong>From yearly to weekly model updates</strong>: we did not measure this one. It is plausible that it matters most, because outdated assumptions affect every decision.</li>
+</ul>
+<p>If a simple rule performs as well as the predictive controller, use the rule. That is a good result as well.</p>
+<h2 id="limits">What to be careful about</h2>
+<ul>
+<li><strong>The numbers are for a made-up station.</strong> They show how the method works, not what you will save.</li>
+<li><strong>The controller had a good forecast.</strong> Its forecast has the right shape, and is only off by the unknown level of the day. This was already enough to lose on the busiest days. With a wrong forecast, the advantage will shrink, or turn into a loss.</li>
+<li><strong>Prediction takes time.</strong> One decision with 30 branches took about three seconds, using eight parallel processes. That is fine for a decision every half hour, but not for one every second.</li>
+</ul>
+<h2 id="why-kalasim">Why <code>kalasim</code> fits</h2>
+<p>This section is for those who choose the tools. Agents can work with any simulation framework that is based on code, and popular ones have an advantage: there are more examples to learn from. In a <a href="https://arxiv.org/abs/2611.10602">benchmark from November 2026</a>, an agent did very well with a widely used Python library. We have not measured whether agents work better with <code>kalasim</code>. We can explain, however, which of its properties helped with the packing station:</p>
+<table>
+<thead>
+<tr>
+<th>What the agent has to do</th>
+<th>What helps in <code>kalasim</code></th>
+<th>What is common elsewhere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Get quick feedback on mistakes</td>
+<td>Kotlin is statically typed, so many mistakes are reported before anything runs</td>
+<td>With dynamic languages, they often show up at run time, or not at all</td>
+</tr>
+<tr>
+<td>Get units right</td>
+<td>Durations have units: <code>hold(15.minutes)</code></td>
+<td>Plain numbers, with the unit in a comment or in someone's head</td>
+</tr>
+<tr>
+<td>Stay close to the requirements</td>
+<td><a href="../../component/">Process descriptions</a> with <code>request</code>, <code>hold</code> and <code>wait</code>, and rich <a href="../../resource/">resource</a> semantics</td>
+<td>Event handlers, or basic primitives that each model has to extend</td>
+</tr>
+<tr>
+<td>Find out what happened</td>
+<td><a href="../../events/">Events</a> and <a href="../../monitors/">metrics</a> are recorded for components and resources</td>
+<td>Logging and statistics written for each model</td>
+</tr>
+<tr>
+<td>Compare policies in a fair way</td>
+<td>Randomness belongs to the simulation, and runs are repeatable</td>
+<td>Often possible, but left to the modeler</td>
+</tr>
+<tr>
+<td>Look ahead from the current state</td>
+<td><a href="../../exploration/"><code>explore()</code></a> branches a running model, including orders in progress</td>
+<td>Copying or rebuilding the state by hand, or restarting from the beginning</td>
+</tr>
+<tr>
+<td>Explain a decision</td>
+<td>Recorded explorations can be replayed in a debugger</td>
+<td>Rerunning and adding print statements</td>
+</tr>
+</tbody>
+</table>
+<p>The last two rows matter most for predictive operations. The model that was validated is also the model that looks ahead. There is no second, simplified version for decisions that could drift away from the first one.</p>
+<p>None of this prevents silent errors. The mistake with the random numbers was made with <code>kalasim</code> as well: the first random numbers for neighboring seeds such as 1, 2 and 3 are almost the same, which is a property of the random generator of the JDK, and seeds have to be mixed to avoid it. Good tools make the loop faster, but the acceptance criteria make it converge.</p>
+<h2 id="getting-started">How to start</h2>
+<ol>
+<li>Pick one recurring decision that people currently make by experience.</li>
+<li>Check which events are recorded, and close the gaps. This takes the longest, so start early.</li>
+<li>Write down purpose, process, objective and acceptance criteria. Ask your agent what is missing.</li>
+<li>Let the agent build the model and the tests, and validate it with data it has not seen.</li>
+<li>Compare simple policies. Look ahead only if they leave something to gain.</li>
+<li>Put everything in a repository from day one, and let changes arrive as pull requests.</li>
+</ol>
+<p>The guide to <a href="../2026-12-29-agentic-simulation-development/">agentic simulation development</a> explains these steps in detail, and comes with a template to start from.</p>
+<p>The <a href="../../setup/">setup</a> guide explains how to add <code>kalasim</code> to a project, and the <a href="../../examples/">examples</a> are good material for you and your agent. We would love to hear what you build in the <a href="https://github.com/holgerbrandl/kalasim/discussions">discussion forum</a>.</p>
+<h2 id="model-insights">The model in pictures</h2>
+<p>Three figures summarize what we learned from the packing station.</p>
+<p><strong>What happens during a shift?</strong> The reactive policy calls packers once the queue is already long, and the timetable keeps people at the station even if there is little to do. The predictive controller starts to add packers as the peak begins, and sends them home soon after. This shift cost EUR 696 with the reactive policy, EUR 627 with the timetable, and EUR 554 with the predictive controller.</p>
+<p><img alt="Waiting orders and flex packers during one shift, for the reactive, timetable and predictive policy" src="../2026-12-20-predict-operational-decisions_files/shift_timeline.png" /></p>
+<p><strong>When does looking ahead pay off?</strong> In most shifts, the predictive controller is the cheapest. On the two quietest days the reactive policy is at least as good, and on the three busiest ones the timetable wins, because the controller expects a normal day.</p>
+<p><img alt="Cost per shift by number of orders, for the three policies" src="../2026-12-20-predict-operational-decisions_files/cost_by_demand.png" /></p>
+<p><strong>Can the model be trusted?</strong> If the assumptions are right, most recorded waits are within the predicted range. If packing takes just 10% longer than assumed, most of them are above it.</p>
+<p><img alt="Recorded waits and prediction intervals of the backtest, with a right and a wrong assumption" src="../2026-12-20-predict-operational-decisions_files/backtest.png" /></p>
+<p><code>kalasim</code> records queues, capacities and states while a model is running, so a first plot often takes a single line:</p>
+<div class="highlight"><pre><span></span><code><span class="n">station</span><span class="p">.</span><span class="na">packers</span><span class="p">.</span><span class="na">requesters</span><span class="p">.</span><span class="na">queueLengthTimeline</span><span class="p">.</span><span class="na">display</span><span class="p">()</span>
+</code></pre></div>
+<p>The figures above were created with <a href="https://github.com/holgerbrandl/kravis">kravis</a>, one of the supported <a href="../../visualization/">visualization</a> libraries. Their <a href="https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/packing/PackingPlots.kt">source code</a> is part of the example.</p>
+<hr />
+<p><em>This article was written by an AI (Claude), with some help from the maintainer of the <code>kalasim</code> repository. The AI also wrote the example model and its tests, and ran the experiments behind the reported results.</em></p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:costs">
+<p>All parameters are invented for this example. The end-of-shift charge is also applied at the end of each lookahead.&#160;<a class="footnote-backref" href="#fnref:costs" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2027 Holger Brandl
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/holgerbrandl" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/holgerbrandl" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://linkedin.com/in/holgerbrandl/" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.expand", "navigation.instant", "navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-arrowheads.js"></script>
+      
+    
+  </body>
+</html>

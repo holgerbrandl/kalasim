@@ -1,0 +1,4000 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Why a simulation should look ahead before it makes a decision, what you gain from it, and how little it takes. With an animated example.">
+      
+      
+        <meta name="author" content="Holger Brandl">
+      
+      
+        <link rel="canonical" href="https://www.kalasim.org/articles/2026-12-31-simulation-snapshots/">
+      
+      
+        <link rel="prev" href="../articles/">
+      
+      
+        <link rel="next" href="../2026-12-31-des-visualization/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/logo/kalasim-icon-64.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Let Your Simulation Try Every Option Before It Decides - kalasim - discrete event simulator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    
+    
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="kalasim">
+    <meta property="og:title" content="Let Your Simulation Try Every Option Before It Decides">
+    <meta property="og:description" content="Why a simulation should look ahead before it makes a decision, what you gain from it, and how little it takes. With an animated example.">
+    <meta property="og:url" content="https://www.kalasim.org/articles/2026-12-31-simulation-snapshots/">
+    <meta property="og:image" content="https://www.kalasim.org/articles/2026-12-31-simulation-snapshots_files/social_preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Let Your Simulation Try Every Option Before It Decides">
+    <meta name="twitter:description" content="Why a simulation should look ahead before it makes a decision, what you gain from it, and how little it takes. With an animated example.">
+    <meta name="twitter:image" content="https://www.kalasim.org/articles/2026-12-31-simulation-snapshots_files/social_preview.jpg">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="pink">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#let-your-simulation-try-every-option-before-it-decides" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="kalasim - discrete event simulator" class="md-header__button md-logo" aria-label="kalasim - discrete event simulator" data-md-component="logo">
+      
+  <img src="../../images/logo/kalasim-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            kalasim - discrete event simulator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Let Your Simulation Try Every Option Before It Decides
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="pink"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="pink"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/holgerbrandl/kalasim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    holgerbrandl/kalasim
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../basics/" class="md-tabs__link">
+          
+  
+  
+  Basics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../analysis/" class="md-tabs__link">
+          
+  
+  
+  Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../articles/" class="md-tabs__link">
+          
+  
+  
+  Articles
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../examples/" class="md-tabs__link">
+          
+  
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../advanced/" class="md-tabs__link">
+          
+  
+  
+  Advanced
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../about/" class="md-tabs__link">
+          
+  
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="kalasim - discrete event simulator" class="md-nav__button md-logo" aria-label="kalasim - discrete event simulator" data-md-component="logo">
+      
+  <img src="../../images/logo/kalasim-logo-dark.svg" alt="logo">
+
+    </a>
+    kalasim - discrete event simulator
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/holgerbrandl/kalasim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    holgerbrandl/kalasim
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's New?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../component/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Articles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Articles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Let Your Simulation Try Every Option Before It Decides
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Let Your Simulation Try Every Option Before It Decides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problem-statement-replicating-the-state-of-a-running-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem statement: replicating the state of a running simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related work
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Related work">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#online-simulation-cloning-and-rollout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Online simulation, cloning, and rollout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-prediction-support-across-simulation-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested prediction support across simulation tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#programming-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Programming interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshots-of-the-entire-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshots of the entire program
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-of-a-single-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution of a single decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-components-that-look-ahead-at-the-same-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent components that look ahead at the same time
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#loop-sorter-one-decision-unknown-repair-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loop sorter: one decision, unknown repair time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#packing-station-a-decision-every-30-minutes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Packing station: a decision every 30 minutes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discussion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discussion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-means-for-predictions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this means for predictions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples-and-source-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples and source code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion-why-nested-prediction-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusion: why nested prediction matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-31-des-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discrete-Event Simulation Visualization in 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-31-omniverse-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Simulation to 3D Factory: Visualize a Model with NVIDIA Omniverse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-29-kalasim-v14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-29-agentic-simulation-development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic Simulation Development: From Requirements to Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-20-predict-operational-decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predict the Impact of Operational Decisions in Hours, Not Months
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-20-loop-sorter-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Study: From a Loop Sorter to an Entire Warehouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-10-05-simulation-in-semiconductor-manufacturing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What Can You Predict in a Wafer Fab?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-03-04-kalasim-v13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-01-03-kalasim-v12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2024
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2024
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2024-10-15-kalasim-v10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2023
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2023
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2023-12-19-kalasim-v012/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2023-08-30-kalasim-v011/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2023-06-13-kalasim-v010/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2023-04-14-kalasim-v09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2022
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2022
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2022-11-25-kalasim-at-wsc22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSC22
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2022-09-27-kalasim-v08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../animation/lunar_mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lunar Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2021
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2021
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2021-11-27-kalasim-v07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2021-02-13-kalasim-v06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2021-01-12-kalasim-v05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2021-01-05-kalasim-v04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/car/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/bank_office/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bank Office
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/movie_theater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Movie Theater
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/car_wash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car Wash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/atm_queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ATM Queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/gas_station/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gas Station
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/bridge_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bridge Game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/machine_parts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Parts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/machine_shop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Shop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/dining_philosophers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dining Philosophers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/office_tower/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Office Tower
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/ferryman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ferryman
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/emergency_room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Emergency Room
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../animation/lunar_mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lunar Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/callcenter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/smt_factory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMT Factory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/parcel_sorting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parcel Sorting and Palletizing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/adaptive-capacity-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Capacity Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/loop_sorter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop Sorter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../exploration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Exploration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    About
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problem-statement-replicating-the-state-of-a-running-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem statement: replicating the state of a running simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#related-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Related work
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Related work">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#online-simulation-cloning-and-rollout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Online simulation, cloning, and rollout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nested-prediction-support-across-simulation-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nested prediction support across simulation tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Method
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Method">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#programming-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Programming interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshots-of-the-entire-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshots of the entire program
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution-of-a-single-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution of a single decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#independent-components-that-look-ahead-at-the-same-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Independent components that look ahead at the same time
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#loop-sorter-one-decision-unknown-repair-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loop sorter: one decision, unknown repair time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#packing-station-a-decision-every-30-minutes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Packing station: a decision every 30 minutes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discussion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discussion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-this-means-for-predictions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this means for predictions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limitations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples-and-source-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples and source code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion-why-nested-prediction-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conclusion: why nested prediction matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="let-your-simulation-try-every-option-before-it-decides">Let Your Simulation Try Every Option Before It Decides</h1>
+<p><em>Better decisions inside your model, without inventing yet another rule. December 31, 2026</em></p>
+<div class="admonition abstract">
+<p class="admonition-title">Abstract</p>
+<p>Discrete-event simulations contain decisions, and most models make them with fixed rules. An alternative is to try each option from the current state, and to continue with the best one. This <em>nested prediction</em> requires a copy of the running simulation, which is hard to create for most simulators. With <code>explore()</code>, <code>kalasim</code> takes a snapshot of the entire program instead, using CRaC and the Warp engine of the Azul JDK. Models are written as usual, and a look-ahead is a function call that returns ordinary values. In a packing station, it reduced the costs per shift by 16% compared to the best of three tuned rules. We describe the problem, related work, the method and its limits.</p>
+</div>
+<p><img alt="Timeline: at 10:00, the simulation predicts the cost of three options, goes back, and continues with the best one. Below, the objects, tracking metrics and processes of the simulation change from minute to minute, and have to be copied as they are at 10:00" class="center" id="nested-prediction" src="../2026-12-31-simulation-snapshots_files/going_back.svg" /></p>
+<p align="center">
+<i>The simulation tries three options, goes back, and continues with the best one. This is only possible with a copy of its full state.</i>
+</p>
+
+<h2 id="introduction">Introduction</h2>
+<p>A loop sorter moves parcels in a circle, until each one leaves through the exit for its destination. Now, one of these exits fails. Should the sorter continue, slow down, or should people sort by hand? If you are building a simulation of this sorter, you have to answer this question, because the model needs to know what to do next.</p>
+<p>Usually, the answer is a rule: <em>if more than 20 parcels are waiting, sort by hand</em>. But why 20? And is it still right if the repair takes only two minutes?</p>
+<p>What if the model could simply try all three, starting from exactly this situation, and pick the best one?</p>
+<p>Every model contains decisions: which job is next, when to call additional people, how to respond to a breakdown. As a simulation practitioner, you probably know these three ways to deal with them, and their limits:</p>
+<ul>
+<li><strong>Write a rule.</strong> It reacts to what it sees now, such as the length of a queue. It does not see the consequences, and somebody has to find good thresholds.</li>
+<li><strong>Compare complete runs.</strong> Run the model once per strategy, and take the best. This tells you which strategy is best <em>on average</em>, but not which one is best <em>right now</em>.</li>
+<li><strong>Restart for each option.</strong> To test three options at noon, simulate the morning three times. For one decision, this is fine. But every further decision multiplies the number of runs.</li>
+</ul>
+<p>The common problem is that you can't stop a running model, try something, and go back.</p>
+<p>This article is about a model that can. A simulation is a prediction. If it tries its options before it decides, it makes <em>predictions within a prediction</em>, or nested predictions. Afterwards, it goes back to the moment of the decision, and continues with the best option, as shown in the <a href="#nested-prediction">chart above</a>. In <code>kalasim</code>, this is what <code>explore()</code> does.</p>
+<p>We first look at <a href="#problem-statement-replicating-the-state-of-a-running-simulation">why this is difficult</a>, and at <a href="#related-work">how others approach it</a>. Then, we explain <a href="#method">how <code>explore()</code> works</a>, show <a href="#results">results</a> from two models, and <a href="#discussion">discuss</a> what they mean in practice.</p>
+<h2 id="problem-statement-replicating-the-state-of-a-running-simulation">Problem statement: replicating the state of a running simulation</h2>
+<p>To go back to the moment of a decision, a simulation needs a copy of its state at this moment. The state evolves with every step. When an exit of the loop sorter fails after 10 minutes, all processes are in the middle of something. Copying some numbers is easy. But a running simulation is more than its numbers. Take the process that sorts parcels once per minute:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">var</span><span class="w"> </span><span class="nv">minute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">sorter</span><span class="p">.</span><span class="na">sort</span><span class="p">(</span><span class="n">minute</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="m">1.</span><span class="n">minutes</span><span class="p">)</span><span class="w">     </span><span class="c1">// &lt;- paused here when the exit fails</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>At this moment, the process is paused in the middle of its code. To copy it, you need the line at which it stopped, <em>and</em> its local variable <code>minute</code>. The same applies to all other processes, their scheduled events, the queues, claimed resources, and the state of the random number generators.</p>
+<p>Programming languages usually provide no way to copy a paused function. This is why many simulators can't do it, or require you to write the model in a different way.</p>
+<p>For four processes, you could still find a workaround. But a model of a real plant can have thousands of them, along with queues, claimed resources and scheduled events that refer to each other. Their state changes with every step, and copying it piece by piece is not realistic.</p>
+<p>There are three technical options to replicate the state:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>How it works</th>
+<th>Strength</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Persistence</strong></td>
+<td>The model writes its objects to a file or a database, and loads them again</td>
+<td>Small files, which can be inspected and kept</td>
+<td>Each part of the model has to support it. Paused processes usually can't be saved</td>
+</tr>
+<tr>
+<td><strong>Forking</strong></td>
+<td>The operating system duplicates the running process, for example with <code>fork()</code> on Linux</td>
+<td>Very fast, and includes paused processes</td>
+<td>The copy exists only while it runs. Programs with several threads, such as a JVM, can't be forked safely</td>
+</tr>
+<tr>
+<td><strong>Snapshotting</strong></td>
+<td>The entire process is written to an image, and restored from it</td>
+<td>Includes everything, and can be restored as often as needed, also later</td>
+<td>Images are large, and the runtime environment has to support it</td>
+</tr>
+</tbody>
+</table>
+<p>Persistence works on the level of the model, so the effort grows with its complexity. Forking and snapshotting work on the level of the process, and don't need to know what is inside. <code>kalasim</code> runs on the JVM, and therefore uses <a href="#snapshots-of-the-entire-program">snapshots</a>.</p>
+<p>Replicating the state is only one part. To be useful in everyday modeling, we expect four things from a solution:</p>
+<ol>
+<li><strong>No instrumentation.</strong> Processes, resources and your own classes are written as usual.</li>
+<li><strong>The model decides.</strong> Any process can branch the simulation at any time, without a script from outside.</li>
+<li><strong>Results come back.</strong> They are ordinary values, and the next line of code can use them.</li>
+<li><strong>It works at any depth.</strong> A future can explore its own futures.</li>
+</ol>
+<h2 id="related-work">Related work</h2>
+<h3 id="online-simulation-cloning-and-rollout">Online simulation, cloning, and rollout</h3>
+<p>Looking ahead with a simulation is not a new idea. Researchers in industrial engineering and simulation have worked on it for decades:</p>
+<ul>
+<li><strong>Simulation as a controller.</strong> In 1989, Wu and Wysk <a href="https://doi.org/10.1080/00207548908942642">used simulation to control a flexible manufacturing system</a>. It compares several dispatching rules for the current state of the shop floor, and applies the best one.</li>
+<li><strong>Cloning.</strong> In 1997, Hybinette and Fujimoto proposed to <a href="https://www.informs-sim.org/wsc97papers/0444.PDF">clone parallel simulations</a> at decision points, to compute "different futures".</li>
+<li><strong>Online simulation.</strong> Here, a simulation runs alongside the real system, and forecasts are started from its current state. Hanisch, Tolujew and Schulze <a href="https://www.informs-sim.org/wsc05papers/222.pdf">described this in 2005</a> with a parent model, from which child models are created. They also named the obstacle: "not all simulation software is capable of creating a copy of the running model".</li>
+<li><strong>Symbiotic simulation.</strong> Simulation and real system support each other. Aydt and others <a href="https://doi.org/10.1109/WSC.2008.4736137">showed in 2008</a> how to start a what-if analysis <em>before</em> a critical situation occurs, with an example from semiconductor manufacturing.</li>
+<li><strong>Rollout.</strong> This method from optimization starts with a simple rule. It tries each option for the next step, continues with the simple rule afterwards, and picks the best. Under certain conditions, the result is <a href="https://www.mit.edu/~dimitrib/Rollouts_Survey.pdf">guaranteed to be better</a> than the simple rule, or at least as good. The <a href="../2026-12-20-predict-operational-decisions/">packing station</a> works like this.</li>
+</ul>
+<p>So the value of looking ahead is well established. What makes it difficult in practice is the copy of the running model.</p>
+<p>The user guide has <a href="../../exploration/#3-relationship-to-operations-research">more references</a>, for example about rolling-horizon planning and simulation optimization.</p>
+<h3 id="nested-prediction-support-across-simulation-tools">Nested prediction support across simulation tools</h3>
+<p>How do existing tools support this, and what is left for you to do? We looked at public documentation and papers about well-known tools in December 2026:</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>For example</th>
+<th>What you have to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Save and load the state</strong></td>
+<td><a href="https://anylogic.help/anylogic/running/snapshots.html">AnyLogic</a>, <a href="https://www.mathworks.com/help/simevents/ug/save-simevents-simulation-operating-point.html">Simulink/SimEvents</a>, <a href="https://forums.autodesk.com/t5/flexsim-forum/saving-model-with-3d-run-completion/m-p/13507684">FlexSim</a>, <a href="https://gama-platform.org/wiki/next/Save-and-restore-simulations">GAMA</a></td>
+<td>Save the state, load it for each option, and collect the results, by hand or with a script</td>
+</tr>
+<tr>
+<td><strong>Reset the model</strong></td>
+<td>SLX, as described in a <a href="https://www.informs-sim.org/wsc05papers/222.pdf">paper from 2005</a></td>
+<td>Set a checkpoint, simulate one option, reset the model, and repeat for the next one</td>
+</tr>
+<tr>
+<td><strong>Run copies as separate processes</strong></td>
+<td><a href="https://www.siemens.com/en-us/products/tecnomatix/plant-simulation-software/">Siemens Plant Simulation</a>, described in the <a href="https://www.informs-sim.org/wsc05papers/222.pdf">same paper</a> under its former name eM-Plant</td>
+<td>Create child models from a running parent model, let them run ahead in parallel, and compare their forecasts</td>
+</tr>
+<tr>
+<td><strong>Make the model serializable</strong></td>
+<td><a href="https://doi.org/10.21105/joss.08502">SerializableSimpy</a>, <a href="https://people.cs.gmu.edu/~eclab/projects/mason/classdocs.22/sim/engine/SimState.html">MASON</a>, also AnyLogic</td>
+<td>Write the model such that all of its objects can be saved. SerializableSimpy replaces paused processes with functions for this reason</td>
+</tr>
+<tr>
+<td><strong>Fork the process yourself</strong></td>
+<td><a href="https://groups.google.com/g/python-simpy/c/2BUnpxDWbO4">SimPy</a> with <code>os.fork()</code>, <a href="https://gem5.googlesource.com/public/gem5/+/master/src/python/m5/simulate.py">gem5</a> for computer architectures</td>
+<td>Write the branching yourself, and in SimPy also a way to get the results back. SimPy has no built-in methods for this</td>
+</tr>
+<tr>
+<td><strong>Branch within the library</strong></td>
+<td><a href="https://hackage.haskell.org/package/aivika-branches">Aivika</a> for Haskell</td>
+<td>Write the model with special types that support branches. Results are returned, as with <code>explore()</code></td>
+</tr>
+<tr>
+<td><strong><code>explore()</code></strong></td>
+<td><code>kalasim</code></td>
+<td>Call it, and return a result</td>
+</tr>
+</tbody>
+</table>
+<p>For Plant Simulation, we rely on the paper from 2005, as we did not find the feature in the current public documentation.</p>
+<p>Several of these tools can create a copy. But we found none that meets all four requirements, apart from <code>explore()</code>. The closest relative we found is Aivika, which also returns results from branches. There, a model has to be written for this purpose, whereas <code>explore()</code> works with ordinary code. In addition, it runs futures in parallel, and records them for <a href="../../exploration/#7-execution-journal-and-deterministic-replay">replay</a>.</p>
+<p>This is a brief survey and not a complete one. If you know of a similar tool, please <a href="https://github.com/holgerbrandl/kalasim/issues">tell us</a>.</p>
+<h2 id="method">Method</h2>
+<p><code>explore()</code> combines a small programming interface with snapshots of the entire program. We start with what you write, and then look at what happens when it runs.</p>
+<h3 id="programming-interface">Programming interface</h3>
+<p>If you can write a process in <code>kalasim</code>, you can use <code>explore()</code>. This is the decision about the failed sorter exit:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="n">strategies</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">strategy</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">sorter</span><span class="p">.</span><span class="na">strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strategy</span>
+<span class="w">    </span><span class="n">Repair</span><span class="p">(</span><span class="n">sorter</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span>
+<span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="m">30.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">    </span><span class="n">sorter</span><span class="p">.</span><span class="na">outcome</span><span class="p">(</span><span class="n">before</span><span class="p">,</span><span class="w"> </span><span class="n">strategy</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">).</span><span class="na">cost</span>
+<span class="p">}</span>
+
+<span class="n">sorter</span><span class="p">.</span><span class="na">strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">results</span><span class="p">.</span><span class="na">minBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">result</span><span class="w"> </span><span class="p">}.</span><span class="na">alternative</span>
+</code></pre></div>
+<p>In plain words: for each strategy, repair the exit after 10 minutes, simulate the next half hour, and return the cost. Then use the strategy with the lowest cost.</p>
+<p>After that, the simulation continues at minute 10, as if nothing had happened. Of everything that was tried, only the results remain: 260.50 for continuing, 300.50 for slowing down, and 168.60 for sorting by hand.</p>
+<p>If you develop models, you will notice what is <em>not</em> in this code: no snapshots, no files, no processes to start, and nothing to clean up. There is not much to learn either:</p>
+<ul>
+<li><strong>It reads like a loop.</strong> It is similar to <code>strategies.map { ... }</code>, but each strategy gets its own copy of the simulation.</li>
+<li><strong>The block is ordinary model code.</strong> Use <code>hold()</code>, <code>request()</code>, and all your components, just like anywhere else. You can change whatever you like, because the original will not notice.</li>
+<li><strong>Results have a type.</strong> Return a number or your own data class. The compiler knows what it is, and so does the auto-completion of your IDE.</li>
+<li><strong>The rest of the model stays as it is.</strong> No base class, no annotations, no <code>save()</code> and <code>load()</code>. You can add a look-ahead to an existing model by changing just the process that makes the decision.</li>
+<li><strong>It can be debugged.</strong> Set a breakpoint in the block, and replay the future you are interested in. This works on any operating system with a regular JDK.</li>
+</ul>
+<p>What remains is some setup, once per model. The start of the program needs to enable the exploration:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">launch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WorkerRun</span><span class="p">.</span><span class="na">open</span><span class="p">(</span><span class="s">"example.MyModelKt"</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+
+<span class="n">createSimulation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">enableExploration</span><span class="p">(</span><span class="n">launch</span><span class="p">.</span><span class="na">backend</span><span class="p">)</span>
+<span class="w">    </span><span class="c1">// your model</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The simulation is then run with a small launcher. The user guide shows a <a href="../../exploration/#worker-entry-point">complete example</a>.</p>
+<h3 id="snapshots-of-the-entire-program">Snapshots of the entire program</h3>
+<p><code>kalasim</code> does not try to copy the individual parts of a simulation. It takes a snapshot of the <strong>entire program</strong>, no matter how complex the model is:</p>
+<p><img alt="Content of the snapshot: model objects, event queue, paused processes, call stack and the Java runtime" class="center" src="../2026-12-31-simulation-snapshots_files/snapshot_content.png" /></p>
+<p align="center">
+<i>The snapshot is written by <code>explore()</code> at minute 10, and contains everything the program knows.</i>
+</p>
+
+<p>This is possible thanks to the <strong>Azul JDK</strong>. Azul initiated <a href="https://www.azul.com/products/components/crac/">CRaC</a> (Coordinated Restore at Checkpoint), an OpenJDK project to start Java applications faster: a running program is saved once, and then restored whenever it is needed. The Azul Zulu builds of OpenJDK with CRaC also include <a href="https://docs.azul.com/crac/usage/crac-engines">Warp</a>, the engine that <code>explore()</code> uses to write and to restore its snapshots. It does not need any additional privileges, so you can run it as a normal user.</p>
+<p>A snapshot can be started as often as needed, and each copy continues at the very same line. CRaC was made for faster starts. We use it to start <em>futures</em>.</p>
+<h3 id="execution-of-a-single-decision">Execution of a single decision</h3>
+<p>The animation shows how a snapshot is used to try three strategies, and how the simulation continues:</p>
+<iframe src="../2026-12-31-simulation-snapshots_files/explore_animation.html" title="Animation: how explore() copies a running simulation" style="width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: .3rem" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+
+<p align="center">
+<i>Press play, or step through it with the arrows. It takes about 90 seconds. <a href="../2026-12-31-simulation-snapshots_files/explore_animation.html" target="_blank">Open in a new tab</a></i>
+</p>
+
+<p>With <code>explore()</code>, the simulation is handed over from one <strong>model instance</strong> to the next. Each instance is a complete and independent copy of the model, which runs in its own Java process (JVM). This is why the animation shows them separately: they share nothing, so whatever happens in one of them has no effect on the others. Each instance executes one <strong>segment</strong> of the code:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// instance 1</span>
+<span class="n">hold</span><span class="p">(</span><span class="m">10.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="n">sorter</span><span class="p">.</span><span class="na">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">before</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sorter</span><span class="p">.</span><span class="na">counters</span>
+
+<span class="kd">val</span><span class="w"> </span><span class="nv">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="n">strategies</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">strategy</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="c1">// ---- snapshot: instance 1 ends, 2, 3 and 4 start here ----</span>
+<span class="w">    </span><span class="n">sorter</span><span class="p">.</span><span class="na">strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strategy</span>
+<span class="w">    </span><span class="n">Repair</span><span class="p">(</span><span class="n">sorter</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span>
+<span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="m">30.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">    </span><span class="n">sorter</span><span class="p">.</span><span class="na">outcome</span><span class="p">(</span><span class="n">before</span><span class="p">,</span><span class="w"> </span><span class="n">strategy</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">).</span><span class="na">cost</span>
+<span class="w">    </span><span class="c1">// ---- result: instance 2, 3 and 4 end ----</span>
+<span class="p">}</span>
+
+<span class="c1">// ---- instance 5 starts from the snapshot, and continues here ----</span>
+<span class="n">sorter</span><span class="p">.</span><span class="na">strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">results</span><span class="p">.</span><span class="na">minBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">result</span><span class="w"> </span><span class="p">}.</span><span class="na">alternative</span>
+<span class="n">Repair</span><span class="p">(</span><span class="n">sorter</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">)</span>
+<span class="n">hold</span><span class="p">(</span><span class="m">30.</span><span class="n">minutes</span><span class="p">)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Instance</th>
+<th>Starts from</th>
+<th>Simulates</th>
+<th>Ends with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The start of the program</td>
+<td>Minute 0 to 10</td>
+<td>The snapshot</td>
+</tr>
+<tr>
+<td>2, 3, 4</td>
+<td>The snapshot, and "try this strategy"</td>
+<td>Minute 10 to 40</td>
+<td>A result</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The same snapshot, and the three results</td>
+<td>Minute 10 to the end</td>
+<td>The end of the simulation</td>
+</tr>
+</tbody>
+</table>
+<p>The key is what happens inside of <code>explore()</code>. Instance 1 calls it, but never returns from it. All other instances wake up in the middle of this call, because this is where the snapshot was taken. Then, each of them is told how to go on:</p>
+<p><img alt="Three model instances are started from the same snapshot, and each one is told to try another option" class="center" src="../2026-12-31-simulation-snapshots_files/try_option.png" /></p>
+<p align="center">
+<i>Instance 2, 3 and 4 start from the same snapshot, but each one is told to try another strategy.</i>
+</p>
+
+<ul>
+<li><strong>"Try this strategy."</strong> The instance enters the block. At its end, it hands over the result, and is gone. It never gets to the code below.</li>
+<li><strong>"Here are the results."</strong> The instance skips the block, and <code>explore()</code> returns the results.</li>
+</ul>
+<p><img alt="Instance 5 continues with the best option at minute 10, while all other instances have ended" class="center" src="../2026-12-31-simulation-snapshots_files/continuation.png" /></p>
+<p align="center">
+<i>Instance 5 continues at minute 10 with the best strategy. All other instances are gone, only their results are left.</i>
+</p>
+
+<p>This is why the model can be written as if it were a single program. Instance 5 has no memory of the futures, because it was never part of them. Its clock still shows minute 10, and its parcels are where they were when the exit failed.</p>
+<h3 id="independent-components-that-look-ahead-at-the-same-time">Independent components that look ahead at the same time</h3>
+<p>Real models contain more than one decision, and often in different components. Here, <code>SorterControl</code> responds to the failed sorter exit at minute 10, and <code>ShiftLead</code> calls additional packers at minute 25. Both use <code>explore()</code>, and neither knows about the other.</p>
+<p>What if one of them has to decide while the other one is still looking ahead? <code>SorterControl</code> looks 30 minutes ahead, until minute 40. So <code>ShiftLead</code> has to decide <em>within</em> its futures:</p>
+<iframe src="../2026-12-31-simulation-snapshots_files/two_components.html" title="Animation: one component calls explore() while another one is looking ahead" style="width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: .3rem" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+
+<p align="center">
+<i>ShiftLead looks ahead within the futures of SorterControl. <a href="../2026-12-31-simulation-snapshots_files/two_components.html" target="_blank">Open in a new tab</a></i>
+</p>
+
+<p>A snapshot always contains the entire simulation, and not just the component that calls <code>explore()</code>. So <code>ShiftLead</code> is part of each future of the sorter, reaches its own <code>explore()</code> there, and creates futures of a future:</p>
+<table>
+<thead>
+<tr>
+<th>Instance</th>
+<th>Starts from</th>
+<th>Simulates</th>
+<th>Ends with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The start of the program</td>
+<td>Minute 0 to 10</td>
+<td>Snapshot 1, by <code>SorterControl</code></td>
+</tr>
+<tr>
+<td>2, 3</td>
+<td>Snapshot 1, and a sorter strategy</td>
+<td>Minute 10 to 25</td>
+<td>Snapshot 2 and 3, by <code>ShiftLead</code></td>
+</tr>
+<tr>
+<td>4 to 7</td>
+<td>Snapshot 2 or 3, and a number of packers</td>
+<td>Minute 25 to 35</td>
+<td>A result for <code>ShiftLead</code></td>
+</tr>
+<tr>
+<td>8, 9</td>
+<td>Snapshot 2 or 3, and the results for <code>ShiftLead</code></td>
+<td>Minute 25 to 40</td>
+<td>A result for <code>SorterControl</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Snapshot 1, and the results for <code>SorterControl</code></td>
+<td>Minute 10 to 25</td>
+<td>Snapshot 4, by <code>ShiftLead</code></td>
+</tr>
+<tr>
+<td>11, 12</td>
+<td>Snapshot 4, and a number of packers</td>
+<td>Minute 25 to 35</td>
+<td>A result for <code>ShiftLead</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Snapshot 4, and the results for <code>ShiftLead</code></td>
+<td>Minute 25 to 40</td>
+<td>The end of the simulation</td>
+</tr>
+</tbody>
+</table>
+<p>Instance 1, 10 and 13 are the actual simulation. All others are futures. Two things are worth noting:</p>
+<ul>
+<li><strong>Futures contain good decisions, too.</strong> <code>SorterControl</code> compares its strategies under the assumption that <code>ShiftLead</code> will respond in the best way.</li>
+<li><strong><code>ShiftLead</code> decides again.</strong> What it chose in the futures is gone with them. In the actual simulation, it looks ahead once more, from the actual situation at minute 25.</li>
+</ul>
+<p>You don't have to write any code for this. The simulation clock determines which component is next, and thus whether one look-ahead takes place within another. If <code>SorterControl</code> looked only 10 minutes ahead, its futures would end before minute 25. Then, both decisions would simply follow each other, with 7 instances instead of 13.</p>
+<div class="admonition warning">
+<p class="admonition-title">The inner look-ahead has to end first</p>
+<p>If <code>SorterControl</code> looked 20 minutes ahead, its block would end at minute 30, while <code>ShiftLead</code> is still looking ahead until minute 35. This is currently not supported, and the run stops with the error "Wrong branch completion". So choose the time spans such that the look-ahead that starts later ends earlier, or that they don't overlap at all. The user guide has more about <a href="../../exploration/#several-explore-calls-in-different-component-processes">several controllers</a>.</p>
+</div>
+<h2 id="results">Results</h2>
+<p>We use two models, which are both part of the <a href="#examples-and-source-code">examples</a>. The first one makes a single decision under uncertainty, and the second one decides again and again.</p>
+<h3 id="loop-sorter-one-decision-unknown-repair-time">Loop sorter: one decision, unknown repair time</h3>
+<p>An exit of the sorter fails, and nobody knows how long the repair will take. The <a href="../../examples/loop_sorter/">full example</a> combines three strategies with three repair times, which results in nine futures of the same moment:</p>
+<p><img alt="Waiting parcels and parcels on the conveyor over time, for each strategy and repair time" src="../../examples/loop_sorter_files/explored_futures.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th style="text-align: right;">Average cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Continue</td>
+<td style="text-align: right;">EUR 348</td>
+</tr>
+<tr>
+<td>Slow down</td>
+<td style="text-align: right;">EUR 363</td>
+</tr>
+<tr>
+<td><strong>Sort by hand</strong></td>
+<td style="text-align: right;"><strong>EUR 212</strong></td>
+</tr>
+</tbody>
+</table>
+<p>No strategy is always right. Continuing is the cheapest option if the repair takes 2 minutes. For 10 or 20 minutes, it is sorting by hand.</p>
+<p>The spread matters as well. Continuing costs between EUR 95 and 688, depending on the repair, and sorting by hand between EUR 103 and 363. So sorting by hand is slightly more expensive if all goes well, but a much safer choice. A single forecast would have hidden this.</p>
+<h3 id="packing-station-a-decision-every-30-minutes">Packing station: a decision every 30 minutes</h3>
+<p>In the <a href="../2026-12-20-predict-operational-decisions/">packing station</a>, the model decides when to call additional people. We compared it with three tuned rules, for the same station and the same 20 test shifts:</p>
+<table>
+<thead>
+<tr>
+<th>Decision by</th>
+<th style="text-align: right;">Cost per shift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best of three tuned rules</td>
+<td style="text-align: right;">EUR 661</td>
+</tr>
+<tr>
+<td><strong>Looking ahead every 30 minutes</strong></td>
+<td style="text-align: right;"><strong>EUR 552</strong></td>
+</tr>
+</tbody>
+</table>
+<p>This is 16% less. Looking ahead was not better every time, though: in the three busiest shifts, a simple timetable won.</p>
+<h2 id="discussion">Discussion</h2>
+<h3 id="what-this-means-for-predictions">What this means for predictions</h3>
+<p>An ordinary simulation run answers the question: <em>what happens if everybody follows the rules in the model?</em> With nested predictions, the model can also answer: <em>what happens next if we do this, and what if we do that?</em> This improves the result in three ways:</p>
+<ul>
+<li><strong>Predictions start from the present.</strong> An average over many runs describes a typical day. A decision at 10:00 is about <em>this</em> day, with these parcels on the conveyor and these machines occupied. Each future starts with all of it, so there is no warm-up and no simplified copy of the state.</li>
+<li><strong>They show how certain the consequences are.</strong> As in the loop sorter, each option can be tried in several scenarios, to find one that is good in most of them.</li>
+<li><strong>They include good decisions.</strong> The performance of a system depends on how it is controlled. If a model contains a poor rule, it predicts the performance of the poor rule, and you may buy capacity which you don't need.</li>
+</ul>
+<p>Even the futures can look ahead, because <code>explore()</code> can be used within <code>explore()</code>. So a prediction can take into account that you will be able to react later on.</p>
+<h3 id="limitations">Limitations</h3>
+<p>A snapshot of everything has its price:</p>
+<ul>
+<li><strong>It needs Linux or WSL2</strong>, and an <a href="https://www.azul.com/downloads/?package=jdk-crac#zulu">Azul JDK with CRaC</a> and its Warp engine. Replay works everywhere.</li>
+<li><strong>Results need to be convertible to JSON.</strong> This is the case for numbers, texts, and simple data classes.</li>
+<li><strong>Snapshots are large, and numbers multiply.</strong> Each one contains the entire program. 10 options with 10 scenarios each already require 122 model instances, one after another or in parallel. For a small model, it can be faster to start each option from the beginning.</li>
+<li><strong>Only the memory is copied.</strong> Files, databases and network calls are not undone.</li>
+<li><strong>It tries what you suggest.</strong> Finding good options, and enough scenarios, is still up to you.</li>
+<li><strong>It is not connected to the real system.</strong> <code>explore()</code> starts from the state of the simulation, and not from live data. This connection is up to you.</li>
+</ul>
+<h2 id="examples-and-source-code">Examples and source code</h2>
+<p>All examples are part of the <a href="https://github.com/holgerbrandl/kalasim/tree/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples"><code>kalasim</code> repository</a>. Start with the first one:</p>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Decision</th>
+<th style="text-align: center;">Nested</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hello explore</strong></td>
+<td>How fast to drive with a limited amount of fuel?</td>
+<td style="text-align: center;"></td>
+<td><a href="https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/HelloExplore.kt"><code>HelloExplore.kt</code></a></td>
+</tr>
+<tr>
+<td><strong><a href="../../examples/loop_sorter/">Loop sorter</a></strong></td>
+<td>How to respond if an exit of the sorter fails?</td>
+<td style="text-align: center;">yes</td>
+<td><a href="https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/parcels/LoopSorter.kt"><code>LoopSorter.kt</code></a></td>
+</tr>
+<tr>
+<td><strong><a href="../../examples/adaptive-capacity-planning/">Adaptive capacity planning</a></strong></td>
+<td>How much capacity to provide for a random workload?</td>
+<td style="text-align: center;">yes</td>
+<td><a href="https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/AdaptiveCapacityPlanning.kt"><code>AdaptiveCapacityPlanning.kt</code></a></td>
+</tr>
+<tr>
+<td><strong><a href="../2026-12-20-predict-operational-decisions/">Packing station</a></strong></td>
+<td>When to call additional people?</td>
+<td style="text-align: center;"></td>
+<td><a href="https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/packing/PackingStation.kt"><code>PackingStation.kt</code></a></td>
+</tr>
+<tr>
+<td><strong>Production line</strong></td>
+<td>How to staff three stages, and which job to do next?</td>
+<td style="text-align: center;">yes</td>
+<td><a href="https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/ProductionDemo.kt"><code>ProductionDemo.kt</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>The user guide covers the details:</p>
+<ul>
+<li><a href="../../exploration/#4-modeling-a-rolling-horizon-controller">Modeling a controller</a> with <code>explore()</code></li>
+<li><a href="../../exploration/#5-running-an-exploration-experiment">Setup</a> of the JDK, WSL2 and IntelliJ</li>
+<li><a href="../../exploration/#6-technical-execution-concept-crac-and-warp">How it works internally</a>, including several controllers in one model</li>
+<li><a href="../../exploration/#7-execution-journal-and-deterministic-replay">Replay and debugging</a> of a single future</li>
+</ul>
+<h2 id="conclusion-why-nested-prediction-matters">Conclusion: why nested prediction matters</h2>
+<p><strong>Why it is needed.</strong> Many decisions in a simulation depend on the situation, and a fixed rule can't foresee what they lead to. If the rule is poor, so is the prediction of the entire model. Trying the options from the current state replaces guesswork with a comparison. In the packing station, this reduced the costs by 16% compared to the best tuned rule.</p>
+<p><strong>What makes it special.</strong> Other tools can save, reset or copy a running model, and research has asked for this for decades. But we found no other tool that combines all of it: ordinary model code without any preparation, a decision made by the model itself, results as ordinary values, and futures that can explore their own futures.</p>
+<p><strong>Why it is exciting.</strong> Your model can stop at any moment, visit several futures, and come back with the answer. A complete running program is copied for this, with every queue, every half-finished process and every random number generator. In your code, it is one function call.</p>
+<p><strong>Where it helps.</strong> Use it for decisions <em>during</em> a run: which job to do next, how to respond to congestion, when to call additional people, or whether to service a machine now or later. To compare fixed designs, such as three or four machines, complete runs are still the better tool.</p>
+<p>So the next time you are about to write <code>if (queue.size &gt; 20)</code>, let your simulation find out instead.</p>
+<hr />
+<p><em>This article was written by Holger Brandl and Claude (AI). The AI also created the animations. Curves, costs and results were computed with the loop sorter example, extended by a small packing station for the second animation. For the animations, each future was computed on a standard JVM by repeating the run up to the decision, instead of restoring a snapshot. The conveyor in the first scene is an illustration.</em></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2027 Holger Brandl
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/holgerbrandl" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/holgerbrandl" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://linkedin.com/in/holgerbrandl/" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.expand", "navigation.instant", "navigation.tabs"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-arrowheads.js"></script>
+      
+    
+  </body>
+</html>

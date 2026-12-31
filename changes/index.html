@@ -1,0 +1,3947 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Discrete event simulator with type support, dependency injection, modern persistence and logging to enable large-scale, industrial-ready simulations">
+      
+      
+        <meta name="author" content="Holger Brandl">
+      
+      
+        <link rel="canonical" href="https://www.kalasim.org/changes/">
+      
+      
+        <link rel="prev" href="../faq/">
+      
+      
+        <link rel="next" href="../basics/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/logo/kalasim-icon-64.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>What's New? - kalasim - discrete event simulator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="pink">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#release-history" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="kalasim - discrete event simulator" class="md-header__button md-logo" aria-label="kalasim - discrete event simulator" data-md-component="logo">
+      
+  <img src="../images/logo/kalasim-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            kalasim - discrete event simulator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              What's New?
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="pink"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="pink"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/holgerbrandl/kalasim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    holgerbrandl/kalasim
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href=".." class="md-tabs__link">
+          
+  
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../basics/" class="md-tabs__link">
+          
+  
+  
+  Basics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../analysis/" class="md-tabs__link">
+          
+  
+  
+  Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../articles/articles/" class="md-tabs__link">
+          
+  
+  
+  Articles
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../examples/" class="md-tabs__link">
+          
+  
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../advanced/" class="md-tabs__link">
+          
+  
+  
+  Advanced
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../about/" class="md-tabs__link">
+          
+  
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="kalasim - discrete event simulator" class="md-nav__button md-logo" aria-label="kalasim - discrete event simulator" data-md-component="logo">
+      
+  <img src="../images/logo/kalasim-logo-dark.svg" alt="logo">
+
+    </a>
+    kalasim - discrete event simulator
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/holgerbrandl/kalasim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    holgerbrandl/kalasim
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's New?
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's New?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#140" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.4.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v136" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.3.6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v131-to-v135" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.3.1 to v1.3.5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#112" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.1.1 and v1.1.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.1.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#103" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.0.1 to v1.0.6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v012" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.12
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v011" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.10
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v09" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.9
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.8
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.7
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../component/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resource/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Articles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Articles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/articles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-31-simulation-snapshots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Let Your Simulation Try Every Option Before It Decides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-31-des-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discrete-Event Simulation Visualization in 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-31-omniverse-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Simulation to 3D Factory: Visualize a Model with NVIDIA Omniverse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-29-kalasim-v14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-29-agentic-simulation-development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic Simulation Development: From Requirements to Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-20-predict-operational-decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predict the Impact of Operational Decisions in Hours, Not Months
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-20-loop-sorter-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Study: From a Loop Sorter to an Entire Warehouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-10-05-simulation-in-semiconductor-manufacturing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What Can You Predict in a Wafer Fab?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-03-04-kalasim-v13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-01-03-kalasim-v12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2024
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2024
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2024-10-15-kalasim-v10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2023
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2023
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-12-19-kalasim-v012/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-08-30-kalasim-v011/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-06-13-kalasim-v010/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-04-14-kalasim-v09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2022
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2022
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2022-11-25-kalasim-at-wsc22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSC22
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2022-09-27-kalasim-v08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/lunar_mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lunar Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2021
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2021
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-11-27-kalasim-v07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-02-13-kalasim-v06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-01-12-kalasim-v05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-01-05-kalasim-v04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/car/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/bank_office/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bank Office
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/movie_theater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Movie Theater
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/car_wash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car Wash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/atm_queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ATM Queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/gas_station/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gas Station
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/bridge_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bridge Game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/machine_parts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Parts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/machine_shop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Shop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/dining_philosophers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dining Philosophers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/office_tower/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Office Tower
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ferryman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ferryman
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/emergency_room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Emergency Room
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/lunar_mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lunar Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/callcenter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/smt_factory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMT Factory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/parcel_sorting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parcel Sorting and Palletizing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/adaptive-capacity-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Capacity Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/loop_sorter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop Sorter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exploration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Exploration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    About
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#140" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.4.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v136" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.3.6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v131-to-v135" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.3.1 to v1.3.5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#112" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.1.1 and v1.1.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.1.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#103" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.0.1 to v1.0.6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v1.0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v012" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.12
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v011" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v010" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.10
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v09" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.9
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.8
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.7
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="release-history">Release History</h1>
+<p>This page documents all notable changes to <code>kalasim</code>. For each release, it lists changes that affect simulation models first, followed by improvements and documentation updates. Entries marked as <em>breaking</em> may require adjustments to existing models. The highlights of major releases are also summarized in the <a href="../articles/articles/">articles</a> section.</p>
+<p>Unless stated otherwise, dates refer to the release tags in the <a href="https://github.com/holgerbrandl/kalasim/tags">repository</a>.</p>
+<h2 id="140">v1.4.0</h2>
+<p>Released 2026-12-29. See the <a href="../articles/2026-12-29-kalasim-v14/">release article</a>.</p>
+<p>Speculative exploration (experimental)</p>
+<ul>
+<li>Added <code>explore()</code>, which evaluates several alternatives from the current state of a running simulation. Each alternative is simulated in isolation, and only its result is returned. See <a href="../exploration/">speculative exploration</a>.
+  <div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explore</span><span class="p">(</span><span class="n">listOf</span><span class="p">(</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="m">6</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">capacity</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">production</span><span class="p">.</span><span class="na">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">capacity</span>
+<span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="m">60.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">    </span><span class="n">production</span><span class="p">.</span><span class="na">cost</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="n">production</span><span class="p">.</span><span class="na">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">results</span><span class="p">.</span><span class="na">minBy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">result</span><span class="w"> </span><span class="p">}.</span><span class="na">alternative</span>
+</code></pre></div></li>
+<li>Explorations can be nested, e.g. to assess each decision under several scenarios</li>
+<li>Added the optional module <code>kalasim-explore</code>, which runs the alternatives in parallel. It requires Linux or WSL2, and an Azul Zulu JDK 25 with CRaC and Warp. Without a registered backend, <code>explore()</code> fails with an <code>ExplorationNotEnabledException</code>.</li>
+<li>Recorded explorations can be <a href="../exploration/#7-execution-journal-and-deterministic-replay">replayed</a> and debugged in a regular JVM on any platform</li>
+</ul>
+<p>Improvements and fixes</p>
+<ul>
+<li>Fixed the wall-time event rate of <code>BusMetrics</code>, which was always reported as 0. Rates are now logged only while the simulation is running, and intervals below one second are supported.</li>
+<li>Fixed <code>BusMetrics.stop()</code>, which did not terminate the logging thread</li>
+<li><em>Breaking</em>: <code>BusMetrics.eventRateWT</code> now uses <code>kotlin.time.Instant</code> instead of <code>kotlinx.datetime.Instant</code>, and the counter <code>eventCountWT</code> is no longer public</li>
+<li><em>Breaking</em>: Updated to Kotlin 2.4.21. Projects that use <code>kalasim</code> need Kotlin 2.3 or later.</li>
+</ul>
+<p>Documentation</p>
+<ul>
+<li>Revised the user guide, including the chapters about <a href="../component/">components</a>, <a href="../resource/">resources</a>, <a href="../state/">states</a> and <a href="../monitors/">monitors</a></li>
+<li>Added the examples <a href="../examples/loop_sorter/">Loop Sorter</a> and <a href="../examples/adaptive-capacity-planning/">adaptive capacity planning</a></li>
+<li>Added <a href="../articles/articles/">articles</a> about agentic simulation development, operational decisions and semiconductor manufacturing, a warehouse case study, and summaries of earlier releases</li>
+<li>Migrated the COVID-19, state machine, hospital and lunar mining simulations to the current API</li>
+</ul>
+<h2 id="v136">v1.3.6</h2>
+<p>Released 2026-11-01</p>
+<ul>
+<li><em>Breaking</em>: Java 25 is required. Projects that depend on Java 21 can use v1.3.5.</li>
+<li>Updated dependencies, including Kotlin 2.3.21</li>
+</ul>
+<h2 id="v131-to-v135">v1.3.1 to v1.3.5</h2>
+<p>Released between 2026-04-02 and 2026-04-10</p>
+<ul>
+<li>Added the <a href="../basics/#numeric-distributions">binomial distribution</a>, e.g. to sample the number of defective items in a lot: <code>binomial(trials = 100, probability = 0.02)</code></li>
+<li>Added <code>defaultLimitMode</code> to <code>Resource</code>, which defines how requests that exceed the capacity are handled by default. See <a href="../resource/#capacity-limit-modes">capacity limit modes</a>.</li>
+<li>A <code>request()</code> with an empty list of resources is now honored immediately</li>
+<li>Fixed the processing of pending requests for resources whose requesters no longer have an active request</li>
+<li>Added the parameters <code>enableInternalMetrics</code> and <code>keepHistory</code> to <code>MM1Queue</code>, and <code>keepHistory</code> to <code>MMcQueue</code></li>
+<li><em>Breaking</em>: <code>CapacityLimitMode</code> is now a top-level type, and no longer nested in <code>Component</code></li>
+</ul>
+<h2 id="v13">v1.3</h2>
+<p>Released 2026-03-04. See the <a href="../articles/2026-03-04-kalasim-v13/">release article</a>.</p>
+<p>Changes to the API</p>
+<ul>
+<li><em>Breaking</em>: <code>SimTime</code> is now an alias for <code>kotlin.time.Instant</code> from the Kotlin standard library, and no longer for <code>kotlinx.datetime.Instant</code></li>
+<li><em>Breaking</em>: Reworked <code>Rate</code>. It is now based on <code>DurationUnit</code>, and can be created with <code>perSecond</code>, <code>perMinute</code> and <code>perHour</code>, e.g. <code>exponential(12.perHour)</code>.</li>
+<li>Exponential and normal distributions can be defined without a simulation context, and thus be passed as parameters to a model
+  <div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">sim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EmergencyRoom</span><span class="p">(</span>
+<span class="w">    </span><span class="n">patientArrival</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">exponential</span><span class="p">(</span><span class="m">8.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">sim</span><span class="p">.</span><span class="na">run</span><span class="p">(</span><span class="m">3.</span><span class="n">days</span><span class="p">)</span>
+</code></pre></div></li>
+<li>The <code>description</code> of an interaction can be provided as a lambda. It is evaluated only if needed, which reduces the run time of models with many interactions.
+  <div class="highlight"><pre><span></span><code><span class="n">hold</span><span class="p">(</span>
+<span class="w">    </span><span class="m">3.</span><span class="n">hours</span><span class="p">,</span>
+<span class="w">    </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"Surgery of patient </span><span class="si">$</span><span class="n">patient</span><span class="s"> by doctor </span><span class="si">$</span><span class="n">doctor</span><span class="s">"</span><span class="w"> </span><span class="p">}</span>
+<span class="p">)</span>
+</code></pre></div></li>
+<li>Added <code>clip()</code> to extract a time range from a <a href="../monitors/#slicing-of-monitors"><code>MetricTimeline</code></a> or a <code>CategoryTimeline</code>
+  <div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">firstDay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">timeline</span><span class="p">.</span><span class="na">clip</span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">env</span><span class="p">.</span><span class="na">startDate</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1.</span><span class="n">days</span><span class="p">)</span>
+</code></pre></div></li>
+</ul>
+<p>Bundled models</p>
+<ul>
+<li>Fixed <code>MMcQueue</code> and <code>MM1Queue</code>, which interpreted the arrival and service rates as mean durations. Results obtained with earlier versions should be recomputed.</li>
+<li>Disabled internal metrics by default in <code>MMcQueue</code></li>
+</ul>
+<p>Documentation</p>
+<ul>
+<li>Extended the <a href="../examples/emergency_room/">emergency room</a> example with a description of the process, its objectives, and visualizations</li>
+</ul>
+<h2 id="12">v1.2</h2>
+<p>Released 2026-01-03. See the <a href="../articles/2026-01-03-kalasim-v12/">release article</a>.</p>
+<ul>
+<li>Considerably reduced the time to create components, in particular for models with more than a million <a href="../component/">components</a><ul>
+<li>Process definitions are detected once per class, and cached</li>
+<li>The consistency check of process definitions is limited to the <a href="../advanced/#internal-state-validation">assertion mode</a> <code>FULL</code></li>
+</ul>
+</li>
+<li><em>Breaking</em>: Introduced the interface <code>EnvProvider</code> to connect components with their simulation environment. It replaces the constructor parameter <code>koin</code> of components, resources, states and collections.</li>
+</ul>
+<h2 id="112">v1.1.1 and v1.1.2</h2>
+<p>Released 2026-01-02</p>
+<ul>
+<li><em>Breaking</em>: Java 21 is required</li>
+<li>Fixed <code>interrupt()</code> and <code>resume()</code> for components that are <a href="../component/#wait">waiting</a> for a state</li>
+<li>Updated dependencies</li>
+</ul>
+<h2 id="110">v1.1.0</h2>
+<p>Released 2025-11-28</p>
+<ul>
+<li><em>Breaking</em>: Registering a second <a href="../basics/#dependency-injection">dependency</a> of the same type (and qualifier) in an <code>Environment</code> is now rejected with an error</li>
+<li><em>Breaking</em>: Removed the deprecated properties <code>nowWT</code> and <code>nowTT</code> from <code>Environment</code>. Use <code>now</code> instead.</li>
+<li>Updated dependencies, including Koin 4.1 and Kotlin 2.2</li>
+</ul>
+<h2 id="103">v1.0.1 to v1.0.6</h2>
+<p>Released between 2024-11-21 and 2025-06-11</p>
+<ul>
+<li><em>Breaking</em>: Java 17 is required (v1.0.1)</li>
+<li>Added slicing to <code>CategoryTimeline</code>. The methods <code>summed()</code> and <code>valueDistribution()</code> accept a time range. See <a href="../monitors/#slicing-of-monitors">slicing of monitors</a> (v1.0.3).</li>
+<li>Fixed the event order for listeners that log events themselves. All listeners now receive events in the same order (v1.0.4).</li>
+<li>Added internal accessors for the event queue and the event listeners of an <code>Environment</code>, to support the inspection of running simulations (v1.0.6)</li>
+</ul>
+<h2 id="10">v1.0</h2>
+<p>Released 2024-10-15. See the <a href="../articles/2024-10-15-kalasim-v10/">release article</a>.</p>
+<ul>
+<li><em>Breaking</em>: Moved visualization and notebook support into separate modules. The core library no longer depends on plotting libraries. See <a href="../visualization/">visualization</a>.</li>
+<li>Exponential distributions can be defined by a <code>Rate</code>, i.e. by the number of events per time unit</li>
+<li>Added <code>Environment.runtime</code>, which provides the simulation time elapsed since the start of the simulation</li>
+<li>Deprecated further functions that accept plain numbers as durations</li>
+<li>Updated to Kotlin 2.0, and migrated the tests to JUnit 5</li>
+</ul>
+<h2 id="v012">v0.12</h2>
+<p>Released 2023-12-19 as v0.12.100, with updates until v0.12.109 on 2024-06-13. See the <a href="../articles/2023-12-19-kalasim-v012/">release article</a>.</p>
+<p>Changes to the API</p>
+<ul>
+<li><em>Breaking</em>: Simulation time is now expressed by <code>org.kalasim.SimTime</code>, an alias for <code>kotlinx.datetime.Instant</code>. Models can thus use calendar dates and times directly. <code>org.kalasim.TickTime</code> is still available for backward compatibility, but requires an opt-in, or the use of <code>TickedComponent</code>.</li>
+<li>Simplified the configuration of <a href="../advanced/#continuous-simulation">tracking</a> for timelines and statistics. It can be set with constructor parameters, in addition to the defaults of the environment.</li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/68">#68</a> Extended the <a href="../monitors/#monitors-arithmetics">arithmetics of metric timelines</a> to support numbers as operands</li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/65">#65</a> Added <a href="../events/#bus-metrics">statistics</a> about the internal event bus</li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/69">#69</a> Processes with arguments can be <a href="../component/#activate">activated</a> in a type-safe manner</li>
+</ul>
+<p>Improvements</p>
+<ul>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/71">#71</a> Fixed <code>join()</code>, which did not wait for the given components</li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/51">#51</a> Added <code>description</code> to <a href="../component/#wait"><code>wait()</code></a> for more informative event logs</li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/56">#56</a> Improved the support for <a href="../basics/#duration-distributions">duration distributions</a></li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/54">#54</a> Metric timelines can be visualized for a selected time range</li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/67">#67</a>, <a href="https://github.com/holgerbrandl/kalasim/issues/64">#64</a> Added checks to prevent context violations when branching component processes</li>
+<li>Added <code>Environment.getOrNull&lt;T&gt;()</code> to check if a dependency has been registered</li>
+<li>Fixed the rectification of normal distributions, which ensures that sampled values are not negative (v0.12.104)</li>
+<li>Listeners for <a href="../state/">state</a> changes can be removed (v0.12.108)</li>
+</ul>
+<p>Documentation</p>
+<ul>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/46">#46</a> Clarified the use of <code>collect()</code> with a filter</li>
+<li>Completed the <a href="../examples/callcenter/">call center</a> example</li>
+</ul>
+<h2 id="v011">v0.11</h2>
+<p>Released 2023-08-30, with updates until v0.11.6 on 2023-10-19. See the <a href="../articles/2023-08-30-kalasim-v011/">release article</a>.</p>
+<ul>
+<li>Improved the performance of event processing</li>
+<li>Added <code>join(components: List&lt;Component&gt;)</code> to wait for other components to finish. Note that it does not work as intended before v0.12, see <a href="https://github.com/holgerbrandl/kalasim/issues/71">#71</a>.</li>
+<li>Added the extension <code>Int.weeks</code> to express durations in weeks</li>
+<li>Added <code>sum()</code> for lists of metric timelines (v0.11.5)</li>
+</ul>
+<p>Documentation</p>
+<ul>
+<li>New example: Shipyard, a model of multi-level assembly</li>
+</ul>
+<h2 id="v010">v0.10</h2>
+<p>Released 2023-06-13. See the <a href="../articles/2023-06-13-kalasim-v010/">release article</a>.</p>
+<ul>
+<li><em>Breaking</em>: Renamed <code>enableConsoleLogger</code> to <code>enableComponentLogger</code></li>
+<li>Tick metrics and the component logger can be <a href="../basics/#configuring-a-simulation">configured</a> within the scope of an environment</li>
+<li>Normal and triangular distributions can be defined by durations</li>
+<li>Added <code>MMcQueue</code>, which generalizes <code>MM1Queue</code> to multiple servers</li>
+<li>Made <a href="../basics/#dependency-injection">dependency injection</a> more robust</li>
+<li>Added a benchmark suite and reporting based on JMH</li>
+</ul>
+<p>Documentation</p>
+<ul>
+<li>Continued the migration from <code>Number</code> to <code>Duration</code> in <code>hold()</code>, <code>wait()</code> and other interactions</li>
+</ul>
+<h2 id="v09">v0.9</h2>
+<p>Released 2023-04-14. See the <a href="../articles/2023-04-14-kalasim-v09/">release article</a>.</p>
+<p>Major changes</p>
+<ul>
+<li><em>Breaking</em>: <a href="https://github.com/holgerbrandl/kalasim/issues/49">#49</a> The API favors <code>kotlin.time.Duration</code> to express durations. Previously, plain numbers were used, which was a frequent source of confusion in larger simulation models. Every simulation environment now has a <code>DurationUnit</code>, which defaults to minutes.</li>
+<li>Introduced <a href="https://kotlinlang.org/docs/opt-in-requirements.html">opt-in</a> annotations to discourage the use of plain numbers as durations in interaction functions such as <code>hold()</code></li>
+<li><em>Breaking</em>: Replaced <code>java.time.Instant</code> with <code>kotlinx.datetime.Instant</code></li>
+<li>Durations can be sampled directly from distributions
+  <div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">serviceTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uniform</span><span class="p">(</span><span class="m">5.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="m">2.</span><span class="n">hours</span><span class="p">)</span>
+<span class="n">serviceTime</span><span class="p">()</span><span class="w"> </span><span class="c1">// returns a Duration</span>
+</code></pre></div></li>
+</ul>
+<p>Improvements</p>
+<ul>
+<li><code>shuffled()</code> and <code>random()</code> for collections use the random generator of the simulation when called within simulation entities. This makes randomized decisions reproducible.</li>
+<li>Added listeners for <a href="../state/">state</a> changes</li>
+</ul>
+<h2 id="v08">v0.8</h2>
+<p>Released 2022-09-27. See the <a href="../articles/2022-09-27-kalasim-v08/">release article</a>.</p>
+<p>Major changes</p>
+<ul>
+<li>Added <a href="../resource/#request-honor-policies">honor policies</a> to configure the order in which pending requests are honored
+  <div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Resource</span><span class="p">(</span><span class="n">honorPolicy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RequestHonorPolicy</span><span class="p">.</span><span class="na">StrictFCFS</span><span class="p">)</span>
+</code></pre></div></li>
+<li>Added <a href="../monitors/#monitors-arithmetics">arithmetics for timelines</a>, to combine metric timelines with each other</li>
+<li>Added <a href="../resource/#capacity-limit-modes">capacity limit modes</a> for requests that exceed the capacity of a resource
+  <div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">tank</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DepletableResource</span><span class="p">(</span><span class="n">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="n">initialLevel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">60</span><span class="p">)</span>
+
+<span class="n">put</span><span class="p">(</span><span class="n">tank</span><span class="p">,</span><span class="w"> </span><span class="m">50</span><span class="p">,</span><span class="w"> </span><span class="n">capacityLimitMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CapacityLimitMode</span><span class="p">.</span><span class="na">CAP</span><span class="p">)</span>
+</code></pre></div></li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/23">#23</a> Added support for the duration extensions of <a href="https://blog.jetbrains.com/kotlin/2021/11/kotlin-1-6-0-is-released/">Kotlin 1.6</a>, such as <code>2.hours</code> or <code>3.minutes</code>. <code>java.time.Instant</code> and <code>kotlin.time.Duration</code> can be used in <code>Component.hold()</code> and <code>Environment.run()</code>.
+  <div class="highlight"><pre><span></span><code><span class="n">createSimulation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Resource</span><span class="p">(</span><span class="n">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">request</span><span class="p">(</span><span class="n">driver</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">hold</span><span class="p">(</span><span class="m">23.</span><span class="n">minutes</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">hold</span><span class="p">(</span><span class="m">3.</span><span class="n">hours</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}.</span><span class="na">run</span><span class="p">(</span><span class="m">2.5</span><span class="p">.</span><span class="na">days</span><span class="p">)</span><span class="w"> </span><span class="c1">// fractional values are supported</span>
+</code></pre></div></li>
+</ul>
+<p>Improvements</p>
+<ul>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/37">#37</a> Simplified the <a href="../component/#activate">activation of processes</a> in process definitions</li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/34">#34</a> Added <a href="../basics/#continuous-distributions">triangular distributions</a></li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/43">#43</a> <code>wait()</code> accepts <a href="../state/#predicate-testing">predicates</a> directly</li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/27">#27</a> Made resource events more informative and consistent. They include a request id to simplify bottleneck analyses.</li>
+<li>Added <code>RequestScopeContext</code> to the honor block of <code>request()</code>, which includes the time <code>requestingSince</code></li>
+<li><a href="https://github.com/holgerbrandl/kalasim/pull/35">#35</a> Improved the support for asynchronous event consumption (contributed by <a href="https://github.com/pambrose">pambrose</a>)</li>
+<li>Reduced the memory requirements of <a href="../resource/">resource</a> monitoring by 50%, by deriving <code>occupancy</code> and <code>availability</code> with <a href="../monitors/#monitors-arithmetics">timeline arithmetics</a></li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/38">#38</a> Extended the API for <a href="../resource/#depletable-resources">depletable resources</a></li>
+<li>Added <code>ComponentQueue.asSortedList()</code>, which returns a sorted copy of the underlying priority queue</li>
+<li>Migrated data frame support from <a href="https://github.com/holgerbrandl/krangl">krangl</a> to <a href="https://github.com/Kotlin/dataframe">Kotlin DataFrame</a></li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/47">#47</a> Added <a href="../component/">automatic indexing</a> of entity names, to allow for more descriptive names</li>
+<li><a href="https://github.com/holgerbrandl/kalasim/pull/50">#50</a> Fixed <a href="../state/#state-change-triggers"><code>trigger()</code></a></li>
+<li>Added more event types, and improved <a href="../events/">structured logging</a></li>
+<li><a href="https://github.com/holgerbrandl/kalasim/pull/28">#28</a> Added an API to <a href="../basics/#enumerations">sample UUIDs</a> with the random generator of the simulation</li>
+<li>Added <code>capacity</code> to <a href="../collections/">component collections</a></li>
+<li>Reworked the <a href="../basics/#randomness-distributions">distribution API</a> to simplify controlled randomization in process models</li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/53">#53</a> <code>MetricTimeline</code> is generic with respect to its <a href="../analysis/#monitors">value type</a></li>
+</ul>
+<p>Breaking changes</p>
+<ul>
+<li>Renamed all <code>info</code> attributes to <code>snapshot</code>, to better convey their purpose</li>
+<li>Unified the names of <a href="../resource/">resource</a> attributes</li>
+<li>Removed <code>Resource.release()</code>, because its semantics were incomplete and unclear</li>
+</ul>
+<p>Documentation</p>
+<ul>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/38">#38</a> Rewrote the <a href="../examples/gas_station/">gas station</a> example to illustrate the use of <a href="../resource/#depletable-resources">depletable resources</a></li>
+<li>New example: <a href="../animation/lunar_mining/">Lunar Mining</a>, which illustrates the animation module</li>
+<li>New example workbook: <a href="https://datalore.jetbrains.com/view/notebook/k1y5ufCMLdAWZOu1ztU2fV">Extended Traffic</a></li>
+<li>Added a model description and an animation to <a href="../examples/office_tower/">The Office Tower</a></li>
+</ul>
+<h2 id="v07">v0.7</h2>
+<p>Released 2021-11-27. See the <a href="../articles/2021-11-27-kalasim-v07/">release article</a>.</p>
+<p>Major changes</p>
+<ul>
+<li>Reworked the API for events and metrics logging</li>
+<li>Introduced <a href="../collections/#list"><code>ComponentList</code></a></li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/9">#9</a> Added a monitor for <a href="../advanced/#operational-control">tick metrics</a></li>
+<li>Added the attributes <a href="../resource/#timeline"><code>timeline</code></a> and <a href="../resource/#activity-log"><code>activities</code></a> to resources, to simplify the analysis of usage and capacity</li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/18">#18</a> Extended <code>display()</code> to all major components and their collections, including <code>Resource</code>, <code>Component</code>, <code>List&lt;Component&gt;</code> and <code>MetricTimeline</code></li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/20">#20</a> Added a thread-local context registry, based on <a href="https://insert-koin.io/docs/reference/koin-core/context-isolation/">Koin context isolation</a>, to run simulations in parallel</li>
+<li>Considerably improved the simulation performance</li>
+</ul>
+<p>Improvements</p>
+<ul>
+<li>A simulation can be <a href="../basics/#running-a-simulation">stopped</a> from a process definition with <code>stopSimulation()</code></li>
+<li>Introduced <code>AssertMode</code> (<code>FULL</code>, <code>LIGHT</code>, <code>OFF</code>) to configure internal <a href="../advanced/#internal-state-validation">consistency checks</a>. Disabling them improves performance by up to 20%, depending on the simulation logic.</li>
+<li>Improved the API for request priorities</li>
+<li><code>ClockSync</code> can be reconfigured at run time, to adjust the simulation speed</li>
+<li><code>ComponentQueue</code> is no longer limited to subtypes of <code>Component</code></li>
+<li>Fixed <code>oneOf</code> in <code>request()</code></li>
+<li>Added <code>RealDistribution.clip()</code>, to support zero-inflated distributions with controlled randomization</li>
+</ul>
+<p>Breaking changes</p>
+<ul>
+<li>The <code>honorBlock</code> of <code>request()</code> returns <code>Unit</code>, and provides the claimed resource as <code>it</code>
+  <div class="highlight"><pre><span></span><code><span class="n">request</span><span class="p">(</span><span class="n">doctorFoo</span><span class="p">,</span><span class="w"> </span><span class="n">doctorBar</span><span class="p">,</span><span class="w"> </span><span class="n">oneOf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">doctor</span><span class="w"> </span><span class="o">-&gt;</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"patient treated by </span><span class="si">$</span><span class="n">doctor</span><span class="s">"</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li>Removed <code>components</code> from <code>Environment</code>. The optional <code>componentCollector</code> serves as a replacement.</li>
+<li><a href="https://github.com/holgerbrandl/kalasim/issues/15">#15</a> Updated to Koin 3.1, and replaced <code>GlobalContext</code> with <code>DependencyContext</code></li>
+<li>Introduced <code>TickTime</code> across the entire API, including <code>Component.now</code> and <code>Environment.now</code>, to distinguish points in time from durations. Durations are still modeled as <code>Double</code>.</li>
+<li>Removed the redundant parameter <code>speedUp</code> from <code>ClockSync</code></li>
+<li>Renamed <code>Component.status</code> to <code>Component.componentState</code>, so that <code>status</code> can be used in domain models</li>
+<li>It is no longer required to implement <code>info</code> in <code>SimulationEntity</code></li>
+<li>Moved the API for stochastic distributions from <code>Component</code> to <code>SimulationEntity</code></li>
+<li>Removed <code>Component.setup()</code>. Use an <code>init { }</code> block instead.</li>
+<li>Migrated the release channel from JCenter to <a href="https://central.sonatype.com/artifact/com.github.holgerbrandl/kalasim">Maven Central</a></li>
+</ul>
+<p>Documentation</p>
+<ul>
+<li>New chapter about <a href="../collections/">collections</a></li>
+<li>Revised the chapter about <a href="../resource/">resources</a></li>
+<li>Rewrote the <a href="../examples/atm_queue/">ATM queue</a> example to better illustrate parallelization and generators</li>
+<li>New example: <a href="../examples/bridge_game/">Bridge Game</a></li>
+<li>New example: <a href="../examples/emergency_room/">Emergency Room</a>, a more complex simulation model</li>
+</ul>
+<h2 id="v06">v0.6</h2>
+<p>Released 2021-02-13, with updates until v0.6.6 on 2021-05-05. See the <a href="../articles/2021-02-13-kalasim-v06/">release article</a>.</p>
+<p>Major changes</p>
+<ul>
+<li>Added <code>selectResource()</code> to <a href="../resource/#resource-selection">select a resource</a> with a policy
+  <div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">doctors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Resource</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">selectResource</span><span class="p">(</span><span class="n">doctors</span><span class="p">,</span><span class="w"> </span><span class="n">policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ShortestQueue</span><span class="p">)</span>
+</code></pre></div></li>
+<li>Added the interaction <a href="../collections/#batching"><code>batch()</code></a> to group a stream of entities into batches
+  <div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">queue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ComponentQueue</span><span class="o">&lt;</span><span class="n">Customer</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="kd">val</span><span class="w"> </span><span class="nv">customers</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Customer</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">batch</span><span class="p">(</span><span class="n">queue</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10.</span><span class="n">minutes</span><span class="p">)</span>
+</code></pre></div></li>
+<li>Added <code>TickTransform</code> to convert between simulation time and wall clock time</li>
+<li>Added <a href="../analysis/#component-status">lifecycle records</a> to analyze the states of components</li>
+<li><code>ComponentGenerator</code> can generate arbitrary types, and not just components
+  <div class="highlight"><pre><span></span><code><span class="n">ComponentGenerator</span><span class="p">(</span><span class="n">uniform</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">).</span><span class="na">minutes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">counter</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="s">"order </span><span class="si">$</span><span class="n">counter</span><span class="s">"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div></li>
+<li>Added <code>forceStart</code> to <code>ComponentGenerator</code>, which defines if the first arrival takes place upon activation</li>
+<li><em>Breaking</em>: The scheduling priority is expressed by the type <code>Priority</code> (with the defaults <code>LOW</code>, <code>NORMAL</code> and <code>HIGH</code>) instead of <code>Int</code> in all interactions</li>
+<li>Added <code>MM1Queue</code>, a model of an <a href="https://en.wikipedia.org/wiki/M/M/1_queue">M/M/1 queue</a>, as first bundled simulation for experimentation and demonstration</li>
+<li>Added support for multiple <a href="../visualization/">visualization</a> libraries. Currently, <a href="https://github.com/holgerbrandl/kravis">kravis</a> and <a href="https://github.com/JetBrains/lets-plot-kotlin">lets-plot</a> are supported. See the <a href="https://nbviewer.jupyter.org/github/holgerbrandl/kalasim/blob/master/simulations/notebooks/simu-letsplot.ipynb">M/M/1 queue analysis</a> for an example.</li>
+</ul>
+<p>Improvements</p>
+<ul>
+<li>Components with equal priority are ordered by arrival time in a <code>ComponentQueue</code></li>
+<li>Added <code>priority</code> to <code>wait()</code> (v0.6.6)</li>
+</ul>
+<p>Documentation</p>
+<ul>
+<li>New example: <a href="../examples/ferryman/">The Ferryman</a></li>
+<li>New example: <a href="../examples/office_tower/">Office Tower</a></li>
+</ul>
+<h2 id="v05">v0.5</h2>
+<p>Released 2021-01-12. See the <a href="../articles/2021-01-12-kalasim-v05/">release article</a>.</p>
+<ul>
+<li>Added <a href="../resource/#depletable-resources">depletable resources</a></li>
+<li>Added an API for <a href="../basics/#randomness-distributions">statistical distributions</a></li>
+<li>Introduced structured <a href="../events/">event logging</a></li>
+<li>Added support for <a href="../advanced/#clock-synchronization">real-time simulation</a></li>
+<li>Added <code>dependency { }</code> to register dependencies in the simulation context</li>
+<li>Fixed <code>failAt</code> in <code>request()</code></li>
+</ul>
+<p>Documentation</p>
+<ul>
+<li>First <a href="https://github.com/holgerbrandl/kalasim/blob/master/simulations/notebooks/dining.ipynb">Jupyter notebook</a> example</li>
+<li>New example: <a href="../examples/dining_philosophers/">Dining Philosophers</a></li>
+<li>New example: <a href="../examples/movie_theater/">Movie Theater</a></li>
+</ul>
+<h2 id="v04">v0.4</h2>
+<p>Released 2021-01-05. See the <a href="../articles/2021-01-05-kalasim-v04/">release article</a>.</p>
+<ul>
+<li>Added the interactions <a href="../component/#interrupt"><code>interrupt()</code></a> and <a href="../component/#standby"><code>standby()</code></a></li>
+<li>Interactions suspend the process internally, which simplifies process definitions
+  <div class="highlight"><pre><span></span><code><span class="c1">// before</span>
+<span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">yield</span><span class="p">(</span><span class="n">hold</span><span class="p">(</span><span class="m">1</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// now</span>
+<span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">hold</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div></li>
+<li><code>request()</code> accepts a block, and releases the resource automatically at its end
+  <div class="highlight"><pre><span></span><code><span class="c1">// before</span>
+<span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">request</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+<span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="m">1</span><span class="p">)</span>
+<span class="w">    </span><span class="n">release</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// now</span>
+<span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">request</span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hold</span><span class="p">(</span><span class="m">1</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></li>
+<li><a href="../monitors/">Monitors</a> can be disabled and enabled</li>
+<li><em>Breaking</em>: <code>scheduledTime</code> is <code>null</code> if a component is not scheduled, and no longer <code>Double.MAX_VALUE</code></li>
+<li><code>Environment.toString()</code> provides a description in JSON format</li>
+<li>Various bug fixes</li>
+</ul>
+<p>Documentation</p>
+<ul>
+<li>Reworked the documentation and examples</li>
+</ul>
+<h2 id="v03">v0.3</h2>
+<p>Released 2020-12-20</p>
+<ul>
+<li>Reimplemented monitors</li>
+<li>Continued the reimplementation of the core API of salabim</li>
+<li>Simulations use separate Koin application contexts, and are thus independent of each other</li>
+</ul>
+<h2 id="v02">v0.2</h2>
+<ul>
+<li>Reimplemented the core examples of salabim in Kotlin</li>
+<li>Started the user guide</li>
+</ul>
+<h2 id="v01">v0.1</h2>
+<ul>
+<li>Reimplemented the component lifecycle of <a href="https://www.salabim.org/">salabim</a></li>
+<li>Added a timing API</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2027 Holger Brandl
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/holgerbrandl" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/holgerbrandl" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://linkedin.com/in/holgerbrandl/" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.expand", "navigation.instant", "navigation.tabs"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mermaid-arrowheads.js"></script>
+      
+    
+  </body>
+</html>

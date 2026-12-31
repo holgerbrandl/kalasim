@@ -1,0 +1,4033 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Discrete event simulator with type support, dependency injection, modern persistence and logging to enable large-scale, industrial-ready simulations">
+      
+      
+        <meta name="author" content="Holger Brandl">
+      
+      
+        <link rel="canonical" href="https://www.kalasim.org/resource/">
+      
+      
+        <link rel="prev" href="../component/">
+      
+      
+        <link rel="next" href="../state/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/logo/kalasim-icon-64.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Resources - kalasim - discrete event simulator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="pink">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#resources" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="kalasim - discrete event simulator" class="md-header__button md-logo" aria-label="kalasim - discrete event simulator" data-md-component="logo">
+      
+  <img src="../images/logo/kalasim-logo-dark.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            kalasim - discrete event simulator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Resources
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="pink"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="pink"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/holgerbrandl/kalasim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    holgerbrandl/kalasim
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href=".." class="md-tabs__link">
+          
+  
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../basics/" class="md-tabs__link">
+          
+  
+  
+  Basics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../analysis/" class="md-tabs__link">
+          
+  
+  
+  Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../articles/articles/" class="md-tabs__link">
+          
+  
+  
+  Articles
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../examples/" class="md-tabs__link">
+          
+  
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../advanced/" class="md-tabs__link">
+          
+  
+  
+  Advanced
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../about/" class="md-tabs__link">
+          
+  
+  
+  About
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="kalasim - discrete event simulator" class="md-nav__button md-logo" aria-label="kalasim - discrete event simulator" data-md-component="logo">
+      
+  <img src="../images/logo/kalasim-logo-dark.svg" alt="logo">
+
+    </a>
+    kalasim - discrete event simulator
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/holgerbrandl/kalasim" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    holgerbrandl/kalasim
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What's New?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../component/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Components
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#claimable-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claimable Resources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depletable-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Depletable Resources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#request-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unscoped-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unscoped Usage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#request-honor-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request Honor Policies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#request-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request Priority
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capacity-limit-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity Limit Modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiple-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple resources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resource-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resource Selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Events">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resource-event" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resource Event
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resource-activity-event" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resource Activity Event
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activity-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activity Log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pre-emptive-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-emptive Resources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Articles
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Articles
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/articles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2026
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-31-simulation-snapshots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Let Your Simulation Try Every Option Before It Decides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-31-des-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discrete-Event Simulation Visualization in 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-31-omniverse-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Simulation to 3D Factory: Visualize a Model with NVIDIA Omniverse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-29-kalasim-v14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-29-agentic-simulation-development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic Simulation Development: From Requirements to Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-20-predict-operational-decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predict the Impact of Operational Decisions in Hours, Not Months
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-12-20-loop-sorter-case-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Study: From a Loop Sorter to an Entire Warehouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-10-05-simulation-in-semiconductor-manufacturing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What Can You Predict in a Wafer Fab?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-03-04-kalasim-v13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2026-01-03-kalasim-v12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2024
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2024
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2024-10-15-kalasim-v10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v1.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2023
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2023
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-12-19-kalasim-v012/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-08-30-kalasim-v011/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-06-13-kalasim-v010/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2023-04-14-kalasim-v09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2022
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2022
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2022-11-25-kalasim-at-wsc22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WSC22
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2022-09-27-kalasim-v08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/lunar_mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lunar Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2021
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2021
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-11-27-kalasim-v07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-02-13-kalasim-v06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-01-12-kalasim-v05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../articles/2021-01-05-kalasim-v04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalasim v0.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/car/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/traffic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traffic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/bank_office/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bank Office
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/movie_theater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Movie Theater
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/car_wash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Car Wash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/atm_queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ATM Queue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/gas_station/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gas Station
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/bridge_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bridge Game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/machine_parts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Parts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/machine_shop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Machine Shop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/dining_philosophers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dining Philosophers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/office_tower/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Office Tower
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/ferryman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Ferryman
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/emergency_room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Emergency Room
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/lunar_mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lunar Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/callcenter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call Center
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/smt_factory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMT Factory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/parcel_sorting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parcel Sorting and Palletizing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/adaptive-capacity-planning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive Capacity Planning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/loop_sorter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loop Sorter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exploration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Exploration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    About
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#claimable-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claimable Resources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#depletable-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Depletable Resources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#request-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request Scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#unscoped-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unscoped Usage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quantity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#request-honor-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request Honor Policies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#request-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Request Priority
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#capacity-limit-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity Limit Modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiple-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple resources
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resource-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resource Selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Events">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resource-event" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resource Event
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resource-activity-event" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resource Activity Event
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activity-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activity Log
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pre-emptive-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-emptive Resources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="resources">Resources</h1>
+<p>Resources are a powerful way of process interaction. Next to <a href="../component/#process-definition">process definitions</a>, they are usually the most important elements of a simulation. Resources model limited capacities, such as staff, machines, or storage space, which are omnipresent in business processes.</p>
+<p>A resource always has a capacity, which can be zero but not negative. It is specified when creating the resource, and can be changed later with <code>r.capacity = newCapacity</code>. Increasing the capacity may allow pending requests to be honored right away.</p>
+<!--see org.kalasim.test.RequestTests#`it should reevaluate requests upon capacity changes`-->
+
+<p>There are two types of resources:</p>
+<ul>
+<li><a href="#claimable-resources"><em>Claimable resources</em></a>, where each claim is associated with a component (the claimer), and is given back when it is released. Claimed quantities do not need to be integers.</li>
+<li><a href="#depletable-resources"><em>Depletable resources</em></a>, where only the fill level is tracked. This is most useful for modeling tanks, stocks and other quantities that are consumed and refilled.</li>
+</ul>
+<!-- todo consider to add a dedicated container type instead of anonymous resources https://simpy.readthedocs.io/en/latest/topical_guides/resources.html#containers-->
+
+<h2 id="claimable-resources">Claimable Resources</h2>
+<p>Claimable resources are declared with:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">clerks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Resource</span><span class="p">(</span><span class="s">"clerks"</span><span class="p">,</span><span class="w"> </span><span class="n">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+</code></pre></div>
+<p>The capacity defaults to <code>1</code>. Claimable resources have several properties to query their status</p>
+<div class="highlight"><pre><span></span><code><span class="n">clerks</span><span class="p">.</span><span class="na">capacity</span><span class="w">   </span><span class="c1">// current capacity</span>
+<span class="n">clerks</span><span class="p">.</span><span class="na">claimed</span><span class="w">    </span><span class="c1">// currently claimed quantity</span>
+<span class="n">clerks</span><span class="p">.</span><span class="na">available</span><span class="w">  </span><span class="c1">// currently available quantity</span>
+<span class="n">clerks</span><span class="p">.</span><span class="na">occupancy</span><span class="w">  </span><span class="c1">// claimed / capacity</span>
+
+<span class="n">clerks</span><span class="p">.</span><span class="na">requesters</span><span class="w"> </span><span class="c1">// components waiting for their request to be honored</span>
+<span class="n">clerks</span><span class="p">.</span><span class="na">claimers</span><span class="w">   </span><span class="c1">// components currently claiming from the resource</span>
+</code></pre></div>
+<p>All these properties are read-only, except for the capacity which can be adjusted dynamically</p>
+<div class="highlight"><pre><span></span><code><span class="n">clerks</span><span class="p">.</span><span class="na">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5.0</span>
+</code></pre></div>
+<p>Reducing the capacity below the currently claimed quantity does not revoke any claims. New requests are honored once enough claims have been released.</p>
+<p>Any <a href="../component/">component</a> can <a href="../component/#request"><code>request</code></a> from a resource in its <a href="../component/#process-definition">process definition</a>. The process continues once the requested quantity is available. It is also possible to request from <a href="#multiple-resources">several resources</a> at once.</p>
+<p>In the following example, two customers compete for a single clerk. The second customer remains <code>REQUESTING</code> until the first one has released its claim:</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant A as Customer 1
+    participant R as Clerk (capacity 1)
+    participant B as Customer 2
+    A-&gt;&gt;R: request
+    R--&gt;&gt;A: honored
+    Note over A: hold for service
+    B-&gt;&gt;R: request
+    Note over B: REQUESTING
+    A-&gt;&gt;R: release
+    R--&gt;&gt;B: honored
+    Note over B: hold for service
+    B-&gt;&gt;R: release</code></pre>
+<p>Both <code>requesters</code> and <code>claimers</code> are <a href="../collections/#queue">queues</a>. They are maintained by the engine and should not be modified, but are very useful for analysis.</p>
+<p>Notes</p>
+<ul>
+<li>A component can only <code>request</code> for itself, and only within its process definition. Requests are not possible for data components or main.</li>
+<li>By default, a request must not exceed the capacity of a resource. See <a href="#capacity-limit-modes">capacity limit modes</a> for alternatives.</li>
+<li>The property <code>failed</code> is reset with every <code>request</code>. It is <code>true</code> if the request was not honored in time, see <a href="../component/#request"><code>request</code></a>.</li>
+<li>List each resource just once per request. To claim more than one unit, provide a <a href="#quantity">quantity</a>.</li>
+</ul>
+<p>Some examples</p>
+<ul>
+<li><a href="../examples/bank_office/#bank-office-with-resources">Bank Office with Resources</a></li>
+<li><a href="../examples/car_wash/">Car Wash</a></li>
+<li><a href="../examples/traffic/">Traffic</a></li>
+<li><a href="../examples/gas_station/">Gas Station</a></li>
+</ul>
+<h2 id="depletable-resources">Depletable Resources</h2>
+<p>Depletable resources (sometimes also referred to as <em>anonymous</em> resources) have a fill level. In contrast to claimable resources, components do not claim and release them, but consume and refill them.</p>
+<ul>
+<li>A depletable resource can be consumed with <a href="../component/#request"><code>take()</code></a>. The component will wait until the resource contains the required quantity.</li>
+<li>A depletable resource can be refilled with <a href="../component/#request"><code>put()</code></a>. The component will wait until there is enough space left in the resource.</li>
+</ul>
+<p>To create a depletable resource, we specify its capacity and its initial fill level. The latter is optional and defaults to the capacity of the resource.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">tank</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DepletableResource</span><span class="p">(</span><span class="n">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="n">initialLevel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+
+<span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">Component</span><span class="p">(</span><span class="s">"tank truck"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">put</span><span class="p">(</span><span class="n">tank</span><span class="p">,</span><span class="w"> </span><span class="n">quantity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">Component</span><span class="p">(</span><span class="s">"car"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// wait until the tank truck has refilled the tank</span>
+<span class="w">        </span><span class="n">take</span><span class="p">(</span><span class="n">tank</span><span class="p">,</span><span class="w"> </span><span class="n">quantity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>In addition to the <code>Resource</code> properties, depletable resources have the following properties to streamline model
+building</p>
+<ul>
+<li><code>level</code> - The current fill level of the resource</li>
+<li><code>isDepleted</code> - <code>true</code> if the resource is empty (that is <code>level == 0</code>)</li>
+<li><code>isFull</code> - <code>true</code> if the resource is filled up to its capacity</li>
+</ul>
+<p>When changing the capacity of a depletable resource, its level is preserved.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>Both <code>put()</code> and <code>take()</code> are typesafe wrappers around <a href="../component/#request"><code>request()</code></a>. Internally, <code>put()</code> is a request with a negated quantity. Quantities provided to <code>put()</code> and <code>take()</code> must not be negative.</p>
+</div>
+<p>Examples using depletable resources</p>
+<ul>
+<li><a href="https://github.com/holgerbrandl/kalasim/blob/master/modules/notebook/src/test/kotlin/org/kalasim/scratch/shipyard/ShipyardRequest.kt">Shipyard</a></li>
+<li><a href="../animation/lunar_mining/">Lunar Mining</a> which models water deposits as depletable resources</li>
+<li><a href="../examples/gas_station/">Gas Station</a> where the central fuel storage is modeled as depletable resource</li>
+</ul>
+<h2 id="request-scope">Request Scope</h2>
+<p>The recommended <code>request</code> usage pattern for resources is the <em>request scope</em> which</p>
+<ol>
+<li>requests a resource,</li>
+<li>executes some action,</li>
+<li>and finally releases the claimed resources.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">request</span><span class="p">(</span><span class="n">clerks</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">//1</span>
+<span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="m">1.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"doing something"</span><span class="p">)</span><span class="w"> </span><span class="c1">//2</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">//3</span>
+</code></pre></div>
+<p>In the example, <code>kalasim</code> will release the clerks automatically at the end of the request scope.</p>
+<p>When requesting from the same resource in a nested way, the claims are merged. At the end of the inner scope, just the quantity of the inner request is released.</p>
+<h2 id="unscoped-usage">Unscoped Usage</h2>
+<p>The user can omit the request scope (not recommended and mostly not needed), and release claimed resources
+with <code>release()</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">request</span><span class="p">(</span><span class="n">clerks</span><span class="p">)</span>
+
+<span class="n">hold</span><span class="p">(</span><span class="m">1.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"doing something"</span><span class="p">)</span>
+
+<span class="n">release</span><span class="p">(</span><span class="n">clerks</span><span class="p">)</span>
+</code></pre></div>
+<p>Typically, this is only needed when claims need to be released step by step, or by another component.</p>
+<div class="highlight"><pre><span></span><code><span class="n">customer</span><span class="p">.</span><span class="na">release</span><span class="p">(</span><span class="n">clerks</span><span class="p">)</span><span class="w">     </span><span class="c1">// releases the entire quantity claimed from clerks</span>
+<span class="n">customer</span><span class="p">.</span><span class="na">release</span><span class="p">(</span><span class="n">clerks</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w">  </span><span class="c1">// releases a quantity of 2 from clerks</span>
+</code></pre></div>
+<p>After a release, all other requesting components will be checked whether their requests can be honored. When a process ends, all its remaining claims are released automatically.</p>
+<h2 id="quantity">Quantity</h2>
+<p>Some requests may need more than 1 unit from a resource. The number of requested resource units is called <em>request quantity</em>. Quantities must not be negative, but may be non-integer.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// request 1 from clerks</span>
+<span class="n">request</span><span class="p">(</span><span class="n">clerks</span><span class="p">)</span>
+
+<span class="c1">// request 2 from clerks</span>
+<span class="n">request</span><span class="p">(</span><span class="n">clerks</span><span class="p">,</span><span class="w"> </span><span class="n">quantity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+
+<span class="c1">// also, an infix version is supported</span>
+<span class="n">request</span><span class="p">(</span><span class="n">clerks</span><span class="w"> </span><span class="n">withQuantity</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+
+<span class="c1">// quantities can be decimals</span>
+<span class="n">request</span><span class="p">(</span><span class="n">clerks</span><span class="p">,</span><span class="w"> </span><span class="n">quantity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.234</span><span class="p">)</span>
+
+<span class="c1">// quantities must not be negative</span>
+<span class="n">request</span><span class="p">(</span><span class="n">clerks</span><span class="p">,</span><span class="w"> </span><span class="n">quantity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="c1">// will throw an exception!</span>
+</code></pre></div>
+<h2 id="request-honor-policies">Request Honor Policies</h2>
+<p>When requesting, it may (and will) happen that a resource is currently fully claimed, and the request can not be honored right away. Requests may even queue up, if a resource is under more demand than it can serve. To resolve competing requests in an orderly fashion, <code>kalasim</code> supports different <em>honor policies</em>. An honor policy defines the order in which competing requests are honored.</p>
+<p>Honor policies can be set for both <a href="#claimable-resources">claimable</a> and <a href="#depletable-resources">depletable resources</a>.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">mechanics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Resource</span><span class="p">(</span><span class="s">"mechanics"</span><span class="p">,</span><span class="w"> </span><span class="n">capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="n">honorPolicy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RequestHonorPolicy</span><span class="p">.</span><span class="na">SQF</span><span class="p">)</span>
+</code></pre></div>
+<p>The following policies are provided by <code>org.kalasim.RequestHonorPolicy</code>:</p>
+<ul>
+<li><strong>Strict first come, first serve</strong> (<code>StrictFCFS</code>, default): Honors requests in order of appearance. A "big" request at the head of the queue blocks all later requests, even if these are small enough to be honored already. This is the default policy, as we assume it to be the most intuitive behavior in most situations.</li>
+<li><strong>Relaxed first come, first serve</strong> (<code>RelaxedFCFS</code>): Honors requests in order of appearance, but skips those which can not be honored at the moment. Hence, small requests may overtake larger ones that are waiting longer in line.</li>
+<li><strong>Smallest quantity first</strong> (<code>SQF</code>): Honors requests by increasing quantity. This policy maximizes the number of honored requests, whereas large requests may need to wait for a long time. An example is a customer support, where jobs require one or multiple mechanics, and the company decides to serve the least staffing-intense requests first.</li>
+<li><strong>Weighted first come, first serve</strong> (<code>WeightedFCFS</code>): Orders requests by <code>alpha * waiting time / quantity</code>, where the waiting time is measured in whole minutes. The policy prefers smaller requests, but ensures that larger requests are honored eventually. The impact of waiting time and quantity can be limited with the optional parameters <code>capTimeDiffAt</code> and <code>capQuantityAt</code>. The weight is configured with <code>WeightedFCFS(alpha = 0.4)</code>. Since it scales all requests equally, its actual value does not affect their order.</li>
+<li><strong>Random order</strong> (<code>RANDOM</code>): Honors requests in a random order. Sometimes real world processes lack a structured policy to resolve concurrent demand, so it may help to understand the current situation, before working out a better planning strategy.</li>
+</ul>
+<p>See <a href="https://github.com/holgerbrandl/kalasim/blob/master/src/test/kotlin/org/kalasim/examples/api/HonorPolicy.kts"><code>HonorPolicy.kts</code></a> for an example to compare the different policies.</p>
+<p>It is not possible to provide custom <code>RequestHonorPolicy</code> implementations. More sophisticated request regimes need to be implemented as part of the model.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><a href="#request-priority">Priorities</a> always take precedence over the honor policy of a resource. Requests with a higher priority are considered first. The honor policy defines the order of requests with the same priority.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A smallest quantity first policy could also be realized by using the negated quantity as request priority. However, for sake of clarity it is recommended to use priorities to reflect actual business/domain needs, and to use the provided <code>SQF</code> as honor policy.</p>
+</div>
+<h2 id="request-priority">Request Priority</h2>
+<p>As multiple components may request the same resource, it is important to prioritize requests. This is possible by providing a request priority</p>
+<div class="highlight"><pre><span></span><code><span class="n">request</span><span class="p">(</span><span class="n">clerks</span><span class="p">,</span><span class="w"> </span><span class="n">priority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IMPORTANT</span><span class="p">)</span>
+
+<span class="c1">// or equivalently using the infix syntax</span>
+<span class="n">request</span><span class="p">(</span><span class="n">clerks</span><span class="w"> </span><span class="n">withPriority</span><span class="w"> </span><span class="n">IMPORTANT</span><span class="p">)</span>
+</code></pre></div>
+<p>Irrespective of the used <a href="#request-honor-policies">honor policy</a>, requests with a higher priority are considered first.</p>
+<p>The following priorities are predefined in <code>org.kalasim.Priority</code></p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LOWEST</code></td>
+<td>-20</td>
+</tr>
+<tr>
+<td><code>LOW</code></td>
+<td>-10</td>
+</tr>
+<tr>
+<td><code>NORMAL</code></td>
+<td>0 (default)</td>
+</tr>
+<tr>
+<td><code>IMPORTANT</code></td>
+<td>20</td>
+</tr>
+<tr>
+<td><code>CRITICAL</code></td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p>More fine-grained priorities can be created with <code>Priority(23)</code>.</p>
+<h2 id="capacity-limit-modes">Capacity Limit Modes</h2>
+<p>It may happen that the quantity of a <code>request()</code>, <code>take()</code> or <code>put()</code> exceeds the capacity of a resource, so that it could never be honored. The <code>capacityLimitMode</code> of a request defines how to handle such situations:</p>
+<ol>
+<li><code>FAIL</code> - Fail with a <code>CapacityLimitException</code>. This is the default.</li>
+<li><code>SCHEDULE</code> - Queue the request anyway, hoping for a later capacity increase.</li>
+<li><code>CAP</code> - Fill up the resource to its capacity, and discard the remaining quantity. This mode is supported for <code>put()</code> only.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">put</span><span class="p">(</span><span class="n">tank</span><span class="p">,</span><span class="w"> </span><span class="n">quantity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="n">capacityLimitMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CapacityLimitMode</span><span class="p">.</span><span class="na">CAP</span><span class="p">)</span>
+</code></pre></div>
+<p>Claimable resources can also define a default mode for all their requests with <code>Resource(capacity = 10, defaultLimitMode = CapacityLimitMode.SCHEDULE)</code>.</p>
+<p>A <code>put()</code> that is smaller than the capacity but larger than the space left will simply wait until enough has been taken from the resource.</p>
+<h2 id="multiple-resources">Multiple resources</h2>
+<p>It is also possible to request several resources at once. To do so in a typed manner, there is a small builder API consisting of <code>withQuantity</code>, <code>withPriority</code>, and <code>andPriority</code>. The following request is honored once 10 units from <code>fireBrigade</code> <strong>AND</strong> 1 from <code>ambulance</code> <strong>AND</strong> 3 from <code>police</code> are available.</p>
+<div class="highlight"><pre><span></span><code><span class="n">request</span><span class="p">(</span>
+<span class="w">    </span><span class="n">fireBrigade</span><span class="w"> </span><span class="n">withQuantity</span><span class="w"> </span><span class="m">10</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ambulance</span><span class="w"> </span><span class="n">withPriority</span><span class="w"> </span><span class="n">IMPORTANT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">police</span><span class="w"> </span><span class="n">withQuantity</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="n">andPriority</span><span class="w"> </span><span class="n">IMPORTANT</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="m">2.</span><span class="n">hours</span><span class="p">,</span><span class="w"> </span><span class="s">"rescue"</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>If just one of multiple resources is needed, we can use <code>oneOf = true</code>. The following request is honored once 1 unit from <code>r1</code> <strong>OR</strong> 3 units from <code>r2</code> are available.</p>
+<div class="highlight"><pre><span></span><code><span class="n">request</span><span class="p">(</span><span class="n">r1</span><span class="w"> </span><span class="n">withQuantity</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">r2</span><span class="w"> </span><span class="n">withQuantity</span><span class="w"> </span><span class="m">3</span><span class="p">,</span><span class="w"> </span><span class="n">oneOf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// ...</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The resources can also be provided as a <code>List</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">////ResourceGroups.kts</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.kalasim.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlin.time.Duration.Companion.minutes</span>
+
+<span class="n">createSimulation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">enableComponentLogger</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">drMeier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Resource</span><span class="p">(</span><span class="s">"Dr Meier"</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">drSchreier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Resource</span><span class="p">(</span><span class="s">"Dr Schreier"</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">doctors</span><span class="p">:</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Resource</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">drMeier</span><span class="p">,</span><span class="w"> </span><span class="n">drSchreier</span><span class="p">)</span>
+
+<span class="w">    </span><span class="k">object</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nc">Component</span><span class="p">(</span><span class="s">"patient"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// any of the doctors can provide first aid</span>
+<span class="w">            </span><span class="n">request</span><span class="p">(</span><span class="n">doctors</span><span class="p">,</span><span class="w"> </span><span class="n">oneOf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">hold</span><span class="p">(</span><span class="m">5.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"first aid"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="c1">// the patient needs brain surgery, only Dr Meier can do that</span>
+<span class="w">            </span><span class="n">request</span><span class="p">(</span><span class="n">drMeier</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">hold</span><span class="p">(</span><span class="m">10.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"brain surgery"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">run</span><span class="p">(</span><span class="m">1.</span><span class="n">hour</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Typical use cases are staff models, where certain colleagues have similar but not identical qualification. In case of the same qualification, a single resource with a <code>capacity</code> equal to the staff size is usually the better solution.</p>
+<h2 id="resource-selection">Resource Selection</h2>
+<!--https://r-simmer.org/reference/select.html-->
+<!--Equivalent of simmer::select (See Ucar2019,p12) with multiple select policies-->
+
+<p>With <code>oneOf = true</code> a component will take whatever resource becomes available first. For more control, <code>selectResource()</code> selects a resource from a list of resources using a <code>ResourceSelectionPolicy</code>:</p>
+<ul>
+<li><code>ShortestQueue</code>: The resource with the shortest queue of requesters is selected.</li>
+<li><code>RoundRobin</code>: Resources are selected in a cyclical order.</li>
+<li><code>FirstAvailable</code>: The first available resource is selected. If all resources are in use, the component waits for one to become available.</li>
+<li><code>RandomAvailable</code>: An available resource is selected randomly. An error is raised if all resources are in use.</li>
+<li><code>RandomOrder</code> (default): A resource is selected randomly, irrespective of its availability.</li>
+</ul>
+<p>The policies <code>FirstAvailable</code> and <code>RandomAvailable</code> consider a resource as available if it can provide the requested <code>quantity</code> (defaulting to <code>1</code>).</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Currently, <code>FirstAvailable</code> just works if a resource has <em>more</em> than the requested quantity available. If the available quantity matches exactly, e.g. when requesting <code>1</code> from a resource with a capacity of <code>1</code>, the selection fails with a <code>NoSuchElementException</code>.</p>
+</div>
+<p><code>selectResource</code> just selects a resource. It won't actually <a href="../component/#request">request</a> it.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">////ResourceSelection.kts</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.kalasim.*</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">org.kalasim.ResourceSelectionPolicy.ShortestQueue</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlin.time.Duration.Companion.hours</span>
+<span class="k">import</span><span class="w"> </span><span class="nn">kotlin.time.Duration.Companion.minutes</span>
+
+<span class="n">createSimulation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">enableComponentLogger</span><span class="p">()</span>
+
+<span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">doctors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Resource</span><span class="p">(</span><span class="s">"doctor </span><span class="si">${</span><span class="nb">it</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="si">}</span><span class="s">"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">class</span><span class="w"> </span><span class="nc">Patient</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">override</span><span class="w"> </span><span class="kd">fun</span><span class="w"> </span><span class="nf">process</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">doctor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">selectResource</span><span class="p">(</span><span class="n">doctors</span><span class="p">,</span><span class="w"> </span><span class="n">policy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ShortestQueue</span><span class="p">)</span>
+
+<span class="w">            </span><span class="n">request</span><span class="p">(</span><span class="n">doctor</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">hold</span><span class="p">(</span><span class="m">10.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"treatment"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">ComponentGenerator</span><span class="p">(</span><span class="n">exponential</span><span class="p">(</span><span class="m">5.</span><span class="n">minutes</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Patient</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">run</span><span class="p">(</span><span class="m">2.</span><span class="n">hours</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Round-robin selection can also be <a href="https://github.com/holgerbrandl/kalasim/blob/master/src/test/kotlin/org/kalasim/examples/api/ResourceSelectionClassic.kts">implemented</a> more directly with an iterator.</p>
+<h2 id="events">Events</h2>
+<p>Resources log their changes with 2 <a href="../events/">event</a> types, both of which are located in the package <code>org.kalasim.analysis</code>.</p>
+<h3 id="resource-event">Resource Event</h3>
+<p>A <code>ResourceEvent</code> indicates a change of a resource as it occurs. It includes the following fields</p>
+<ul>
+<li><code>time: SimTime</code></li>
+<li><code>type: ResourceEventType</code> - Either <code>REQUESTED</code>, <code>CLAIMED</code>, <code>RELEASED</code>, <code>PUT</code> or <code>TAKE</code></li>
+<li><code>requestId: Long</code> - A unique id, that allows tracing requests over time</li>
+<li><code>requester: Component</code></li>
+<li><code>resource: Resource</code></li>
+<li><code>amount: Double</code> - The quantity of the request</li>
+<li><code>priority: Priority?</code></li>
+<li><code>bumpedBy: Component?</code> - The component that caused the release of a <a href="#pre-emptive-resources">pre-emptive resource</a></li>
+<li><code>current: Component?</code> - The component that was current when the event was created</li>
+</ul>
+<p>In addition, it provides the state of the resource at the time of the event with <code>capacity</code>, <code>claimed</code>, <code>occupancy</code>, and the number of <code>requesters</code> and <code>claimers</code>.</p>
+<h3 id="resource-activity-event">Resource Activity Event</h3>
+<p>A <code>ResourceActivityEvent</code> is logged at the end of a <a href="#request-scope">request scope</a>. It includes the following fields</p>
+<ul>
+<li><code>requested: SimTime</code></li>
+<li><code>honored: SimTime</code></li>
+<li><code>released: SimTime</code></li>
+<li><code>requester: Component</code></li>
+<li><code>resource: Resource</code></li>
+<li><code>activity: String?</code> - The <code>description</code> of the request</li>
+<li><code>quantity: Double</code></li>
+</ul>
+<h2 id="activity-log">Activity Log</h2>
+<p>The property <code>activities</code> of a resource provides a history of <a href="#request-scope">scoped requests</a> as a <code>List&lt;ResourceActivityEvent&gt;</code>. It can be visualized with the extension function <code>display()</code>, which is provided by the <a href="../visualization/">visualization</a> modules. The equivalent plot could also be created with <code>kravis</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">r1</span><span class="p">.</span><span class="na">activities</span>
+<span class="w">    </span><span class="p">.</span><span class="na">plot</span><span class="p">(</span>
+<span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">resource</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">yend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">resource</span><span class="p">.</span><span class="na">name</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">honored</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">xend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">released</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">activity</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">geomSegment</span><span class="p">(</span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10.0</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">yLabel</span><span class="p">(</span><span class="s">"Resource"</span><span class="p">)</span>
+</code></pre></div>
+<p><img alt="" src="../resource_timeline.png" /></p>
+<p>There's also a <a href="https://github.com/holgerbrandl/kalasim/blob/master/simulations/notebooks/ResourceTimeline.ipynb">notebook</a> with a complete example.</p>
+<h2 id="timeline">Timeline</h2>
+<p>The property <code>timeline</code> of a resource reports the progression of its major metrics as a <code>List&lt;ResourceTimelineSegment&gt;</code>. It covers the entire lifespan of the resource as step functions per <code>ResourceMetric</code>:</p>
+<ul>
+<li><code>Capacity</code> - The capacity of the resource</li>
+<li><code>Claimed</code> - The claimed quantity</li>
+<li><code>Occupancy</code> - The claimed quantity divided by the capacity</li>
+<li><code>Requesters</code> - The number of components waiting for the resource</li>
+<li><code>Claimers</code> - The number of components claiming from the resource</li>
+<li><code>Availability</code> - The available quantity. Currently, this metric mistakenly reports the occupancy, so use the <code>availabilityTimeline</code> <a href="#monitors">monitor</a> instead.</li>
+</ul>
+<p>The timeline can also be visualized with <code>display()</code>. To visualize selected metrics only, we can simply filter it. Example (from the <a href="https://github.com/holgerbrandl/kalasim/blob/master/simulations/notebooks/ResourceTimeline.ipynb">example notebook</a>):</p>
+<div class="highlight"><pre><span></span><code><span class="n">r</span><span class="p">.</span><span class="na">timeline</span>
+<span class="w">    </span><span class="p">.</span><span class="na">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="n">ResourceMetric</span><span class="p">.</span><span class="na">Capacity</span><span class="p">,</span><span class="w"> </span><span class="n">ResourceMetric</span><span class="p">.</span><span class="na">Claimed</span><span class="p">).</span><span class="na">contains</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">metric</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">.</span><span class="na">plot</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">metric</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">.</span><span class="na">geomStep</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">facetWrap</span><span class="p">(</span><span class="s">"color"</span><span class="p">,</span><span class="w"> </span><span class="n">ncol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">scales</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FacetScales</span><span class="p">.</span><span class="na">free_y</span><span class="p">)</span>
+</code></pre></div>
+<p><img alt="" src="../timeline_example.png" /></p>
+<h2 id="monitors">Monitors</h2>
+<p>Resources have a number of <a href="../monitors/">monitors</a>:</p>
+<ul>
+<li><code>requesters</code> and <code>claimers</code>, each with<ul>
+<li><code>queueLengthTimeline</code></li>
+<li><code>lengthOfStayStatistics</code></li>
+</ul>
+</li>
+<li><code>capacityTimeline</code></li>
+<li><code>claimedTimeline</code></li>
+<li><code>availabilityTimeline</code></li>
+<li><code>occupancyTimeline</code></li>
+<li><code>levelTimeline</code> (depletable resources only)</li>
+</ul>
+<p>By default, all monitors are enabled.</p>
+<p>The mean occupancy of a resource can be obtained with</p>
+<div class="highlight"><pre><span></span><code><span class="n">r</span><span class="p">.</span><span class="na">occupancyTimeline</span><span class="p">.</span><span class="na">statistics</span><span class="p">().</span><span class="na">mean</span>
+</code></pre></div>
+<p>If the capacity changes over time, it is recommended to weigh the occupancy by capacity:</p>
+<div class="highlight"><pre><span></span><code><span class="n">r</span><span class="p">.</span><span class="na">claimedTimeline</span><span class="p">.</span><span class="na">statistics</span><span class="p">().</span><span class="na">mean</span><span class="o">!!</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="na">capacityTimeline</span><span class="p">.</span><span class="na">statistics</span><span class="p">().</span><span class="na">mean</span><span class="o">!!</span>
+</code></pre></div>
+<p>While the capacity of a resource is <code>0</code>, its occupancy is not a finite number, so the first method does not provide a meaningful mean.</p>
+<p>A summary of the current state, including all requesters and claimers, is printed with <code>r.printSummary()</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"requestedBy"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"component"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer.290"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"component"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer.291"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"claimedQuantity"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"creationTime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1970-01-01T00:00:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"now"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1970-01-03T02:00:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clerks"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"claimedBy"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"first"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer.287"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"second"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"first"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer.288"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"second"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"first"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Customer.289"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"second"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"capacity"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The key statistics of all monitors are printed with <code>r.printStatistics()</code>. The following output was created by running a model with 3 clerks, a service time of 30 minutes, and a new customer arriving every 5 to 15 minutes:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"availableQuantity"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2d 2h"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.125</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"standard_deviation"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.377</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"claimedQuantity"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2d 2h"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.875</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"standard_deviation"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.377</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"occupancy"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2d 2h"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.958</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"standard_deviation"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.126</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"clerks"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"requesterStats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"queue_length"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"all"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2d 2h"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.564</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"standard_deviation"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.727</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"excl_zeros"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="s2">"21h 23m 11.441936551s"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.319</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"standard_deviation"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.49</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"requesters of clerks"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"length_of_stay"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"all"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"entries"</span><span class="p">:</span><span class="w"> </span><span class="mi">289</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"median"</span><span class="p">:</span><span class="w"> </span><span class="mf">6.402</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.791</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ninety_pct_quantile"</span><span class="p">:</span><span class="w"> </span><span class="mf">16.461</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"standard_deviation"</span><span class="p">:</span><span class="w"> </span><span class="mf">6.402</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ninetyfive_pct_quantile"</span><span class="p">:</span><span class="w"> </span><span class="mf">18.345</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"excl_zeros"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"entries"</span><span class="p">:</span><span class="w"> </span><span class="mi">205</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"median"</span><span class="p">:</span><span class="w"> </span><span class="mf">6.196</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mf">8.163</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ninety_pct_quantile"</span><span class="p">:</span><span class="w"> </span><span class="mf">17.752</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"standard_deviation"</span><span class="p">:</span><span class="w"> </span><span class="mf">6.196</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ninetyfive_pct_quantile"</span><span class="p">:</span><span class="w"> </span><span class="mf">19.747</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"QueueStatisticsSnapshot"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1970-01-03T02:00:00Z"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ResourceStatistics"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1970-01-03T02:00:00Z"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"claimerStats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"queue_length"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"all"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2d 2h"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.875</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"standard_deviation"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.377</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"excl_zeros"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2d 1h 47m 43.461791980s"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.887</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"standard_deviation"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.329</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"claimers of clerks"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"length_of_stay"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"all"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"entries"</span><span class="p">:</span><span class="w"> </span><span class="mi">286</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"median"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ninety_pct_quantile"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"standard_deviation"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ninetyfive_pct_quantile"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"excl_zeros"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"entries"</span><span class="p">:</span><span class="w"> </span><span class="mi">286</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"median"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ninety_pct_quantile"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"standard_deviation"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"ninetyfive_pct_quantile"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"QueueStatisticsSnapshot"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1970-01-03T02:00:00Z"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"capacity"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2d 2h"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mean"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"standard_deviation"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In the printed length-of-stay statistics, the <code>median</code> mistakenly shows the standard deviation. See <a href="../monitors/#histograms">monitors</a> for details.</p>
+</div>
+<h2 id="pre-emptive-resources">Pre-emptive Resources</h2>
+<!--see salabim change-log version 19.0.9  2019-10-08-->
+
+<p>A resource can be made preemptive, by adding <code>preemptive = true</code> when creating it.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">val</span><span class="w"> </span><span class="nv">mechanic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Resource</span><span class="p">(</span><span class="s">"mechanic"</span><span class="p">,</span><span class="w"> </span><span class="n">preemptive</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+</code></pre></div>
+<!--todo learn from https://simpy.readthedocs.io/en/latest/topical_guides/resources.html#preemptiveresource-->
+
+<p>If a component requests from a preemptive resource, it may bump components that are claiming from the resource, provided these have a strictly lower <a href="#request-priority">priority</a>. If a component is bumped, its claim is released and the component is activated. That is, its current interaction (usually <code>hold</code> or <code>passivate</code>) ends prematurely, and its process continues with the next statement.</p>
+<p>Therefore, a component claiming from a preemptive resource should check whether it was bumped at any point where this may happen. This can be done with <code>isBumped(resource)</code>, or its opposite <code>isClaiming(resource)</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">request</span><span class="p">(</span><span class="n">mechanic</span><span class="p">,</span><span class="w"> </span><span class="n">priority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Priority</span><span class="p">.</span><span class="na">LOW</span><span class="p">)</span>
+<span class="n">hold</span><span class="p">(</span><span class="m">30.</span><span class="n">minutes</span><span class="p">,</span><span class="w"> </span><span class="s">"side job"</span><span class="p">)</span>
+
+<span class="k">if</span><span class="p">(</span><span class="n">isBumped</span><span class="p">(</span><span class="n">mechanic</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">log</span><span class="p">(</span><span class="s">"side job was interrupted by something more important"</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">release</span><span class="p">(</span><span class="n">mechanic</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>It is not possible to request a preemptive resource together with other resources.</p>
+<p>Examples using preemptive resources</p>
+<ul>
+<li><a href="../examples/machine_shop/">Machine Shop</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2027 Holger Brandl
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/holgerbrandl" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/holgerbrandl" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://linkedin.com/in/holgerbrandl/" target="_blank" rel="noopener" title="linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.expand", "navigation.instant", "navigation.tabs"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mermaid-arrowheads.js"></script>
+      
+    
+  </body>
+</html>
