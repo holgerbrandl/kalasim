@@ -9,7 +9,7 @@ There are more answers than ever, from a simple plot to a photorealistic factory
 ![Animated parcel sorting and palletizing process in the browser, with parcels queuing up in front of the shuttle](2026-12-31-des-visualization_files/conveyor_congestion.png){: .center}
 
 <p align="center">
-<i><a href="../../examples/conveyor/">Parcel Sorting and Palletizing</a>, simulated with kalasim and replayed in the browser. Can you spot the bottleneck? The <a href="https://www.youtube.com/watch?v=vkZvEmQ05tU">video</a> shows it in motion.</i>
+<i><a href="../../examples/parcel_sorting/">Parcel Sorting and Palletizing</a>, simulated with kalasim and replayed in the browser. Can you spot the bottleneck? The <a href="https://www.youtube.com/watch?v=vkZvEmQ05tU">video</a> shows it in motion.</i>
 </p>
 
 !!! abstract "In short"
@@ -84,7 +84,7 @@ This keeps files small, and motion smooth at any speed. One simulated hour of pa
 
 Both of our recent examples use this pattern, with different results:
 
-| | [Parcel Sorting and Palletizing](../examples/conveyor.md) | [SMT factory](../examples/smt_factory.md) |
+| | [Parcel Sorting and Palletizing](../examples/parcel_sorting.md) | [SMT factory](../examples/smt_factory.md) |
 | --- | --- | --- |
 | Viewer | Browser, PixiJS | NVIDIA Omniverse |
 | Trace | JSON lines, one file | CSV, several files |
@@ -121,7 +121,7 @@ There is no trace, and everything is Kotlin. This is convenient for demos, and w
 
 ### 3. Replay in the browser
 
-The [parcel sorting and palletizing example](../examples/conveyor.md) at the top of this page is replayed with [PixiJS](https://pixijs.com/), a library for fast 2D graphics. A single command runs the simulation, starts a small web server, and opens the browser.
+The [parcel sorting and palletizing example](../examples/parcel_sorting.md) at the top of this page is replayed with [PixiJS](https://pixijs.com/), a library for fast 2D graphics. A single command runs the simulation, starts a small web server, and opens the browser.
 
 Because the entire run is known, the viewer works like a video player with additional features. It can jump to a breakdown, trace the route of a parcel, or outline everything that has been waiting for a while. This makes it our preferred tool for finding out *why* something happens.
 
@@ -179,7 +179,7 @@ And if you are not sure, record a trace. It costs a few lines in the model, and 
 | --- | --- |
 | Plots and timelines | [Visualization](../visualization.md), [Monitors](../monitors.md) |
 | OPENRNDR | [Animation](../animation.md), [office tower](../examples/office_tower.md), [lunar mining](../animation/lunar_mining.md) |
-| Browser replay with PixiJS | [Parcel Sorting and Palletizing](../examples/conveyor.md), [source code](https://github.com/holgerbrandl/kalasim/tree/master/simulations/conveyor) |
+| Browser replay with PixiJS | [Parcel Sorting and Palletizing](../examples/parcel_sorting.md), [source code](https://github.com/holgerbrandl/kalasim/tree/master/simulations/conveyor) |
 | 3D with Omniverse | [Article](2026-12-31-omniverse-visualization.md), [SMT factory](../examples/smt_factory.md), [source code](https://github.com/holgerbrandl/kalasim/tree/master/simulations/smt-factory-omniverse) |
 
 ---

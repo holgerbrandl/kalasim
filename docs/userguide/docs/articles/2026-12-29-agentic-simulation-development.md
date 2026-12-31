@@ -133,7 +133,7 @@ It pays off right away. In the text, a bike goes "back to step 3" after a failed
 
 On this level, the process contains decisions, and you want to improve the *rule*, and not only the number of mechanics. Describe each decision with four things: **when** it is made, **what is known** at that time, **which options** there are, and **what a wrong decision costs**. What is known matters most. A model that uses the number of customers who will come later finds a brilliant rule that nobody can follow.
 
-The [packing station](2026-12-20-predict-operational-decisions.md) and the [parcel hub](2026-12-20-parcel-hub-case-study.md) are examples of this level.
+The [packing station](2026-12-20-predict-operational-decisions.md) and the [loop sorter](2026-12-20-loop-sorter-case-study.md) are examples of this level.
 
 #### Which level do you need?
 
@@ -144,7 +144,7 @@ Let the decision determine the level, and not the process. For each detail, ask:
 | 1. One queue | How many do we need? | [Components](../component.md) and [resources](../resource.md) | [ATM queue](../examples/atm_queue.md) |
 | 2. Variants | Who should go first? | [Priorities](../resource.md#request-priority) and [honor policies](../resource.md#request-honor-policies) | [Emergency room](../examples/emergency_room.md) |
 | 3. Several stages | Where is the bottleneck? | [Several resources](../resource.md#multiple-resources), [states](../state.md) and [interruptions](../component.md#interrupt) | [Machine shop](../examples/machine_shop.md) |
-| 4. Rules | Which rule works best? | Decision rules as parameters, tested under the same conditions | [Parcel hub](../examples/parcel_hub.md) |
+| 4. Rules | Which rule works best? | Decision rules as parameters, tested under the same conditions | [Loop Sorter](../examples/loop_sorter.md) |
 
 Then grow the model step by step. Let Claude build level 1 and check it, before you add level 2. If a result suddenly looks odd, you know which level caused it. Ask for it explicitly:
 
@@ -380,7 +380,7 @@ If the model does not match, a requirement is missing or wrong. Correct it, and 
 
 ## Two larger examples
 
-* **[A parcel hub](2026-12-20-parcel-hub-case-study.md)** follows the same eight steps, for a sorting conveyor that breaks down. It grows from a single conveyor to an entire warehouse with 480,000 parcels per shift.
+* **[A loop sorter](2026-12-20-loop-sorter-case-study.md)** follows the same eight steps, for a sorting conveyor that breaks down. It grows from a single conveyor to an entire warehouse with 480,000 parcels per shift.
 * **[A packing station](2026-12-20-predict-operational-decisions.md)** decides every 30 minutes how many people to call, and looks into possible futures before it does.
 
 The rest of this article is about what happens behind the scenes.

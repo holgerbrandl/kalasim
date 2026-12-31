@@ -11,14 +11,14 @@ providing a statically typed API, dependency injection, enterprise-grade persist
 comprehensive automation capabilities for building digital twins.
 
 [![Two electronics production lines with AGVs in 3D](images/showcase/smt_factory.jpg) **SMT factory** 3D with NVIDIA Omniverse](articles/2026-12-31-omniverse-visualization.md)
-[![Parcel sorting with conveyors, palletizers and docks](images/showcase/conveyor.jpg) **Parcel sorting and palletizing** In the browser with PixiJS](examples/conveyor.md)
+[![Parcel sorting with conveyors, palletizers and docks](images/showcase/conveyor.jpg) **Parcel sorting and palletizing** In the browser with PixiJS](examples/parcel_sorting.md)
 [![Elevators moving between the floors of an office building](images/showcase/office_tower.jpg) **Office tower** 2D with OPENRNDR](examples/office_tower.md)
 [![Harvesters searching for water deposits around a base](images/showcase/lunar_mining.jpg) **Lunar mining** 2D with OPENRNDR](animation/lunar_mining.md)
 {: .showcase }
 
 [![Timeline of the rooms used by each doctor](images/showcase/emergency_room.jpg) **Emergency room** Room schedule](examples/emergency_room.md)
 [![Waiting orders and packers over time for three staffing policies](images/showcase/staffing.jpg) **Staffing** Policies compared](articles/2026-12-20-predict-operational-decisions.md)
-[![Failed chutes, parcels on the belt and staged parcels for three strategies](images/showcase/parcel_hub.jpg) **Parcel hub** Responses to failures](articles/2026-12-20-parcel-hub-case-study.md)
+[![Failed chutes, parcels on the belt and staged parcels for three strategies](images/showcase/loop_sorter.jpg) **Loop sorter** Responses to failures](articles/2026-12-20-loop-sorter-case-study.md)
 [![Water reserves over time for 1 to 9 harvesters, with many runs each](images/showcase/fleet_sizing.jpg) **Fleet sizing** Many runs per option](animation/lunar_mining.md)
 {: .showcase .showcase-charts }
 

@@ -67,8 +67,8 @@ signing { sign(publishing.publications["maven"]) }
 //    "runProductionDemo" to listOf("--worker", "$exploreExamplePackage.ProductionDemoKt",
 //        "--env-setting", "PRODUCTION_SCALE=2", "--env-setting", "PRODUCTION_CYCLES=2",
 //        "--env-setting", "PRODUCTION_HORIZON_MINUTES=60", "--env-setting", "PRODUCTION_REPLICATIONS=2"),
-//    "runParcelHubDemo" to listOf("--worker", "$exploreExamplePackage.parcels.CounterfactualParcelHubKt",
-//        "--env-setting", "PARCEL_HUB_REPAIR_MINUTES=10")
+//    "runLoopSorterDemo" to listOf("--worker", "$exploreExamplePackage.parcels.LoopSorterModel",
+//        "--env-setting", "LOOP_SORTER_REPAIR_MINUTES=10")
 //)
 //exploreTasks.forEach { (taskName, preset) ->
 //    tasks.register<JavaExec>(taskName) {

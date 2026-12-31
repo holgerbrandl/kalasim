@@ -6,7 +6,7 @@ import java.awt.Dimension
 import java.nio.file.Files
 import java.nio.file.Path
 
-/** Renders the figures of the parcel hub case study. Requires R with ggplot2, see https://github.com/holgerbrandl/kravis */
+/** Renders the figures of the loop sorter case study. Requires R with ggplot2, see https://github.com/holgerbrandl/kravis */
 object ParcelWarehousePlots {
 
     private const val STRATEGY_LEVELS = "c('CONTINUE', 'THROTTLE', 'DIVERT')"

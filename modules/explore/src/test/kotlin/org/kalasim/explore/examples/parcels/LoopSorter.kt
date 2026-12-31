@@ -23,7 +23,7 @@ data class Counters(
 )
 
 /** Parcels in the upstream queue and on the conveyor at the end of a minute. */
-data class HubLoad(val minute: Int, val waiting: Int, val conveyor: Int)
+data class SorterLoad(val minute: Int, val waiting: Int, val conveyor: Int)
 
 data class Outcome(
     val strategy: Strategy,
@@ -35,7 +35,7 @@ data class Outcome(
     val parcelMinutes: Int,
     val blockedMinutes: Int,
     val remaining: Int,
-    val loads: List<HubLoad>
+    val loads: List<SorterLoad>
 ) {
     @get:JsonIgnore
     val cost: Double
@@ -51,14 +51,14 @@ data class Evaluation(val strategy: Strategy, val outcomes: List<Outcome>) {
     val expectedCost: Double get() = outcomes.map { it.cost }.average()
 }
 
-class ParcelHub {
+class LoopSorter {
     val waiting = mutableListOf<Destination>()
     val conveyor = mutableListOf<Parcel>()
     var failed = false
     var strategy = Strategy.CONTINUE
     var counters = Counters()
         private set
-    private val loads = mutableListOf<HubLoad>()
+    private val loads = mutableListOf<SorterLoad>()
 
     fun arrive() {
         waiting.addAll(listOf(Destination.A, Destination.A, Destination.B, Destination.C))
@@ -111,7 +111,7 @@ class ParcelHub {
     }
 
     private fun sampleWip(minute: Int) {
-        loads.add(HubLoad(minute, waiting.size, conveyor.size))
+        loads.add(SorterLoad(minute, waiting.size, conveyor.size))
         counters = counters.copy(parcelMinutes = counters.parcelMinutes + waiting.size + conveyor.size)
     }
 
@@ -135,58 +135,58 @@ class ParcelHub {
 
 // Four independently scheduled processes. Offsets make simultaneous-event
 // ordering explicit in this deliberately minute-resolution model.
-class Arrivals(val hub: ParcelHub) : Component() {
+class Arrivals(val sorter: LoopSorter) : Component() {
     override fun process() = sequence<Component> {
         hold(5.seconds)
         while (true) {
-            hub.arrive()
+            sorter.arrive()
             hold(1.minutes)
         }
     }
 }
 
-class Sorter(val hub: ParcelHub) : Component() {
+class Chutes(val sorter: LoopSorter) : Component() {
     override fun process() = sequence<Component> {
         hold(15.seconds)
         var minute = 0
         while (true) {
-            hub.sort(minute++)
+            sorter.sort(minute++)
             hold(1.minutes)
         }
     }
 }
 
-class ManualSorter(val hub: ParcelHub) : Component() {
+class ManualSorter(val sorter: LoopSorter) : Component() {
     override fun process() = sequence<Component> {
         hold(25.seconds)
         while (true) {
-            hub.manualSort()
+            sorter.manualSort()
             hold(1.minutes)
         }
     }
 }
 
-class Induction(val hub: ParcelHub) : Component() {
+class Induction(val sorter: LoopSorter) : Component() {
     override fun process() = sequence<Component> {
         hold(35.seconds)
         var minute = 0
         while (true) {
-            hub.induct(minute++)
+            sorter.induct(minute++)
             hold(1.minutes)
         }
     }
 }
 
-class Repair(val hub: ParcelHub, val repairMinutes: Int) : Component() {
+class Repair(val sorter: LoopSorter, val repairMinutes: Int) : Component() {
     override fun process() = sequence<Component> {
         hold(repairMinutes.minutes)
-        hub.failed = false
+        sorter.failed = false
     }
 }
 
 // The controller consumes counterfactual outcomes; no replay-specific logic.
 class Controller(
-    val hub: ParcelHub,
+    val sorter: LoopSorter,
     private val actualRepairMinutes: Int
 ) : Component() {
     var selected: Evaluation? = null
@@ -196,36 +196,36 @@ class Controller(
 
     override fun process() = sequence<Component> {
         hold(10.minutes)
-        hub.failed = true
-        val before = hub.counters
-        val initialWip = hub.waiting.size + hub.conveyor.size
+        sorter.failed = true
+        val before = sorter.counters
+        val initialWip = sorter.waiting.size + sorter.conveyor.size
         val horizon = 30.minutes
         val strategies = Strategy.entries.toList()
         val repairScenarios = listOf(2, 10, 20)
-        val rootState = hub.snapshot()
+        val rootState = sorter.snapshot()
         val rootTime = env.now
 
         val evaluations = explore(this@Controller, strategies) { strategy ->
-            hub.strategy = strategy
-            val nestedState = hub.snapshot()
+            sorter.strategy = strategy
+            val nestedState = sorter.snapshot()
             val nestedTime = env.now
 
             val outcomes = explore(this@Controller, repairScenarios) { repairMinutes ->
-                Repair(hub, repairMinutes)
+                Repair(sorter, repairMinutes)
                 hold(horizon)
-                hub.outcome(before, strategy, repairMinutes).also {
+                sorter.outcome(before, strategy, repairMinutes).also {
                     check(it.sorted + it.remaining == initialWip + 120)
                 }
             }
 
-            check(env.now == nestedTime && hub.snapshot() == nestedState) {
+            check(env.now == nestedTime && sorter.snapshot() == nestedState) {
                 "Nested speculation changed parent state or clock"
             }
             check(outcomes.map { it.alternative } == repairScenarios)
             Evaluation(strategy, outcomes.map { it.result })
         }
 
-        check(env.now == rootTime && hub.snapshot() == rootState) {
+        check(env.now == rootTime && sorter.snapshot() == rootState) {
             "Outer speculation changed root state or clock"
         }
         check(evaluations.map { it.alternative } == strategies)
@@ -238,23 +238,23 @@ class Controller(
         val best = evaluations.minBy { it.result.expectedCost }
         selected = best.result
         // Commit only the controllable alternative, not the repair scenario.
-        hub.strategy = best.alternative
-        Repair(hub, actualRepairMinutes)
+        sorter.strategy = best.alternative
+        Repair(sorter, actualRepairMinutes)
         hold(horizon)
-        realized = hub.outcome(before, best.alternative, actualRepairMinutes)
+        realized = sorter.outcome(before, best.alternative, actualRepairMinutes)
         println("Realized: ${realized?.summary()}")
     }
 }
 
-object ParcelHubModel : ExplorableModel {
+object LoopSorterModel : ExplorableModel {
 
     @JvmStatic
     fun main(args: Array<String>) {
         val launch = WorkerRun.open(this, args)
-        val actualRepairMinutes = launch.setting("PARCEL_HUB_REPAIR_MINUTES").toInt()
+        val actualRepairMinutes = launch.setting("LOOP_SORTER_REPAIR_MINUTES").toInt()
         require(actualRepairMinutes > 0)
 
-        val hub = ParcelHub()
+        val sorter = LoopSorter()
         val duration = 40.minutes + 1.seconds
 
         lateinit var runtime: ExplorationRuntime
@@ -262,11 +262,11 @@ object ParcelHubModel : ExplorableModel {
 
         val simulation = createSimulation {
             runtime = enableExploration(launch.backend)
-            Arrivals(hub)
-            Sorter(hub)
-            ManualSorter(hub)
-            Induction(hub)
-            controller = Controller(hub, actualRepairMinutes)
+            Arrivals(sorter)
+            Chutes(sorter)
+            ManualSorter(sorter)
+            Induction(sorter)
+            controller = Controller(sorter, actualRepairMinutes)
         }
 
         val expectedEnd = simulation.now + duration
@@ -290,7 +290,7 @@ object ParcelHubModel : ExplorableModel {
             }
 
             mapOf(
-                "model" to "parcel-hub",
+                "model" to "loop-sorter",
                 "actualRepairMinutes" to actualRepairMinutes,
                 "selected" to selected,
                 "realized" to actual
@@ -299,15 +299,15 @@ object ParcelHubModel : ExplorableModel {
     }
 }
 
-object ParcelHubLauncher {
+object LoopSorterLauncher {
 
     @JvmStatic
     fun main(args: Array<String>) {
-        ParcelHubModel.launch(modelSettings = mapOf("PARCEL_HUB_REPAIR_MINUTES" to "10"))
+        LoopSorterModel.launch(modelSettings = mapOf("LOOP_SORTER_REPAIR_MINUTES" to "10"))
     }
 }
 
-object ParcelHubReplay {
+object LoopSorterReplay {
     @JvmStatic
-    fun main(args: Array<String>) = ParcelHubModel.latestRun().replay()
+    fun main(args: Array<String>) = LoopSorterModel.latestRun().replay()
 }

@@ -1,16 +1,16 @@
-# Case Study: From a Parcel Hub to an Entire Warehouse
+# Case Study: From a Loop Sorter to an Entire Warehouse
 
 *Eight questions, two models, and what happens when a chute breaks down. December 20, 2026*
 
-A chute fails in a busy sorting hub. Its parcels cannot leave the conveyor, so they keep circling. Should the hub continue as usual, slow down, or sort the affected parcels by hand?
+A chute fails in a busy sorting hub. Its parcels cannot leave the conveyor, so they keep circling. Should the sorter continue as usual, slow down, or sort the affected parcels by hand?
 
-![Circular sorting conveyor with an unavailable chute A, on which parcels recirculate](../examples/parcel_hub_sorting_loop.png){: .center}
+![Circular sorting conveyor with an unavailable chute A, on which parcels recirculate](../examples/loop_sorter.png){: .center}
 
 This case study follows the eight steps of the [guide to agentic simulation development](2026-12-29-agentic-simulation-development.md), first for a single conveyor, and then for an entire warehouse. All numbers are invented, but the effect is well known to anyone who has worked with a sorter.
 
 !!! abstract "In short"
 
-    * **A single failed chute can bring down the entire hub**, because all parcels share the same conveyor.
+    * **A single failed chute can bring down the entire sorter**, because all parcels share the same conveyor.
     * **Sorting the affected parcels by hand is the best response** in both models, although it is extra work.
     * **In most shifts, the response hardly matters. In a few, it decides everything.** An average hides this.
 
@@ -18,7 +18,7 @@ Both models are part of the `kalasim` repository. They were built there before t
 
 ## The requirements
 
-| | Question | Answer for the parcel hub |
+| | Question | Answer for the loop sorter |
 | --- | --- | --- |
 | 1 | **Purpose** | How to respond when a chute fails |
 | 2 | **Process** | Parcels enter the conveyor at the induction, travel to their chute, and leave. If the chute is closed or full, they take another round. |
@@ -33,7 +33,7 @@ Question 5 is easy to get wrong. The repair time has a large influence on the re
 
 ## Model 1: One conveyor, one failure
 
-The first model answers the question for a single moment. The hub has one conveyor with 16 slots and three chutes. After ten minutes, chute A fails. The controller then simulates each strategy for a repair after 2, 10 and 20 minutes, and picks the one with the lowest expected cost:
+The first model answers the question for a single moment. The sorter has one conveyor with 16 slots and three chutes. After ten minutes, chute A fails. The controller then simulates each strategy for a repair after 2, 10 and 20 minutes, and picks the one with the lowest expected cost:
 
 | Strategy | 2-minute repair | 10-minute repair | 20-minute repair | Expected cost |
 | --- | ---: | ---: | ---: | ---: |
@@ -41,9 +41,9 @@ The first model answers the question for a single moment. The hub has one convey
 | `THROTTLE` | 99.40 | 300.50 | 689.40 | 363.10 |
 | `DIVERT` | 103.00 | 168.60 | 363.10 | **211.57** |
 
-![Waiting parcels and parcels on the conveyor over time, for each strategy and repair time](../examples/parcel_hub_files/explored_futures.png)
+![Waiting parcels and parcels on the conveyor over time, for each strategy and repair time](../examples/loop_sorter_files/explored_futures.png)
 
-If the hub continues as usual, the conveyor is full within four minutes, and the queue in front of it starts to grow. The [example](../examples/parcel_hub.md) describes the model in detail, including how it [looks into possible futures](../exploration.md) while it is running.
+If the sorter continues as usual, the conveyor is full within four minutes, and the queue in front of it starts to grow. The [Loop Sorter](../examples/loop_sorter.md) example describes the model in detail, including how it [looks into possible futures](../exploration.md) while it is running.
 
 ## Model 2: The entire warehouse {#warehouse}
 
@@ -101,13 +101,13 @@ Sorting 3% of the parcels by hand almost eliminates the missed ones. Throttling 
 
 The averages hide the most important finding, though:
 
-![Missed parcels per shift for the three strategies, for 20 simulated shifts](2026-12-20-parcel-hub-case-study_files/warehouse_missed.png)
+![Missed parcels per shift for the three strategies, for 20 simulated shifts](2026-12-20-loop-sorter-case-study_files/warehouse_missed.png)
 
-In most shifts, all parcels leave in time if the hub just continues. In the worst one, more than 11,000 are left behind. A manager who has not seen such a shift yet may conclude that nothing has to be done.
+In most shifts, all parcels leave in time if the warehouse just continues. In the worst one, more than 11,000 are left behind. A manager who has not seen such a shift yet may conclude that nothing has to be done.
 
 This is what happens on that day:
 
-![Failed chutes, parcels on the conveyor and staged parcels during the worst shift](2026-12-20-parcel-hub-case-study_files/warehouse_shift.png)
+![Failed chutes, parcels on the conveyor and staged parcels during the worst shift](2026-12-20-loop-sorter-case-study_files/warehouse_shift.png)
 
 Several chutes are down at the same time, because there is only one technician. With `CONTINUE`, their parcels fill all 200 slots, and nothing else gets in. With `DIVERT`, the same failures are hardly visible on the conveyor.
 
@@ -141,7 +141,7 @@ The maintainer of `kalasim` provided the requirements, and Claude built the mode
 | *Include chute C in the model.* | Extended the model, and scaled the shared capacity to the additional parcels. Reported this as its own assumption, to be confirmed. |
 | *Use the same structure as the other examples.* | Restructured how the example is launched and replayed, and updated the documentation that refers to it. |
 | *Shorten the page, and add a summary.* | Rewrote the page, and recomputed all numbers for the new model. A second, independent implementation gave the same results. |
-| *Show data from a simulation run.* | Noticed that runs only recorded totals. Extended the model to record the load of the hub over time, ran the exploration, replayed it with an identical result, and created the figure. |
+| *Show data from a simulation run.* | Noticed that runs only recorded totals. Extended the model to record the load of the sorter over time, ran the exploration, replayed it with an identical result, and created the figure. |
 | *Model the entire warehouse, in a scalable way, and without the exploration module.* | Built the second model with its tests, compared the strategies for 20 shifts, and created the figures. The first figure showed an ordinary shift, in which nothing happened. It was replaced by the worst one, and labeled as such. |
 
 None of the requests says *how*. A request for a figure, for example, turned into a change of the model, a new run and a new analysis. The maintainer decides what is worth building, whether an assumption is acceptable, and what is published.
@@ -158,10 +158,10 @@ None of the requests says *how*. A request for a figure, for example, turned int
 
 | Model | Code | How to run it |
 | --- | --- | --- |
-| Parcel hub | [`ParcelHub.kt`](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/parcels/ParcelHub.kt) | `ParcelHubLauncher`, needs Linux or WSL2, see [the example](../examples/parcel_hub.md#run-and-replay) |
+| Loop sorter | [`LoopSorter.kt`](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/parcels/LoopSorter.kt) | `LoopSorterLauncher`, needs Linux or WSL2, see [the example](../examples/loop_sorter.md#run-and-replay) |
 | Warehouse | [`ParcelWarehouse.kt`](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/parcels/ParcelWarehouse.kt), [tests](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/parcels/ParcelWarehouseTest.kt) | Run configuration `ParcelWarehouse` in IntelliJ, on any system. The figures require R. |
 
-For your own process, start with the [template](https://github.com/holgerbrandl/kalasim-starter). The [parcel hub example](../examples/parcel_hub.md#where-else-this-applies) lists other industries with the same pattern, from baggage handling to hospitals.
+For your own process, start with the [template](https://github.com/holgerbrandl/kalasim-starter). The [Loop Sorter example](../examples/loop_sorter.md#where-else-this-applies) lists other industries with the same pattern, from baggage handling to hospitals.
 
 ---
 

@@ -8,10 +8,10 @@ import java.nio.file.Files
 import java.nio.file.Path
 
 /**
- * Renders the figure of the parcel hub example from the latest run of [ParcelHubLauncher].
+ * Renders the figure of the loop sorter example from the latest run of [LoopSorterLauncher].
  * Requires R with ggplot2, see https://github.com/holgerbrandl/kravis
  */
-object ParcelHubPlots {
+object LoopSorterPlots {
 
     /** The evaluations of all strategies, as recorded by the exploration. */
     fun evaluations(run: ExplorationRun): List<Evaluation> = run.segments
@@ -22,7 +22,7 @@ object ParcelHubPlots {
 
     data class LoadPoint(val strategy: String, val repair: String, val metric: String, val minute: Int, val parcels: Int)
 
-    /** How does the hub evolve in each of the explored futures? */
+    /** How does the sorter evolve in each of the explored futures? */
     fun exploredFutures(evaluations: List<Evaluation>): GGPlot = evaluations.flatMap { it.outcomes }.flatMap { outcome ->
         outcome.loads.flatMap { load ->
             val repair = "${outcome.repairMinutes} min"
@@ -51,7 +51,7 @@ object ParcelHubPlots {
     @JvmStatic
     fun main(args: Array<String>) {
         val directory = Files.createDirectories(Path.of(args.single()))
-        val evaluations = evaluations(ParcelHubModel.latestRun())
+        val evaluations = evaluations(LoopSorterModel.latestRun())
 
         exploredFutures(evaluations).save(directory.resolve("explored_futures.png"), Dimension(900, 480))
     }

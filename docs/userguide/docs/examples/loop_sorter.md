@@ -1,17 +1,19 @@
-# Parcel Hub
+# Loop Sorter
 
-![Circular sorting conveyor with an unavailable chute A, on which parcels recirculate](parcel_hub_sorting_loop.png){: .center}
+![Circular sorting conveyor with an unavailable chute A, on which parcels recirculate](loop_sorter.png){: .center}
 
-A chute fails in a busy parcel sorting hub, and its parcels start to recirculate on the conveyor. Should the hub continue as usual, slow down, or divert parcels to manual sorting?
+In a busy sorting hub, a loop sorter carries parcels on a circular conveyor past several chutes. These are slides, one for each destination, through which parcels leave the conveyor. Now one of them fails, and its parcels start to recirculate on the conveyor. Should the sorter continue as usual, slow down, or divert parcels to manual sorting?
 
 **Summary**
 
-* This example demonstrates **counterfactual exploration of dynamic systems**: at the moment of the failure, the controller uses [`explore`](../exploration.md) to simulate each response from the current state of the hub, and commits the best one.
+* This example demonstrates **counterfactual exploration of dynamic systems**: at the moment of the failure, the controller uses [`explore`](../exploration.md) to simulate each response from the current state of the sorter, and commits the best one.
 * The repair time is unknown, so each of the 3 strategies is evaluated against 3 repair scenarios.
 * Diverting parcels has the lowest expected cost, 39% below continuing as usual. For a short outage, continuing is cheapest.
 * The same pattern is found in [many industries](#where-else-this-applies), from baggage handling to semiconductor fabs.
 
-The complete model is available in [`ParcelHub.kt`](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/parcels/ParcelHub.kt). The [case study](../articles/2026-12-20-parcel-hub-case-study.md) extends it to an entire warehouse.
+The complete model is available in [`LoopSorter.kt`](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/parcels/LoopSorter.kt). The [case study](../articles/2026-12-20-loop-sorter-case-study.md) extends it to an entire warehouse.
+
+This example is about the right decision after a failure. To see how an entire plant is modeled and animated, from the infeed to the truck, see [Parcel Sorting and Palletizing](parcel_sorting.md#comparison-with-the-loop-sorter).
 
 ## Industrial engineering context
 
@@ -25,7 +27,7 @@ This makes the response a control problem. The usual levers are releasing less w
 
 ## The model
 
-Parcels enter a circular conveyor through an induction station and leave through chute A, B or C. A parcel that cannot leave recirculates and occupies a slot until its next attempt. A failure of chute A therefore affects the whole hub: recirculating A parcels fill the conveyor, until parcels for the healthy chutes can no longer enter.
+Parcels enter a circular conveyor through an induction station and leave through chute A, B or C. A parcel that cannot leave recirculates and occupies a slot until its next attempt. A failure of chute A therefore affects the whole sorter: recirculating A parcels fill the conveyor, until parcels for the healthy chutes can no longer enter.
 
 | Parameter | Value |
 | --- | --- |
@@ -47,28 +49,28 @@ The controller can respond in three ways:
 
 ## Exploring alternative futures
 
-The outer `explore` covers the decision, the inner one the uncertain repair time. Each branch advances the entire hub by 30 minutes and leaves the original trajectory unchanged:
+The outer `explore` covers the decision, the inner one the uncertain repair time. Each branch advances the entire sorter by 30 minutes and leaves the original trajectory unchanged:
 
 ```kotlin
 val evaluations = explore(this@Controller, strategies) { strategy ->
-    hub.strategy = strategy
+    sorter.strategy = strategy
 
     val outcomes = explore(this@Controller, listOf(2, 10, 20)) { repairMinutes ->
-        Repair(hub, repairMinutes)
+        Repair(sorter, repairMinutes)
         hold(horizon)
-        hub.outcome(before, strategy, repairMinutes)
+        sorter.outcome(before, strategy, repairMinutes)
     }
 
     Evaluation(strategy, outcomes.map { it.result })
 }
 
 val best = evaluations.minBy { it.result.expectedCost }
-hub.strategy = best.alternative
+sorter.strategy = best.alternative
 ```
 
 The controller commits only the strategy. The repair time remains uncertain when the decision is made.
 
-Outcomes are compared by an illustrative cost in EUR. `parcelMinutes` accumulates the parcels in the hub at the end of each minute, and `remaining` counts those left at the horizon:
+Outcomes are compared by an illustrative cost in EUR. `parcelMinutes` accumulates the parcels in the sorter at the end of each minute, and `remaining` counts those left at the horizon:
 
 ```kotlin
 val cost: Double
@@ -86,9 +88,9 @@ The expected cost assumes equally likely repair scenarios:
 | `THROTTLE` | 99.40 | 300.50 | 689.40 | 363.10 |
 | `DIVERT` | 103.00 | 168.60 | 363.10 | **211.57** |
 
-Each branch also returns the load of the hub over time, so all nine futures can be compared:
+Each branch also returns the load of the sorter over time, so all nine futures can be compared:
 
-![Waiting parcels and parcels on the conveyor over time, for each strategy and repair time](parcel_hub_files/explored_futures.png)
+![Waiting parcels and parcels on the conveyor over time, for each strategy and repair time](loop_sorter_files/explored_futures.png)
 
 When continuing, the conveyor is full within four minutes of the failure, and the queue grows quickly. With diversion, the conveyor stays clear during the outage. It only fills up after the repair, when the waiting A parcels enter.
 
@@ -107,7 +109,7 @@ When continuing, the healthy chutes sort only 32 parcels, compared to 50 with di
 
 ## Run and replay
 
-`ParcelHubLauncher` runs the exploration, which requires Linux or WSL2 and a [suitable JDK](../exploration.md). `ParcelHubReplay` replays the committed trajectory of the latest run in a regular JVM, for example to debug it. `ParcelHubPlots` creates the figure above from the same recording. To replay a single branch instead, see the [worked example](../exploration.md#worked-example-replay-another-speculative-branch-in-the-parcel-hub).
+`LoopSorterLauncher` runs the exploration, which requires Linux or WSL2 and a [suitable JDK](../exploration.md). `LoopSorterReplay` replays the committed trajectory of the latest run in a regular JVM, for example to debug it. `LoopSorterPlots` creates the figure above from the same recording. To replay a single branch instead, see the [worked example](../exploration.md#worked-example-replay-another-speculative-branch-in-the-loop-sorter).
 
 ## Where else this applies
 
@@ -134,7 +136,7 @@ Before such a model supports real decisions, estimate its parameters from your o
 
 ## Lessons learnt
 
-* **A local failure becomes a global one through shared capacity.** Chutes B and C work all the time. Still, with a 20-minute repair, they sort only 32 parcels if the hub continues as usual, instead of 60 with a quick repair.
+* **A local failure becomes a global one through shared capacity.** Chutes B and C work all the time. Still, with a 20-minute repair, they sort only 32 parcels if the sorter continues as usual, instead of 60 with a quick repair.
 * **A better local metric is not a better system.** Throttling cuts the minutes with blocked induction from 19 to 3, but sorts exactly as many parcels as continuing. It moves the queue, and does not add capacity.
 * **Protect the shared resource, even at a higher unit cost.** Manual sorting costs an extra EUR 2 per parcel, but results in the lowest total cost for the 10-minute and the 20-minute repair.
 * **The best response depends on what you do not know yet.** For a 2-minute repair, continuing is the cheapest option. Comparing all strategies for the same scenarios makes this trade-off visible, and a better estimate of the repair time directly improves the decision.

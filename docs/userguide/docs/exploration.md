@@ -322,14 +322,14 @@ IntelliJ's WSL run target allows compiling a Windows-hosted project with a norma
 1. Import the Gradle project. In **Project Structure → SDKs** and **Settings → Build, Execution, Deployment → Build Tools → Gradle**, configure a regular JDK 25 for the project/Gradle build. Keep the Gradle JDK separate from the CRaC worker runtime if build tooling is incompatible with the CRaC JDK.
 2. In **Run → Edit Configurations**, add an **Application** configuration. For a Windows-hosted project, choose **Run on → New targets → WSL**, select your distribution, and configure its Java runtime using the Linux path to the installed Azul CRaC JDK (or a standard Linux JDK 25 if the worker JDK will be discovered separately). For a WSL-hosted project, select the corresponding Linux JDK directly. Do not select a Windows JDK for a Linux target.
 3. Set the main class to `org.kalasim.explore.crac.ExploreLauncher` and select the `modules:explore` **test** classpath for bundled examples (the exact module display name depends on IntelliJ's Gradle import). For your own model, select its runtime classpath. Set the working directory to the project root on the target.
-4. For the parcel-hub example, enter the following in **Program arguments**. Adapt the Linux paths and omit `--jdk` if auto-detection finds your installation. `--env-setting` records the effective repair duration in the journal even when no environment variable is set.
+4. For the loop-sorter example, enter the following in **Program arguments**. Adapt the Linux paths and omit `--jdk` if auto-detection finds your installation. `--env-setting` records the effective repair duration in the journal even when no environment variable is set.
 
     ```text
-    --worker org.kalasim.explore.examples.parcels.ParcelHubModel
-    --env-setting PARCEL_HUB_REPAIR_MINUTES=10
+    --worker org.kalasim.explore.examples.parcels.LoopSorterModel
+    --env-setting LOOP_SORTER_REPAIR_MINUTES=10
     --parallelism 4
     --runs-dir /home/user/kalasim-explore-runs
-    --prefix parcel-hub-
+    --prefix loop-sorter-
     ```
 
 5. Leave CRaC-specific **VM options** empty: the launcher sets the correct checkpoint and restore flags for each worker. In **Shorten command line**, prefer `none` where the platform permits it, so `java.class.path` contains the real application paths. The launcher's child processes must be able to access those files using Linux paths. If IDE staging or classpath mapping is unreliable, start the launcher from a WSL terminal, using a checkout on the Linux filesystem.
@@ -661,12 +661,12 @@ The target is a **physical execution segment**, except that `root` is a convenie
 ### Debug an experiment in IntelliJ, step by step
 
 1. Run the desired experiment with `ExploreLauncher`. Copy the printed run directory. The run must contain `journal.json` and the relevant `segment-N/replay.json` files. For `root` retain all the segment records so the completed root can be found. `images/`, `event.json`, `instruction.json` and `results.json` are not needed by replay itself.
-2. Create a separate **Application** configuration in **Run → Edit Configurations**. Use the **worker** class from `journal.json`, not `ExploreLauncher`. For the parcel-hub example this is `org.kalasim.explore.examples.parcels.ParcelHubModel`; for production it is `org.kalasim.explore.examples.ProductionDemo`. Select the test classpath of `modules:explore` for these examples, a regular Java 25 JDK, and leave **Program arguments** empty. No Warp JVM arguments, `CRAC_JAVA_HOME` or remote JDWP attachment are required.
+2. Create a separate **Application** configuration in **Run → Edit Configurations**. Use the **worker** class from `journal.json`, not `ExploreLauncher`. For the loop-sorter example this is `org.kalasim.explore.examples.parcels.LoopSorterModel`; for production it is `org.kalasim.explore.examples.ProductionDemo`. Select the test classpath of `modules:explore` for these examples, a regular Java 25 JDK, and leave **Program arguments** empty. No Warp JVM arguments, `CRAC_JAVA_HOME` or remote JDWP attachment are required.
 3. Select a JVM that can read the journal's path. Run locally on Windows with a Windows-accessible copy of the journal and all `segment-N/replay.json` files (preserving directory names), or select the WSL target and a Linux JDK to read the original Linux path. To avoid copying, [share the exploration root](#windows-development-with-wsl2) between both environments. For example, enter these **VM options** for a WSL replay:
 
     ```text
     -Dkalasim.exploration.backend=replay
-    -Dkalasim.replay.journal=/home/user/kalasim-explore-runs/parcel-hub-123456/journal.json
+    -Dkalasim.replay.journal=/home/user/kalasim-explore-runs/loop-sorter-123456/journal.json
     -Dkalasim.replay.segment=root
     ```
 
@@ -680,16 +680,16 @@ The target is a **physical execution segment**, except that `root` is a convenie
     That condition is true only in the selected **physical** segment, even when the target is `root`; it is not true during reconstruction of earlier root segments. It is also not set until the replay runtime starts. Remove the condition to debug earlier model initialization and committed decisions. `ReplayDebug.currentSegment` can be inspected to see the currently reconstructed segment. Disable Gradle delegation if it prevents normal Application debugging.
 5. Inspect the console's `REPLAY path`, `REPLAY EVALUATE`, `REPLAY RESUME` and `REPLAY TARGET` messages. Step through the model as in any standard JVM. The target finishes at its recorded boundary. Replay validates the checkpoint structure (IDs, counts and times when available) and terminal JSON outcomes. Add `-Dkalasim.replay.strictResults=false` only when intentionally changing the model's terminal result; structural checks remain enabled.
 
-### Worked example: replay another speculative branch in the parcel hub
+### Worked example: replay another speculative branch in the loop sorter
 
-The counterfactual parcel-hub controller reaches its first `explore()` at minute 10, after a chute failure. The outer alternatives are `CONTINUE`, `THROTTLE` and `DIVERT`, in that order. Each strategy calls another `explore()` over repair durations 2, 10 and 20 minutes. The nine leaves run the hub for a 30-minute horizon and return an `Outcome`; the three resumed strategy segments aggregate them into `Evaluation` objects. Finally the committed root chooses the strategy with minimum expected cost and creates `Repair(hub, actualRepairMinutes)`. A successful complete experiment produces 17 segments (1 root start + 3 outer evaluations + 9 leaf evaluations + 3 outer resumes + 1 root resume). Exact intermediate IDs depend on worker completion order.
+The counterfactual loop-sorter controller reaches its first `explore()` at minute 10, after a chute failure. The outer alternatives are `CONTINUE`, `THROTTLE` and `DIVERT`, in that order. Each strategy calls another `explore()` over repair durations 2, 10 and 20 minutes. The nine leaves run the sorter for a 30-minute horizon and return an `Outcome`; the three resumed strategy segments aggregate them into `Evaluation` objects. Finally the committed root chooses the strategy with minimum expected cost and creates `Repair(sorter, actualRepairMinutes)`. A successful complete experiment produces 17 segments (1 root start + 3 outer evaluations + 9 leaf evaluations + 3 outer resumes + 1 root resume). Exact intermediate IDs depend on worker completion order.
 
-For the committed trajectory, leave the target as `root` and set a breakpoint on `val best = evaluations.minBy { it.result.expectedCost }` or `Repair(hub, actualRepairMinutes)`. All nine counterfactual outcomes are supplied from the recorded outer `RESUME` instruction. No alternative lambda runs. With `first`, both breakpoints are beyond the target and will not be reached.
+For the committed trajectory, leave the target as `root` and set a breakpoint on `val best = evaluations.minBy { it.result.expectedCost }` or `Repair(sorter, actualRepairMinutes)`. All nine counterfactual outcomes are supplied from the recorded outer `RESUME` instruction. No alternative lambda runs. With `first`, both breakpoints are beyond the target and will not be reached.
 
 To investigate a particular counterfactual, for instance **THROTTLE with a 10-minute repair**, select its numeric leaf segment rather than the root. Use the following in a WSL terminal (`jq` is optional, install it through your distribution if necessary):
 
 ```bash
-RUN=/home/user/kalasim-explore-runs/parcel-hub-123456
+RUN=/home/user/kalasim-explore-runs/loop-sorter-123456
 cat "$RUN/journal.json"
 # Columns: segment, source checkpoint, instruction, alternative index, event
 jq -r '[.id, (.sourceSegment // "-"), (.instruction.kind // "START"),
@@ -708,7 +708,7 @@ jq -s -r '
 ' "$RUN"/segment-*/replay.json
 ```
 
-If this prints `10`, inspect `cat "$RUN/segment-10/replay.json"` and change only the target VM option to `-Dkalasim.replay.segment=10`. If it prints another number, use that number. The replay path reconstructs the original root to its failure, enters the outer THROTTLE lambda, reaches the nested decision, and executes the 10-minute repair trial. Set a breakpoint on the inner `Repair(hub, repairMinutes)`, in `ParcelHub.sort()` or `ParcelHub.induct()`, or on `hub.outcome(before, strategy, repairMinutes)`. The controller never reaches the actual committed repair in this leaf replay: it ends when the speculative `Outcome` is returned.
+If this prints `10`, inspect `cat "$RUN/segment-10/replay.json"` and change only the target VM option to `-Dkalasim.replay.segment=10`. If it prints another number, use that number. The replay path reconstructs the original root to its failure, enters the outer THROTTLE lambda, reaches the nested decision, and executes the 10-minute repair trial. Set a breakpoint on the inner `Repair(sorter, repairMinutes)`, in `LoopSorter.sort()` or `LoopSorter.induct()`, or on `sorter.outcome(before, strategy, repairMinutes)`. The controller never reaches the actual committed repair in this leaf replay: it ends when the speculative `Outcome` is returned.
 
 ```mermaid
 flowchart TD
@@ -730,15 +730,15 @@ The optional module contains runnable examples in [`modules/explore/src/test/kot
 
 - `AdaptiveCapacityPlanning.kt`: adaptive queueing and capacity control, nested alternatives, repeated seeds and speculative horizons beyond the main deadline.
 - `ProductionDemo.kt`: three production stages, stochastic demand, independent machines, staffing alternatives and nested dispatch-policy evaluations. The default configuration evaluates 60 leaf alternatives over two decision cycles.
-- `parcels/ParcelHub.kt`: a chute failure in a sorting hub. Evaluates three mitigation strategies under three repair-duration scenarios, and commits the selected strategy.
+- `parcels/LoopSorter.kt`: a chute failure in a sorting hub. Evaluates three mitigation strategies under three repair-duration scenarios, and commits the selected strategy.
 
-Each example has its own launcher, which can be run from the IDE on Linux or WSL. The JDK is auto-detected unless `CRAC_JAVA_HOME` is set. Settings can be changed with environment variables of the same name, except for the parcel hub, whose launcher sets a fixed repair time:
+Each example has its own launcher, which can be run from the IDE on Linux or WSL. The JDK is auto-detected unless `CRAC_JAVA_HOME` is set. Settings can be changed with environment variables of the same name, except for the loop sorter, whose launcher sets a fixed repair time:
 
 | Launcher | Settings (default) |
 | --- | --- |
 | `AdaptiveCapacityPlanningLauncher` | `EXPLORATION_CYCLES` (1), `EXPLORATION_PROBE_MS` (0) |
 | `ProductionDemoLauncher` | `PRODUCTION_SCALE` (2), `PRODUCTION_CYCLES` (2), `PRODUCTION_HORIZON_MINUTES` (60), `PRODUCTION_REPLICATIONS` (2) |
-| `ParcelHubLauncher` | `PARCEL_HUB_REPAIR_MINUTES` (fixed to 10) |
+| `LoopSorterLauncher` | `LOOP_SORTER_REPAIR_MINUTES` (fixed to 10) |
 
 The corresponding `*Replay` objects replay the latest run in a regular JVM. The module's tests (`./gradlew :modules:explore:test`) use replay and synthetic workers, and do not require a CRaC JDK. Actual Warp runs are separate integration checks.
 

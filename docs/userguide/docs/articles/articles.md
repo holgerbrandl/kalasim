@@ -24,7 +24,7 @@ News, articles, and tutorials centering simulation best practices, success stori
 ## 2026
 
 * [Predict the Impact of Operational Decisions in Hours, Not Months](2026-12-20-predict-operational-decisions.md): What looking ahead is worth, shown in a complete example for a packing station, and how to check a model with your own data.
-* [Case Study: From a Parcel Hub to an Entire Warehouse](2026-12-20-parcel-hub-case-study.md): How to respond when a chute breaks down, from a single conveyor to a warehouse with 480,000 parcels per shift.
+* [Case Study: From a Loop Sorter to an Entire Warehouse](2026-12-20-loop-sorter-case-study.md): How to respond when a chute breaks down, from a single conveyor to a warehouse with 480,000 parcels per shift.
 * [What Can You Predict in a Wafer Fab?](2026-10-05-simulation-in-semiconductor-manufacturing.md): Where simulation helps chip makers to decide, where it fails, and what published results from real fabs show.
 
 ## 2024

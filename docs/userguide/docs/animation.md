@@ -108,7 +108,7 @@ Dedicated support for [collection](collections.md) rendering is coming soon.
 
 The animation support API does not bind to a particular rendering engine. Instead of drawing while the simulation is running, a model can also record its movements, and replay them with another tool:
 
-* The [parcel sorting and palletizing example](examples/conveyor.md) is replayed in the browser with [PixiJS](https://pixijs.com/)
+* The [parcel sorting and palletizing example](examples/parcel_sorting.md) is replayed in the browser with [PixiJS](https://pixijs.com/)
 * The [SMT factory](examples/smt_factory.md) is shown as a 3D scene in [NVIDIA Omniverse](articles/2026-12-31-omniverse-visualization.md)
 
 The article [Discrete-Event Simulation Visualization in 2026](articles/2026-12-31-des-visualization.md) compares these approaches.

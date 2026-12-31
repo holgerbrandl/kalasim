@@ -18,7 +18,7 @@ for the modeling API, setup, examples and replay debugging.
   debugger hook and model-input loading on a standard JVM.
 - `crac/`: Warp backend, restore entry, parallel tree supervisor, worker setup,
   shared `ExploreLauncher` and Warp JDK discovery.
-- `src/test/kotlin/.../examples`: queueing, adaptive-production and parcel-hub
+- `src/test/kotlin/.../examples`: queueing, adaptive-production and loop-sorter
   demos. Tests exercise fail-fast lookup, C1/varargs, native
   delegation, nested replay paths and bounded parallel scheduling.
 

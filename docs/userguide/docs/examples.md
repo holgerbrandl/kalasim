@@ -28,11 +28,11 @@ Elaborate
 * [Emergency Room](examples/emergency_room.md) - Patients arrive unpredictably, injuries differ in severity, and doctors and operating rooms are limited. Who should be treated first, and which room should be prepared?
 * [Lunar Mining](animation/lunar_mining.md) - A fleet of autonomous robots searches the moon for water deposits, and ships the water to a base with very thirsty astronauts. Includes a process animation.
 * [SMT Factory](examples/smt_factory.md) - Circuit boards pass a line of tightly coupled machines, which are supplied by automated guided vehicles. Demonstrates how blocking, starvation and collision-free traffic emerge from a chain of resources.
-* [Parcel Sorting and Palletizing](examples/conveyor.md) - Parcels pass 24 conveyors, a turntable, a shuttle, lifts, a sorter and robots on their way to the truck. Demonstrates handovers without deadlocks, and an animation in the browser.
+* [Parcel Sorting and Palletizing](examples/parcel_sorting.md) - An entire plant, from the infeed to the truck. Parcels pass 24 conveyors, a turntable, a shuttle, lifts, a sorter and robots on their way to the truck. Demonstrates handovers without deadlocks, and an animation in the browser.
 
 Speculative Exploration
 
 These examples use the experimental [exploration](exploration.md) module to evaluate alternative futures from within a running simulation.
 
-* [Parcel Hub](examples/parcel_hub.md) - A parcel sorting hub, whose circular conveyor may become congested. What would happen if we made a different decision right now?
+* [Loop Sorter](examples/loop_sorter.md) - A chute of a loop sorter fails, so its parcels keep circulating and take up the space of all others. What would happen if we made a different decision right now?
 * [Adaptive Capacity Planning](examples/adaptive-capacity-planning.md) - A controller periodically adjusts processing capacity under stochastic demand. Nested exploration allows it to anticipate its own next decision.

@@ -34,7 +34,7 @@ Improvements and fixes
 Documentation
 
 * Revised the user guide, including the chapters about [components](component.md), [resources](resource.md), [states](state.md) and [monitors](monitors.md)
-* Added the examples [parcel hub](examples/parcel_hub.md) and [adaptive capacity planning](examples/adaptive-capacity-planning.md)
+* Added the examples [Loop Sorter](examples/loop_sorter.md) and [adaptive capacity planning](examples/adaptive-capacity-planning.md)
 * Added [articles](articles/articles.md) about agentic simulation development, operational decisions and semiconductor manufacturing, a warehouse case study, and summaries of earlier releases
 * Migrated the COVID-19, state machine, hospital and lunar mining simulations to the current API
 
