@@ -1,4 +1,4 @@
-package org.kalasim.examples.conveyor
+package org.kalasim.examples.parcelsorting
 
 import org.kalasim.*
 import kotlin.time.Duration
@@ -75,7 +75,7 @@ class Breakdown(
  * handling device) before they leave the current one. Accumulation, blocking and starvation are thus not modelled
  * explicitly, but emerge from the competition for zones.
  */
-class ConveyorPlant(val config: PlantConfig) : SimulationEntity("Plant") {
+class SortingPlant(val config: PlantConfig) : SimulationEntity("Plant") {
 
     // 1. Inbound: 3 infeeds merge into the main line, which leads to the scanner
     val infeeds = listOf(
@@ -182,7 +182,7 @@ class ConveyorPlant(val config: PlantConfig) : SimulationEntity("Plant") {
                 until = config.arrivalsUntil?.let { env.now + it },
                 name = "Arrivals ${infeed.name}"
             ) {
-                Parcel(this@ConveyorPlant, infeed, destinations())
+                Parcel(this@SortingPlant, infeed, destinations())
             }
         }
 
@@ -198,7 +198,7 @@ class ConveyorPlant(val config: PlantConfig) : SimulationEntity("Plant") {
 }
 
 /** Publishes the plant indicators periodically. */
-class KpiSampler(private val plant: ConveyorPlant, private val interval: Duration = 5.seconds) : Component() {
+class KpiSampler(private val plant: SortingPlant, private val interval: Duration = 5.seconds) : Component() {
     override fun process() = sequence {
         while(true) {
             log(KpiEvent(now, plant.kpis))
@@ -207,16 +207,16 @@ class KpiSampler(private val plant: ConveyorPlant, private val interval: Duratio
     }
 }
 
-/** Create a simulation of a [ConveyorPlant]. The [observer] is registered before any item is created. */
-fun createPlant(config: PlantConfig = PlantConfig(), observer: EventListener = EventListener { }): ConveyorPlant {
-    lateinit var plant: ConveyorPlant
+/** Create a simulation of a [SortingPlant]. The [observer] is registered before any item is created. */
+fun createPlant(config: PlantConfig = PlantConfig(), observer: EventListener = EventListener { }): SortingPlant {
+    lateinit var plant: SortingPlant
 
     createSimulation(tickDurationUnit = DurationUnit.SECONDS, randomSeed = config.randomSeed) {
         // The plant has several hundred conveyor zones, and just its own events are relevant here
         entityTrackingDefaults.disableAll()
         addEventListener(observer)
 
-        plant = ConveyorPlant(config)
+        plant = SortingPlant(config)
         KpiSampler(plant)
     }
 

@@ -1,4 +1,4 @@
-package org.kalasim.examples.conveyor
+package org.kalasim.examples.parcelsorting
 
 import org.json.JSONArray
 import org.json.JSONObject
@@ -67,7 +67,7 @@ class Recorder : EventListener {
     }
 
     /** Write the recording of [plant] up to its current simulation time. */
-    fun write(file: File, plant: ConveyorPlant) {
+    fun write(file: File, plant: SortingPlant) {
         pendingMoves.values.forEach { records += it.toJson() }
         pendingMoves.clear()
 
@@ -102,7 +102,7 @@ private val areas = listOf(
     "7. Wrap and ship" to Position(4, 20)
 )
 
-private fun ConveyorPlant.layoutJson() = JSONObject()
+private fun SortingPlant.layoutJson() = JSONObject()
     .put("type", "layout")
     .put("version", 1)
     .put("duration", env.now.inSeconds.rounded())

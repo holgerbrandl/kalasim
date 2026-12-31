@@ -23,7 +23,7 @@ kotlin {
 }
 
 application {
-    mainClass = "org.kalasim.examples.conveyor.ConveyorAppKt"
+    mainClass = "org.kalasim.examples.parcelsorting.ParcelSortingAppKt"
 }
 
 tasks.test {

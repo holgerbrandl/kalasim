@@ -1,4 +1,4 @@
-package org.kalasim.examples.conveyor
+package org.kalasim.examples.parcelsorting
 
 import org.kalasim.Event
 import org.kalasim.SimTime

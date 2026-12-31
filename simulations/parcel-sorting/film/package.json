@@ -1,5 +1,5 @@
 {
-  "name": "conveyor-film",
+  "name": "parcel-sorting-film",
   "private": true,
   "type": "module",
   "dependencies": {

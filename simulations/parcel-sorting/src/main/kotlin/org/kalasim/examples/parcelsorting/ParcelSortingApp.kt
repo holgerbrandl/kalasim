@@ -1,4 +1,4 @@
-package org.kalasim.examples.conveyor
+package org.kalasim.examples.parcelsorting
 
 import com.sun.net.httpserver.HttpServer
 import java.awt.Desktop
@@ -19,7 +19,7 @@ Simulates parcel sorting and palletizing, and shows its animation in the browser
   --seed <n>       Random seed (default 42)
   --iat <seconds>  Mean time between arrivals per infeed (default 17)
   --no-breakdowns  Disable machine failures
-  --out <file>     Recording to be written (default build/recordings/conveyor.jsonl)
+  --out <file>     Recording to be written (default build/recordings/parcel-sorting.jsonl)
   --port <n>       Preferred port of the viewer (default 8090)
   --no-browser     Start the viewer without opening the browser
   --no-viewer      Write the recording only
@@ -34,7 +34,7 @@ fun main(args: Array<String>) {
         breakdowns = "--no-breakdowns" !in options
     )
     val duration = (options["--minutes"]?.toDouble() ?: 60.0).minutes
-    val recording = File(options["--out"] ?: "build/recordings/conveyor.jsonl")
+    val recording = File(options["--out"] ?: "build/recordings/parcel-sorting.jsonl")
 
     val recorder = Recorder()
     val plant = createPlant(config, recorder)

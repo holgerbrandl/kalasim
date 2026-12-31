@@ -8,7 +8,7 @@ A distribution center with 24 connected conveyors, simulated with `kalasim` and 
 
 ## Getting started
 
-The only requirement is a JDK 25. Run from this directory (`simulations/conveyor`):
+The only requirement is a JDK 25. Run from this directory (`simulations/parcel-sorting`):
 
 ```bash
 ./gradlew run        # Linux, macOS, Git Bash
@@ -17,7 +17,7 @@ The only requirement is a JDK 25. Run from this directory (`simulations/conveyor
 
 This simulates one hour, writes the recording, starts a local web server, and opens the animation in your browser. If the browser does not open, use the URL printed on the console. Press `Ctrl+C` to stop.
 
-In IntelliJ, open this directory as a project, and run `main` in `ConveyorApp.kt`.
+In IntelliJ, open this directory as a project, and run `main` in `ParcelSortingApp.kt`.
 
 Options are passed with `--args`:
 
@@ -31,7 +31,7 @@ Options are passed with `--args`:
 | `--iat <seconds>` | Mean time between arrivals at each of the 3 infeeds. The plant is overloaded below about 16 seconds | 17 |
 | `--seed <n>` | Random seed | 42 |
 | `--no-breakdowns` | Disable machine failures | |
-| `--out <file>` | Recording to be written | `build/recordings/conveyor.jsonl` |
+| `--out <file>` | Recording to be written | `build/recordings/parcel-sorting.jsonl` |
 | `--port <n>` | Preferred port. Another free port is used if it is taken | 8090 |
 | `--no-browser` | Start the viewer without opening the browser | |
 | `--no-viewer` | Write the recording only | |
@@ -81,12 +81,12 @@ Simplifications: devices move with constant speed, AGVs may pass through each ot
 
 | File | Content |
 |---|---|
-| `ConveyorPlant.kt` | Layout, configuration, arrivals and breakdowns |
+| `SortingPlant.kt` | Layout, configuration, arrivals and breakdowns |
 | `Items.kt` | Processes of parcels and pallets, including all handovers |
 | `Vehicles.kt` | AGVs, docks and trucks |
 | `Equipment.kt` | Conveyors, carriers, turntable and stations |
 | `PlantEvents.kt`, `Recording.kt` | Events for the animation, and their export |
-| `ConveyorApp.kt` | Command line and web server |
+| `ParcelSortingApp.kt` | Command line and web server |
 | `src/main/resources/viewer/` | PixiJS viewer. No build step is needed, and PixiJS is included for offline use |
 
 ## Recording format
@@ -101,13 +101,13 @@ The model publishes its events on the `kalasim` event bus, and `Recorder` writes
 
 Further types are `despawn`, `rotate`, `process` and `kpi`. Times are in seconds, and positions are `[x, y, z]` in meters.
 
-The layout of conveyors and machines is part of the recording, so most changes in `ConveyorPlant.kt` do not require changes of the viewer.
+The layout of conveyors and machines is part of the recording, so most changes in `SortingPlant.kt` do not require changes of the viewer.
 
 ## Application Architecture
 
-`ConveyorApp.kt` uses the small HTTP server built into the JDK (`com.sun.net.httpserver.HttpServer`), so there is no web framework or Node involved.
+`ParcelSortingApp.kt` uses the small HTTP server built into the JDK (`com.sun.net.httpserver.HttpServer`), so there is no web framework or Node involved.
 
-1. **Simulate first:** `main` runs the whole simulation and writes the result to `build/recordings/conveyor.jsonl`.
+1. **Simulate first:** `main` runs the whole simulation and writes the result to `build/recordings/parcel-sorting.jsonl`.
 2. **Start the server:** `serveViewer()` listens on `localhost:8090`. If that port is taken, `createServer()` picks any free one. It binds to the loopback address only, so other machines can't reach it.
 3. **Answer requests:** a single handler serves two kinds of content:
    - `/recording.jsonl` is the recording, read from disk on each request.

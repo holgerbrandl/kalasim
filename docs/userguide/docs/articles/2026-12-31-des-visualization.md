@@ -179,7 +179,7 @@ And if you are not sure, record a trace. It costs a few lines in the model, and 
 | --- | --- |
 | Plots and timelines | [Visualization](../visualization.md), [Monitors](../monitors.md) |
 | OPENRNDR | [Animation](../animation.md), [office tower](../examples/office_tower.md), [lunar mining](../animation/lunar_mining.md) |
-| Browser replay with PixiJS | [Parcel Sorting and Palletizing](../examples/parcel_sorting.md), [source code](https://github.com/holgerbrandl/kalasim/tree/master/simulations/conveyor) |
+| Browser replay with PixiJS | [Parcel Sorting and Palletizing](../examples/parcel_sorting.md), [source code](https://github.com/holgerbrandl/kalasim/tree/master/simulations/parcel-sorting) |
 | 3D with Omniverse | [Article](2026-12-31-omniverse-visualization.md), [SMT factory](../examples/smt_factory.md), [source code](https://github.com/holgerbrandl/kalasim/tree/master/simulations/smt-factory-omniverse) |
 
 ---

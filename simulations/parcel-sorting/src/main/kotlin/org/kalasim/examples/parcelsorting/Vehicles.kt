@@ -1,10 +1,10 @@
-package org.kalasim.examples.conveyor
+package org.kalasim.examples.parcelsorting
 
 import org.kalasim.*
 import kotlin.time.Duration.Companion.seconds
 
 /** Dispatches pallets to the closest idle vehicle. */
-class Fleet(private val plant: ConveyorPlant) {
+class Fleet(private val plant: SortingPlant) {
 
     private val orders = ArrayDeque<Pallet>()
     val vehicles = listOf(Position(54.0, 32.5), Position(58.0, 32.5)).map { Agv(plant, this, it) }
@@ -18,7 +18,7 @@ class Fleet(private val plant: ConveyorPlant) {
 }
 
 /** An automated guided vehicle, which transports pallets from the sorting lanes to the pallet line. */
-class Agv(private val plant: ConveyorPlant, private val fleet: Fleet, private val home: Position) : Mover("AGV.") {
+class Agv(private val plant: SortingPlant, private val fleet: Fleet, private val home: Position) : Mover("AGV.") {
 
     override var position = home
 
@@ -85,7 +85,7 @@ class Agv(private val plant: ConveyorPlant, private val fleet: Fleet, private va
 }
 
 /** An outbound dock, which is served by one truck at a time. */
-class Dock(private val plant: ConveyorPlant, x: Int) : SimulationEntity("Dock-$x") {
+class Dock(private val plant: SortingPlant, x: Int) : SimulationEntity("Dock-$x") {
 
     val palletLineIndex = plant.palletLine.indexAt(x, 23)
     val belt = Belt("DOCK-$x", Position(x, 26), Position(x, 29), speed = 0.5, pitch = 3.0)

@@ -1,4 +1,4 @@
-package org.kalasim.examples.conveyor
+package org.kalasim.examples.parcelsorting
 
 import org.kalasim.*
 import kotlin.math.abs
@@ -124,7 +124,7 @@ abstract class Item(name: String, private val kind: String) : Mover(name) {
 }
 
 /** A parcel, which is sorted by [destination] and stacked on a pallet. */
-class Parcel(private val plant: ConveyorPlant, private val infeed: Belt, val destination: Int) :
+class Parcel(private val plant: SortingPlant, private val infeed: Belt, val destination: Int) :
     Item("Parcel.", "parcel") {
 
     override fun process() = sequence {
@@ -235,7 +235,7 @@ class Parcel(private val plant: ConveyorPlant, private val infeed: Belt, val des
 }
 
 /** A pallet, which is loaded at the end of a sorting [lane], and shipped by truck. */
-class Pallet(private val plant: ConveyorPlant, val lane: SortingLane, private val supplyTime: Duration) :
+class Pallet(private val plant: SortingPlant, val lane: SortingLane, private val supplyTime: Duration) :
     Item("Pallet.", "pallet") {
 
     val parcels = mutableListOf<Parcel>()

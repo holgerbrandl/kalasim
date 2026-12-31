@@ -1,4 +1,4 @@
-package org.kalasim.examples.conveyor
+package org.kalasim.examples.parcelsorting
 
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.assertions.withClue
@@ -19,9 +19,9 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
-class ConveyorPlantTest {
+class SortingPlantTest {
 
-    private fun simulate(config: PlantConfig, duration: Duration): Pair<ConveyorPlant, List<Event>> {
+    private fun simulate(config: PlantConfig, duration: Duration): Pair<SortingPlant, List<Event>> {
         val events = mutableListOf<Event>()
         val plant = createPlant(config) { events += it }
         plant.env.run(duration)

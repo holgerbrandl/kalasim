@@ -16,7 +16,7 @@ The video shows a run of exactly this model. The numbers of the process steps be
 * Handovers between conveyors and devices follow **two simple rules, which rule out deadlocks**.
 * The model publishes its movements as [events](../events.md). They are recorded, and **replayed in the browser** with [PixiJS](https://pixijs.com/).
 
-The complete model is available in [`simulations/conveyor`](https://github.com/holgerbrandl/kalasim/tree/master/simulations/conveyor). For other ways to visualize a simulation, see the article [Discrete-Event Simulation Visualization in 2026](../articles/2026-12-31-des-visualization.md).
+The complete model is available in [`simulations/parcel-sorting`](https://github.com/holgerbrandl/kalasim/tree/master/simulations/parcel-sorting). For other ways to visualize a simulation, see the article [Discrete-Event Simulation Visualization in 2026](../articles/2026-12-31-des-visualization.md).
 
 !!! note "Not to be confused with the Loop Sorter"
 
@@ -24,13 +24,13 @@ The complete model is available in [`simulations/conveyor`](https://github.com/h
 
 ## Running the model
 
-A JDK 25 is required. In `simulations/conveyor`, run
+A JDK 25 is required. In `simulations/parcel-sorting`, run
 
 ```bash
 ./gradlew run
 ```
 
-This simulates one hour, starts a local web server, and opens the animation in the browser. The [README](https://github.com/holgerbrandl/kalasim/blob/master/simulations/conveyor/README.md) lists all options, such as the arrival rate or the random seed.
+This simulates one hour, starts a local web server, and opens the animation in the browser. The [README](https://github.com/holgerbrandl/kalasim/blob/master/simulations/parcel-sorting/README.md) lists all options, such as the arrival rate or the random seed.
 
 ## The process
 
@@ -142,8 +142,8 @@ Parcels `wait()` for this state before they use a machine. A movement that has a
 
 ```mermaid
 flowchart LR
-    M[ConveyorPlant] -->|PlantEvent| R[Recorder]
-    R --> F[conveyor.jsonl]
+    M[SortingPlant] -->|PlantEvent| R[Recorder]
+    R --> F[parcel-sorting.jsonl]
     F --> S[Web server<br>of the JDK]
     S --> V[Viewer<br>PixiJS]
 ```
