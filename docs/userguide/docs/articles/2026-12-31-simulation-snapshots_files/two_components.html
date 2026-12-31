@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two components call explore() - kalasim</title>
+<title>Two components look ahead at the same time - kalasim</title>
 <link rel="stylesheet" href="animation.css">
 </head>
 <body>
-<svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animation: two independent components call explore(), one after the other"></svg>
+<svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animation: one component calls explore() while another one is already looking ahead"></svg>
 <script src="animation.js"></script>
 <script>
-// The components. Both are part of the same simulation, and thus of each JVM.
+// The components. Both are part of the same simulation, and thus of each model instance.
 const COMPONENTS = {
     sorter: {name: "SorterControl", y: 108, height: 296, color: GREEN, code: [
         "hold(10.minutes)",
         "sorter.failed = true",
         "val plans = explore(strategies) { strategy ->",
         "    sorter.strategy = strategy",
-        "    hold(10.minutes)",
+        "    hold(30.minutes)",
         "    sorter.load()",
         "}",
         "sorter.strategy = plans.minBy { it.result }.alternative"
@@ -33,35 +33,39 @@ const COMPONENTS = {
     ]}
 };
 
-// What each JVM simulates (in minutes), as recorded with the loop sorter and a small packing station. JVM 1, 4 and 7 are
-// the actual simulation, the others are futures. `scenes` are the ones in which the JVM is started, simulates, and ends.
-const JVMS = {
-    1: {y: 114, from: 0, until: 10, color: BLUE, run: 0, end: 1},
-    2: {y: 212, from: 10, until: 20, color: GREEN, run: 2, end: 2, image: 1, option: "CONTINUE", ask: "Try CONTINUE", result: 34},
-    3: {y: 272, from: 10, until: 20, color: GREEN, run: 2, end: 2, image: 1, option: "DIVERT", ask: "Try DIVERT", result: 18, best: true},
-    4: {y: 332, from: 10, until: 25, color: BLUE, run: 3, end: 4, image: 1, option: "DIVERT", ask: "Results: 34, 18"},
-    5: {y: 430, from: 25, until: 35, color: AMBER, run: 5, end: 5, image: 2, option: "0 extra", ask: "Try 0", result: 35},
-    6: {y: 490, from: 25, until: 35, color: AMBER, run: 5, end: 5, image: 2, option: "2 extra", ask: "Try 2", result: 25, best: true},
-    7: {y: 550, from: 25, until: 40, color: BLUE, run: 6, end: 6, image: 2, option: "2 extra", ask: "Results: 35, 25"}
-};
-const LANE = 54;
-const IMAGES = {
-    1: {y: 175, minute: 10, scene: 1, label: "Snapshot 1 at 10:00"},
-    2: {y: 393, minute: 25, scene: 4, label: "Snapshot 2 at 25:00"}
-};
+// What each model instance simulates (in minutes), from top to bottom, as recorded with the loop sorter and a small
+// packing station. `run` is the scene in which it is started and simulates. Blue ones are the actual simulation.
+const INSTANCES = [
+    {id: 1, from: 0, until: 10, color: BLUE, run: 0, label: "simulation", snapshot: [1, 1]},
+    {id: 2, parent: 1, from: 10, until: 25, color: GREEN, run: 2, label: "CONTINUE", snapshot: [2, 3]},
+    {id: 4, parent: 2, from: 25, until: 35, color: AMBER, run: 4, label: "0 extra", result: 35},
+    {id: 5, parent: 2, from: 25, until: 35, color: AMBER, run: 4, label: "2 extra", result: 25, best: true},
+    {id: 8, parent: 2, from: 25, until: 40, color: GREEN, run: 5, label: "CONTINUE", result: 114},
+    {id: 3, parent: 1, from: 10, until: 25, color: GREEN, run: 2, label: "DIVERT", snapshot: [3, 3]},
+    {id: 6, parent: 3, from: 25, until: 35, color: AMBER, run: 4, label: "0 extra", result: 35},
+    {id: 7, parent: 3, from: 25, until: 35, color: AMBER, run: 4, label: "2 extra", result: 25, best: true},
+    {id: 9, parent: 3, from: 25, until: 40, color: GREEN, run: 5, label: "DIVERT", result: 38, best: true},
+    {id: 10, parent: 1, from: 10, until: 25, color: BLUE, run: 6, label: "simulation", snapshot: [4, 6]},
+    {id: 11, parent: 10, from: 25, until: 35, color: AMBER, run: 7, label: "0 extra", result: 35},
+    {id: 12, parent: 10, from: 25, until: 35, color: AMBER, run: 7, label: "2 extra", result: 25, best: true},
+    {id: 13, parent: 10, from: 25, until: 40, color: BLUE, run: 8, label: "simulation"}
+].map((instance, row) => ({...instance, y: 134 + 35.5 * row}));
+const instanceOf = id => INSTANCES.find(it => it.id === id);
 
 const SCENES = timeline([
     {duration: 10, title: "Two components, two decisions", text: "SorterControl responds to a failed sorter exit. ShiftLead calls additional packers. They don't know each other."},
-    {duration: 9, title: "SorterControl calls explore() first", text: "The snapshot contains the entire JVM. So ShiftLead is part of it, still waiting for minute 25."},
-    {duration: 12, title: "JVM 2 and 3 try the options of SorterControl", text: "ShiftLead exists in these futures, too. But they end before it has to decide."},
-    {duration: 11, title: "JVM 4 is the actual simulation again", text: "SorterControl applies its best option. Then, time passes until ShiftLead is next."},
-    {duration: 8, title: "Now, ShiftLead calls explore()", text: "This is a second snapshot. The decision of SorterControl is already part of it."},
-    {duration: 11, title: "JVM 5 and 6 try the options of ShiftLead", text: "They start from the second snapshot, so nothing from before minute 25 is simulated again."},
-    {duration: 11, title: "JVM 7 continues with both decisions", text: "ShiftLead applies its best option, and the simulation goes on until its end."},
-    {duration: 10, title: "2 function calls, 2 snapshots, 7 JVMs", text: "JVM 1, 4 and 7 are the simulation. The futures are gone, and only their results were used."}
+    {duration: 9, title: "SorterControl calls explore() first", text: "It wants to look 30 minutes ahead. But ShiftLead has to decide at minute 25, which is within this time."},
+    {duration: 11, title: "Instance 2 and 3 try the options of SorterControl", text: "Each one is a copy of the entire model. So ShiftLead is part of both futures, and its time goes on."},
+    {duration: 11, title: "Within these futures, ShiftLead calls explore()", text: "SorterControl is still looking ahead. Each future is copied once more, by code that knows nothing about it."},
+    {duration: 11, title: "Futures of futures: instance 4 to 7", text: "Each of them tries an option of ShiftLead, in the future of a sorter strategy."},
+    {duration: 12, title: "Instance 8 and 9 complete the futures of the sorter", text: "ShiftLead has made its best choice in both. So the sorter strategies are compared with a good crew."},
+    {duration: 14, title: "Instance 10 is the actual simulation again", text: "It applies DIVERT at minute 10. At minute 25, ShiftLead has to decide, this time for real."},
+    {duration: 11, title: "Instance 11 and 12 try the options of ShiftLead", text: "The choice made in the futures is gone. ShiftLead decides again, based on the actual situation."},
+    {duration: 10, title: "Instance 13 continues with both decisions", text: "ShiftLead applies its best option, and the simulation goes on until its end."},
+    {duration: 11, title: "2 explore() calls in the code, 13 model instances", text: "Instance 1, 10 and 13 are the simulation. All others were futures, and only their results were used."}
 ]);
 
-const timeX = minute => 784 + 9.4 * minute;
+const timeX = minute => 790 + 9.2 * minute;
 
 // ---------------------------------------------------------------- code
 
@@ -85,81 +89,67 @@ function drawComponent({name, y, height, color, code}, {current, isActive, statu
 function stateOf(component, index, s) {
     const at = steps => steps.findLast(([from]) => s >= from)[1];
     const state = (current, status, isActive = true) => ({current, status, isActive});
+    const done = state(-1, "done", false);
     if (component === "sorter") switch (index) {
         case 0: return s < 8 ? state(0, "waiting for minute 10", false) : state(1, "sorter exit fails");
-        case 1: return state(2, s < 6 ? "calls explore()" : "in the snapshot", s < 6);
-        case 2: return state(s < 3 ? 2 : at([[0, 3], [4, 4], [9, 5]]), "in JVM 2 and 3");
-        case 3: return s < 3 ? state(2, "in JVM 4") : s < 5 ? state(7, "in JVM 4") : state(-1, "done", false);
-        default: return state(-1, "done", false);
+        case 1: return state(2, "calls explore()");
+        case 2: return state(s < 3 ? 2 : at([[0, 3], [4, 4]]), "looks ahead in 2 and 3");
+        case 3: case 4: return state(4, "still looking ahead", false);
+        case 5: return s < 9 ? state(4, "still looking ahead", false) : state(5, "returns results in 8 and 9");
+        case 6: return s < 3 ? state(2, "gets the results in 10") : s < 5 ? state(7, "applies DIVERT in 10") : done;
+        default: return done;
     }
     switch (index) {
-        case 0: case 1: case 2: case 3: return state(0, "waiting for minute 25", false);
-        case 4: return state(1, s < 5.5 ? "calls explore()" : "in the snapshot", s < 5.5);
-        case 5: return state(s < 3 ? 1 : at([[0, 2], [4, 3], [9, 4]]), "in JVM 5 and 6");
-        case 6: return s < 3 ? state(1, "in JVM 7") : s < 5 ? state(6, "in JVM 7") : state(-1, "done", false);
-        default: return state(-1, "done", false);
+        case 0: case 1: case 2: return state(0, "waiting for minute 25", false);
+        case 3: return state(1, "calls explore() in 2 and 3");
+        case 4: return state(s < 3 ? 1 : at([[0, 2], [4, 3], [9, 4]]), "looks ahead in 4 to 7");
+        case 5: return s < 3 ? state(1, "gets the results in 8 and 9") : s < 5 ? state(6, "adds 2 packers in 8 and 9") : done;
+        case 6: return s < 9.5 ? state(0, "waiting for minute 25", false) : state(1, "calls explore() in 10");
+        case 7: return state(s < 3 ? 1 : at([[0, 2], [4, 3], [9, 4]]), "looks ahead in 11 and 12");
+        case 8: return s < 3 ? state(1, "gets the results in 13") : s < 5 ? state(6, "adds 2 packers in 13") : done;
+        default: return done;
     }
 }
 
-// ---------------------------------------------------------------- JVMs
+// ---------------------------------------------------------------- model instances
 
-/** `started`, `ended` and `asked` are between 0 and 1, and `now` is the simulated time in this JVM. */
-function drawJvm(jvm, {started, ended, asked, now, resulted, summary}) {
-    const {y, from, until, color, option, ask, result, best} = JVMS[jvm];
-    const running = started > 0.5 && ended < 0.5, isMain = color === BLUE;
-    let out = rect(600, y, 644, LANE, {stroke: running || (summary > 0.5 && isMain) ? color : LINE, fill: running ? "#1b2c4b" : DARK, r: 8,
-        width: running ? 2.5 : 1.5, dash: started < 0.5 ? "5 5" : ""}) +
-        badge(619, y + 19, jvm, started < 0.5 ? LINE : color, 11) +
-        text(636, y + 25, `JVM ${jvm}`, {size: 16, weight: 700, fill: started < 0.5 ? MUTED : WHITE}) +
-        (started > 0.5 && option ? text(609, y + 45, option, {size: 13, weight: 700, fill: isMain ? BLUE : color}) :
-            text(609, y + 45, started > 0.5 ? "start" : "not started", {size: 13, fill: MUTED}));
-
-    // One line for each component. It is thick while the component decides, or tries an option.
+/** `started`, `ended`, `resulted` and `captured` are between 0 and 1, and `now` is the simulated time in this instance. */
+function drawInstance({id, y, from, until, color, label, result, best, snapshot}, {started, ended, now, resulted, captured, summary}) {
+    const running = started > 0.5 && ended < 0.5, isMain = color === BLUE, isNested = color === AMBER;
+    const indent = isNested ? 32 : isMain ? 0 : 16;
+    let out = rect(600, y - 16, 644, 32, {fill: running ? "#1b2c4b" : DARK, stroke: running || (summary > 0.5 && isMain) ? color : LINE, r: 7,
+            width: running ? 2.5 : 1, dash: started < 0.5 ? "5 5" : ""}) +
+        badge(619 + indent, y, id, started < 0.5 ? LINE : color, 11);
     if (started > 0) {
-        const line = (row, begin, end, stroke, isBusy) => end <= begin ? "" :
-            path(`M${timeX(begin)},${y + row}H${timeX(end)}`, {stroke, width: isBusy ? 7 : 2, dash: isBusy ? "" : "3 4", opacity: isBusy ? 1 : 0.75});
-        const isDone = jvm >= 4;
-        out += text(774, y + 23, "sorter", {size: 12, fill: GREEN, anchor: "end", opacity: isDone ? 0.6 : 1}) +
-            text(774, y + 43, "shift", {size: 12, fill: AMBER, anchor: "end", opacity: jvm === 7 ? 0.6 : 1});
-        out += line(19, from, now, isDone ? MUTED : GREEN, jvm === 2 || jvm === 3) +
-            line(39, from, now, jvm === 7 ? MUTED : AMBER, jvm === 5 || jvm === 6);
-        if (jvm === 1 || jvm === 4) out += group(clamp((now - until + 0.2) * 5), dot(timeX(until), y + (jvm === 1 ? 19 : 39), 7, jvm === 1 ? GREEN : AMBER));
-        if (jvm === 4 || jvm === 7) out += dot(timeX(from), y + (jvm === 4 ? 19 : 39), 5, jvm === 4 ? GREEN : AMBER);
-        out += path(`M${timeX(now)},${y + 8}V${y + LANE - 8}`, {stroke: WHITE, width: running ? 2 : 0});
+        out += group(started, text(637 + indent, y + 5, label, {size: 15, weight: 700, fill: color}));
+        if (now > from) out += path(`M${timeX(from)},${y}H${timeX(now)}`, {stroke: color, width: 8});
+        out += path(`M${timeX(now)},${y - 10}V${y + 10}`, {stroke: WHITE, width: running ? 2 : 0});
     }
-    if (result !== undefined) out += group(resulted, text(1232, y + 34, result, {size: 20, weight: 700, fill: best ? GREEN : WHITE, anchor: "end"}));
-    const faded = summary * (isMain ? 0 : 0.5);
-    return group(1 - Math.max(faded, 0.4 * ended * (1 - summary)), out) +
-        group(asked, rect(timeX(from) + 14, y + 11, 146, 32, {fill: DARK, stroke: AMBER, r: 7}) +
-            text(timeX(from) + 87, y + 32, `\u201C${ask}\u201D`, {size: 15, weight: 600, fill: AMBER, anchor: "middle"}));
+    if (snapshot) out += group(captured, dot(timeX(until), y, 7, WHITE) + rect(timeX(until) + 14, y - 11, 100, 22, {fill: WHITE, r: 11}) +
+        text(timeX(until) + 64, y + 5, `snapshot ${snapshot[0]}`, {size: 14, weight: 700, fill: BACKGROUND, anchor: "middle"}));
+    if (result !== undefined) out += group(resulted, text(1232, y + 6, result, {size: 18, weight: 700, fill: best ? GREEN : WHITE, anchor: "end"}));
+    return group(1 - Math.max(summary * (isMain ? 0 : 0.5), 0.35 * ended * (1 - summary)), out);
 }
 
-function drawImage(id, amount) {
-    const {y, minute, label} = IMAGES[id], x = timeX(minute);
-    return group(amount, path(`M${x},${y - 7}V${y}`, {stroke: WHITE}) +
-        rect(x - 10, y, 216, 30, {fill: "#24447a", stroke: WHITE, r: 6}) +
-        path(`M${x},${y + 6}h9l5,5v13h-14Zm9,0v5h5`, {stroke: WHITE, width: 1.5}) + text(x + 24, y + 21, label, {size: 16, weight: 700}));
-}
-
-/** Starts a JVM from a snapshot. */
-function drawRestore(jvm, amount) {
+/** Starts an instance from the snapshot of its parent. */
+function drawRestore({parent, from, y}, amount) {
     if (amount <= 0) return "";
-    const {y, from, image} = JVMS[jvm], x = timeX(from), bus = x - 24, top = IMAGES[image].y + 15, middle = y + LANE / 2;
-    const length = 14 + middle - top + 18;
-    return `<path d="M${x - 10},${top}H${bus}V${middle}H${x - 6}" stroke="${WHITE}" fill="none" stroke-width="2" stroke-dasharray="${length * amount} ${length}"/>` +
-        group(ease((amount - 0.85) * 7), path(`M${x - 11},${middle - 5}l9,5l-9,5Z`, {stroke: "none", fill: WHITE}));
+    const top = instanceOf(parent).y + 8, x = timeX(from);
+    return path(`M${x},${top}V${mix(top, y, amount)}`, {stroke: WHITE, width: 1.5, dash: "3 3"}) +
+        group(ease((amount - 0.85) * 7), dot(x, y, 4, WHITE));
 }
 
-function drawAxis() {
+function drawPanel() {
     let out = rect(592, 108, 660, 584, {fill: PANEL, r: 10});
-    for (const minute of [0, 10, 25, 40]) out += path(`M${timeX(minute)},610V617`, {width: 1.5}) +
-        text(timeX(minute), 633, minute, {size: 14, fill: MUTED, anchor: "middle"});
-    out += text(1244, 633, "minutes", {size: 14, fill: MUTED, anchor: "end"});
+    for (const minute of [0, 10, 25, 35, 40]) out += path(`M${timeX(minute)},584V591`, {width: 1.5}) +
+        text(timeX(minute), 607, minute, {size: 14, fill: MUTED, anchor: "middle"});
+    out += text(1244, 607, "minutes", {size: 14, fill: MUTED, anchor: "end"});
     // Legend
-    return out + path("M610,658H640", {stroke: MUTED, width: 7}) + text(650, 663, "tries an option", {size: 14, fill: MUTED}) +
-        path("M770,658H800", {stroke: MUTED, dash: "3 4"}) + text(810, 663, "is waiting, or done", {size: 14, fill: MUTED}) +
-        dot(960, 658, 6, MUTED) + text(974, 663, "decides", {size: 14, fill: MUTED}) +
-        text(610, 684, "Numbers: parcels in the sorter, and cost of the packing station. Less is better.", {size: 14, fill: MUTED});
+    [[BLUE, "The actual simulation"], [GREEN, "Future: SorterControl tries an option"], [AMBER, "Future: ShiftLead tries an option"]].forEach(([color, label], i) =>
+        out += path(`M610,${632 + i * 21}H640`, {stroke: color, width: 8}) + text(650, 637 + i * 21, label, {size: 14, fill: MUTED}));
+    return out + text(1244, 637, "Right: parcels in the sorter,", {size: 14, fill: MUTED, anchor: "end"}) +
+        text(1244, 658, "or cost of the packing station.", {size: 14, fill: MUTED, anchor: "end"}) +
+        text(1244, 679, "Less is better.", {size: 14, fill: MUTED, anchor: "end"});
 }
 
 // ---------------------------------------------------------------- timeline
@@ -171,38 +161,39 @@ function render(t) {
 
     let out = rect(0, 0, 1280, 720, {fill: BACKGROUND, r: 0});
     for (const [id, component] of Object.entries(COMPONENTS)) out += drawComponent(component,
-        {...stateOf(id, index, s), boundary: id === "sorter" ? during(1, 1, 1.6) : during(4, 1, 1.6)});
+        {...stateOf(id, index, s), boundary: id === "sorter" ? during(1, 1, 1.6) : during(3, 1, 1.6)});
 
-    out += drawAxis();
-    const summary = during(7, 0.3, 1.2);
-    const clocks = {};
-    for (const jvm of [1, 2, 3, 4, 5, 6, 7]) {
-        const {from, until, run, end} = JVMS[jvm], isFuture = JVMS[jvm].result !== undefined;
-        const delay = jvm === 3 || jvm === 6 ? 0.4 : 0;
-        const [begin, finish] = jvm === 1 ? [1.5, 8] : isFuture ? [4, 9] : [5, 9.5];
-        const now = clocks[jvm] = mix(from, until, during(run, begin, finish));
-        out += drawJvm(jvm, {
-            started: jvm === 1 ? 1 : during(run, 1.4 + delay, 1.8 + delay),
-            ended: jvm === 1 ? during(end, 5.8, 6.4) : jvm === 4 ? during(end, 5.3, 5.9) : during(end, 10.2, 10.8),
-            asked: jvm === 1 ? 0 : during(run, 1.8 + delay, 2.3 + delay) * (1 - during(run, 3.4, 3.9)),
-            resulted: isFuture ? during(run, 9.1, 9.6) : 0,
+    out += drawPanel();
+    const summary = during(9, 0.3, 1.2), clocks = {};
+    let restores = "";
+    for (const instance of INSTANCES) {
+        const {id, from, until, run, snapshot} = instance, isRoot = id === 1;
+        const now = clocks[id] = mix(from, until, isRoot ? during(0, 1.5, 8) : during(run, 4, 9));
+        // Snapshots are written right after the simulated time, or in a scene of their own
+        const capture = snapshot ? (snapshot[1] === run ? 10 : 1) : 0;
+        out += drawInstance(instance, {
+            started: isRoot ? 1 : during(run, 1.4, 1.8),
+            ended: snapshot ? during(snapshot[1], capture + 2.5, capture + 3.1) : during(run, run === 8 ? 9.2 : 10, run === 8 ? 9.7 : 10.6),
+            resulted: instance.result === undefined ? 0 : during(run, 9.1, 9.6),
+            captured: snapshot ? during(snapshot[1], capture, capture + 0.8) : 0,
             now, summary
         });
-        if (jvm > 1) out += group(1 - 0.6 * during(run + 1, 0, 0.6), drawRestore(jvm, during(run, 0.4 + delay, 1.6 + delay)));
+        if (!isRoot) restores += drawRestore(instance, during(run, 0.4, 1.6));
     }
-    out += drawImage(1, during(1, 1, 1.8)) + drawImage(2, during(4, 1, 1.8));
+    out += restores;
 
     // The simulated time
-    const [jvm, label, color] = index < 2 ? [1, "in JVM 1", BLUE] : index === 2 ? [2, "in JVM 2 and 3", GREEN] : index < 5 ? [4, "in JVM 4", BLUE] :
-        index === 5 ? [5, "in JVM 5 and 6", AMBER] : [7, "in JVM 7", BLUE];
-    const seconds = Math.floor(clocks[jvm] * 60 + 1e-6);
+    const [id, label, color] = [[1, "in instance 1", BLUE], [1, "in instance 1", BLUE], [2, "in instance 2 and 3", GREEN], [2, "in instance 2 and 3", GREEN],
+        [4, "in instance 4 to 7", AMBER], [8, "in instance 8 and 9", GREEN], [10, "in instance 10", BLUE], [11, "in instance 11 and 12", AMBER],
+        [13, "in instance 13", BLUE], [13, "in instance 13", BLUE]][index];
+    const seconds = Math.floor(clocks[id] * 60 + 1e-6);
     out += text(1250, 54, `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`,
         {size: 36, weight: 700, anchor: "end", mono: true, fill: color}) + text(1250, 84, label, {size: 17, fill: MUTED, anchor: "end"});
 
-    return out + group(ease(s / 0.5), text(30, 54, scene.title, {size: 33, weight: 700}) + text(30, 87, scene.text, {size: 20, fill: MUTED}));
+    return out + group(ease(s / 0.5), text(30, 54, scene.title, {size: 33, weight: 700}) + text(30, 87, scene.text, {size: 19, fill: MUTED}));
 }
 
-startPlayer(SCENES, render, SCENES[7].begin + 5);
+startPlayer(SCENES, render, SCENES[9].begin + 5);
 </script>
 </body>
 </html>

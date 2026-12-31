@@ -35,9 +35,9 @@ The common problem is that you can't stop a running model, try something, and go
 
 This article is about a model that can. A simulation is a prediction. If it tries its options before it decides, it makes *predictions within a prediction*, or nested predictions. Afterwards, it goes back to the moment of the decision, and continues with the best option, as shown in the [chart above](#nested-prediction). In `kalasim`, this is what `explore()` does.
 
-We first look at [why this is difficult](#why-it-is-hard-to-copy-a-simulation), and at [how others approach it](#related-work). Then, we explain [how `explore()` works](#method), show [results](#results) from two models, and [discuss](#discussion) what they mean in practice.
+We first look at [why this is difficult](#problem-statement-replicating-the-state-of-a-running-simulation), and at [how others approach it](#related-work). Then, we explain [how `explore()` works](#method), show [results](#results) from two models, and [discuss](#discussion) what they mean in practice.
 
-## Why it is hard to copy a simulation
+## Problem statement: replicating the state of a running simulation
 
 To go back to the moment of a decision, a simulation needs a copy of its state at this moment. The state evolves with every step. When an exit of the loop sorter fails after 10 minutes, all processes are in the middle of something. Copying some numbers is easy. But a running simulation is more than its numbers. Take the process that sorts parcels once per minute:
 
@@ -55,7 +55,17 @@ Programming languages usually provide no way to copy a paused function. This is 
 
 For four processes, you could still find a workaround. But a model of a real plant can have thousands of them, along with queues, claimed resources and scheduled events that refer to each other. Their state changes with every step, and copying it piece by piece is not realistic.
 
-Copying the state is only one part. To be useful in everyday modeling, we expect four things from a solution:
+There are three technical options to replicate the state:
+
+| Option | How it works | Strength | Weakness |
+| --- | --- | --- | --- |
+| **Persistence** | The model writes its objects to a file or a database, and loads them again | Small files, which can be inspected and kept | Each part of the model has to support it. Paused processes usually can't be saved |
+| **Forking** | The operating system duplicates the running process, for example with `fork()` on Linux | Very fast, and includes paused processes | The copy exists only while it runs. Programs with several threads, such as a JVM, can't be forked safely |
+| **Snapshotting** | The entire process is written to an image, and restored from it | Includes everything, and can be restored as often as needed, also later | Images are large, and the runtime environment has to support it |
+
+Persistence works on the level of the model, so the effort grows with its complexity. Forking and snapshotting work on the level of the process, and don't need to know what is inside. `kalasim` runs on the JVM, and therefore uses [snapshots](#snapshots-of-the-entire-program).
+
+Replicating the state is only one part. To be useful in everyday modeling, we expect four things from a solution:
 
 1. **No instrumentation.** Processes, resources and your own classes are written as usual.
 2. **The model decides.** Any process can branch the simulation at any time, without a script from outside.
@@ -146,7 +156,7 @@ The simulation is then run with a small launcher. The user guide shows a [comple
 
 `kalasim` does not try to copy the individual parts of a simulation. It takes a snapshot of the **entire program**, no matter how complex the model is:
 
-![Content of the snapshot: model objects, event queue, paused processes, call stack and the JVM itself](2026-12-31-simulation-snapshots_files/snapshot_content.png){: .center}
+![Content of the snapshot: model objects, event queue, paused processes, call stack and the Java runtime](2026-12-31-simulation-snapshots_files/snapshot_content.png){: .center}
 
 <p align="center">
 <i>The snapshot is written by <code>explore()</code> at minute 10, and contains everything the program knows.</i>
@@ -166,84 +176,88 @@ The animation shows how a snapshot is used to try three strategies, and how the 
 <i>Press play, or step through it with the arrows. It takes about 90 seconds. <a href="../2026-12-31-simulation-snapshots_files/explore_animation.html" target="_blank">Open in a new tab</a></i>
 </p>
 
-A Java program runs in a process, the Java virtual machine (JVM). With `explore()`, the simulation is handed over from one JVM to the next. Each of them executes one **segment** of the code:
+With `explore()`, the simulation is handed over from one **model instance** to the next. Each instance is a complete and independent copy of the model, which runs in its own Java process (JVM). This is why the animation shows them separately: they share nothing, so whatever happens in one of them has no effect on the others. Each instance executes one **segment** of the code:
 
 ```kotlin
-// JVM 1
+// instance 1
 hold(10.minutes)
 sorter.failed = true
 val before = sorter.counters
 
 val results = explore(strategies) { strategy ->
-    // ---- snapshot: JVM 1 ends, JVM 2, 3 and 4 start here ----
+    // ---- snapshot: instance 1 ends, 2, 3 and 4 start here ----
     sorter.strategy = strategy
     Repair(sorter, 10)
     hold(30.minutes)
     sorter.outcome(before, strategy, 10).cost
-    // ---- result: JVM 2, 3 and 4 end ----
+    // ---- result: instance 2, 3 and 4 end ----
 }
 
-// ---- JVM 5 starts from the snapshot, and continues here ----
+// ---- instance 5 starts from the snapshot, and continues here ----
 sorter.strategy = results.minBy { it.result }.alternative
 Repair(sorter, 10)
 hold(30.minutes)
 ```
 
-| JVM | Starts from | Simulates | Ends with |
+| Instance | Starts from | Simulates | Ends with |
 | --- | --- | --- | --- |
 | 1 | The start of the program | Minute 0 to 10 | The snapshot |
 | 2, 3, 4 | The snapshot, and "try this strategy" | Minute 10 to 40 | A result |
 | 5 | The same snapshot, and the three results | Minute 10 to the end | The end of the simulation |
 
-The key is what happens inside of `explore()`. JVM 1 calls it, but never returns from it. All other JVMs wake up in the middle of this call, because this is where the snapshot was taken. Then, each of them is told how to go on:
+The key is what happens inside of `explore()`. Instance 1 calls it, but never returns from it. All other instances wake up in the middle of this call, because this is where the snapshot was taken. Then, each of them is told how to go on:
 
-![Three JVMs are started from the same snapshot, and each one is told to try another option](2026-12-31-simulation-snapshots_files/try_option.png){: .center}
-
-<p align="center">
-<i>JVM 2, 3 and 4 start from the same snapshot, but each one is told to try another strategy.</i>
-</p>
-
-* **"Try this strategy."** The JVM enters the block. At its end, it hands over the result, and is gone. It never gets to the code below.
-* **"Here are the results."** The JVM skips the block, and `explore()` returns the results.
-
-![JVM 5 continues with the best option at minute 10, while all other JVMs have ended](2026-12-31-simulation-snapshots_files/continuation.png){: .center}
+![Three model instances are started from the same snapshot, and each one is told to try another option](2026-12-31-simulation-snapshots_files/try_option.png){: .center}
 
 <p align="center">
-<i>JVM 5 continues at minute 10 with the best strategy. All other JVMs are gone, only their results are left.</i>
+<i>Instance 2, 3 and 4 start from the same snapshot, but each one is told to try another strategy.</i>
 </p>
 
-This is why the model can be written as if it were a single program. JVM 5 has no memory of the futures, because it was never part of them. Its clock still shows minute 10, and its parcels are where they were when the exit failed.
+* **"Try this strategy."** The instance enters the block. At its end, it hands over the result, and is gone. It never gets to the code below.
+* **"Here are the results."** The instance skips the block, and `explore()` returns the results.
 
-### Several decisions in independent components
-
-Real models contain more than one decision, and often in different components. Here, `SorterControl` responds to the failed sorter exit at minute 10, and `ShiftLead` calls additional packers at minute 25. Both use `explore()`, and neither knows about the other:
-
-<iframe src="../2026-12-31-simulation-snapshots_files/two_components.html" title="Animation: two independent components call explore()" style="width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: .3rem" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+![Instance 5 continues with the best option at minute 10, while all other instances have ended](2026-12-31-simulation-snapshots_files/continuation.png){: .center}
 
 <p align="center">
-<i>Two decisions, one after the other. <a href="../2026-12-31-simulation-snapshots_files/two_components.html" target="_blank">Open in a new tab</a></i>
+<i>Instance 5 continues at minute 10 with the best strategy. All other instances are gone, only their results are left.</i>
 </p>
 
-A snapshot always contains the entire simulation, and not just the component that calls `explore()`. So the segments form a chain:
+This is why the model can be written as if it were a single program. Instance 5 has no memory of the futures, because it was never part of them. Its clock still shows minute 10, and its parcels are where they were when the exit failed.
 
-| JVM | Starts from | Simulates | Ends with |
+### Independent components that look ahead at the same time
+
+Real models contain more than one decision, and often in different components. Here, `SorterControl` responds to the failed sorter exit at minute 10, and `ShiftLead` calls additional packers at minute 25. Both use `explore()`, and neither knows about the other.
+
+What if one of them has to decide while the other one is still looking ahead? `SorterControl` looks 30 minutes ahead, until minute 40. So `ShiftLead` has to decide *within* its futures:
+
+<iframe src="../2026-12-31-simulation-snapshots_files/two_components.html" title="Animation: one component calls explore() while another one is looking ahead" style="width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: .3rem" allow="fullscreen" allowfullscreen loading="lazy"></iframe>
+
+<p align="center">
+<i>ShiftLead looks ahead within the futures of SorterControl. <a href="../2026-12-31-simulation-snapshots_files/two_components.html" target="_blank">Open in a new tab</a></i>
+</p>
+
+A snapshot always contains the entire simulation, and not just the component that calls `explore()`. So `ShiftLead` is part of each future of the sorter, reaches its own `explore()` there, and creates futures of a future:
+
+| Instance | Starts from | Simulates | Ends with |
 | --- | --- | --- | --- |
 | 1 | The start of the program | Minute 0 to 10 | Snapshot 1, by `SorterControl` |
-| 2, 3 | Snapshot 1, and an option of `SorterControl` | Minute 10 to 20 | A result |
-| 4 | Snapshot 1, and the results | Minute 10 to 25 | Snapshot 2, by `ShiftLead` |
-| 5, 6 | Snapshot 2, and an option of `ShiftLead` | Minute 25 to 35 | A result |
-| 7 | Snapshot 2, and the results | Minute 25 to 40 | The end of the simulation |
+| 2, 3 | Snapshot 1, and a sorter strategy | Minute 10 to 25 | Snapshot 2 and 3, by `ShiftLead` |
+| 4 to 7 | Snapshot 2 or 3, and a number of packers | Minute 25 to 35 | A result for `ShiftLead` |
+| 8, 9 | Snapshot 2 or 3, and the results for `ShiftLead` | Minute 25 to 40 | A result for `SorterControl` |
+| 10 | Snapshot 1, and the results for `SorterControl` | Minute 10 to 25 | Snapshot 4, by `ShiftLead` |
+| 11, 12 | Snapshot 4, and a number of packers | Minute 25 to 35 | A result for `ShiftLead` |
+| 13 | Snapshot 4, and the results for `ShiftLead` | Minute 25 to 40 | The end of the simulation |
 
-JVM 1, 4 and 7 are the actual simulation. All others are futures. Two things are worth noting:
+Instance 1, 10 and 13 are the actual simulation. All others are futures. Two things are worth noting:
 
-* **The other component is in each future, too.** While `SorterControl` tries its options, `ShiftLead` is waiting for minute 25, just as in the actual simulation.
-* **Decisions build on each other.** Snapshot 2 already contains the decision of `SorterControl`. So `ShiftLead` tries its options for the sorter as it is now.
+* **Futures contain good decisions, too.** `SorterControl` compares its strategies under the assumption that `ShiftLead` will respond in the best way.
+* **`ShiftLead` decides again.** What it chose in the futures is gone with them. In the actual simulation, it looks ahead once more, from the actual situation at minute 25.
 
-You don't have to coordinate any of this. The simulation clock determines which component is next.
+You don't have to write any code for this. The simulation clock determines which component is next, and thus whether one look-ahead takes place within another. If `SorterControl` looked only 10 minutes ahead, its futures would end before minute 25. Then, both decisions would simply follow each other, with 7 instances instead of 13.
 
-!!! note "What if a future reaches the next decision?"
+!!! warning "The inner look-ahead has to end first"
 
-    If `SorterControl` looked 20 minutes ahead, its futures would pass minute 25. Then `ShiftLead` would decide there as well, with its own snapshot in each of these futures. The same happens if you call `explore()` within the block of another one, as in the [loop sorter example](../examples/loop_sorter.md). This is often what you want, but the number of JVMs grows quickly. The user guide has the [details](../exploration.md#several-explore-calls-in-different-component-processes).
+    If `SorterControl` looked 20 minutes ahead, its block would end at minute 30, while `ShiftLead` is still looking ahead until minute 35. This is currently not supported, and the run stops with the error "Wrong branch completion". So choose the time spans such that the look-ahead that starts later ends earlier, or that they don't overlap at all. The user guide has more about [several controllers](../exploration.md#several-explore-calls-in-different-component-processes).
 
 ## Results
 
@@ -288,34 +302,13 @@ An ordinary simulation run answers the question: *what happens if everybody foll
 
 Even the futures can look ahead, because `explore()` can be used within `explore()`. So a prediction can take into account that you will be able to react later on.
 
-### Where it helps
-
-| If you simulate ... | ... your model can try |
-| --- | --- |
-| Production | Which job to run next, or how to reschedule after a breakdown |
-| Warehouses and logistics | How to respond to congestion, or when to release orders |
-| Staffing | When to call additional people, and how many |
-| Maintenance | Whether to service a machine now or later |
-| Hospitals and call centers | When to open additional beds, or to redirect calls |
-
-Looking ahead is also useful in other ways. You can plan 2 hours ahead every 30 minutes and commit only to the next step, which is known as rolling-horizon planning. And even if you prefer a simple rule in the end, a look-ahead shows how much better the rule could be.
-
-You don't need it to compare fixed designs, such as three or four machines. Complete runs are the better tool for this. `explore()` is for decisions *during* a run.
-
-### Validity
-
-Looking ahead does not replace validation:
-
-* **A wrong model makes wrong predictions, just more of them.** In the packing station, an error of 10% in the packing time was enough to nearly double the actual wait compared to the prediction. [Compare your model with history](2026-12-20-predict-operational-decisions.md#validate-against-history) first.
-* **Don't peek.** The snapshot also contains the random number generators. Without further steps, each future sees the arrivals and failures that will really happen later in the run. Results will be excellent, and meaningless. So give each future [its own random numbers](../exploration.md#uncertainty-and-nested-evaluations), as the packing station does.
-
 ### Limitations
 
 A snapshot of everything has its price:
 
 * **It needs Linux or WSL2**, and an [Azul JDK with CRaC](https://www.azul.com/downloads/?package=jdk-crac#zulu) and its Warp engine. Replay works everywhere.
 * **Results need to be convertible to JSON.** This is the case for numbers, texts, and simple data classes.
-* **Snapshots are large, and numbers multiply.** Each one contains the entire program. 10 options with 10 scenarios each already require 122 JVMs, one after another or in parallel. For a small model, it can be faster to start each option from the beginning.
+* **Snapshots are large, and numbers multiply.** Each one contains the entire program. 10 options with 10 scenarios each already require 122 model instances, one after another or in parallel. For a small model, it can be faster to start each option from the beginning.
 * **Only the memory is copied.** Files, databases and network calls are not undone.
 * **It tries what you suggest.** Finding good options, and enough scenarios, is still up to you.
 * **It is not connected to the real system.** `explore()` starts from the state of the simulation, and not from live data. This connection is up to you.
@@ -347,8 +340,10 @@ The user guide covers the details:
 
 **Why it is exciting.** Your model can stop at any moment, visit several futures, and come back with the answer. A complete running program is copied for this, with every queue, every half-finished process and every random number generator. In your code, it is one function call.
 
+**Where it helps.** Use it for decisions *during* a run: which job to do next, how to respond to congestion, when to call additional people, or whether to service a machine now or later. To compare fixed designs, such as three or four machines, complete runs are still the better tool.
+
 So the next time you are about to write `if (queue.size > 20)`, let your simulation find out instead.
 
 ---
 
-*This article was written by an AI (Claude), with some help from the maintainer of the `kalasim` repository. The AI also created the animations. Curves, costs and results were computed with the loop sorter example, extended by a small packing station for the second animation. For the animations, each future was computed on a standard JVM by repeating the run up to the decision, instead of restoring a snapshot. The conveyor in the first scene is an illustration.*
+*This article was written by Holger Brandl and Claude (AI). The AI also created the animations. Curves, costs and results were computed with the loop sorter example, extended by a small packing station for the second animation. For the animations, each future was computed on a standard JVM by repeating the run up to the decision, instead of restoring a snapshot. The conveyor in the first scene is an illustration.*

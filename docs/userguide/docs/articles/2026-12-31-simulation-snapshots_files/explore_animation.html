@@ -38,13 +38,13 @@ const SEGMENTS = {
 const SCENES = timeline([
     {duration: 8, title: "A loop sorter is running", text: "After 10 minutes, exit A fails. Its parcels can't leave the conveyor.", focus: [1]},
     {duration: 7, title: "Continue, slow down, or sort by hand?", text: "The repair takes 10 minutes. What is best, given the current situation?", focus: [1]},
-    {duration: 14, title: "explore() writes a snapshot of the entire JVM", text: "Everything the program knows at 10:00 is stored in an image. Then, JVM 1 ends.", focus: [1]},
-    {duration: 11, title: "The same image is started 3 times", text: "Each new JVM wakes up inside of explore(), at 10:00. Nothing is simulated again.", focus: [2]},
-    {duration: 12, title: "Each JVM tries one option", text: "The block runs once per JVM. They run in parallel, and don't affect each other.", focus: [2]},
-    {duration: 9, title: "Only the results survive", text: "At the end of the block, each JVM hands over its result, and ends.", focus: [2]},
+    {duration: 14, title: "explore() writes a snapshot of the entire model", text: "Everything the program knows at 10:00 is stored in an image. Then, instance 1 ends.", focus: [1]},
+    {duration: 11, title: "The same image is started 3 times", text: "Each new model instance wakes up inside of explore(), at 10:00. Nothing is simulated again.", focus: [2]},
+    {duration: 12, title: "Each instance tries one option", text: "The block runs once per instance. They run in parallel, and don't affect each other.", focus: [2]},
+    {duration: 9, title: "Only the results survive", text: "At the end of the block, each instance hands over its result, and ends.", focus: [2]},
     {duration: 9, title: "The image is started once more", text: "This time with the results. Again, it is 10:00, and explore() returns.", focus: [3]},
     {duration: 10, title: "The simulation continues with the best option", text: "For the model, no time has passed. It was just a function call.", focus: [3]},
-    {duration: 13, title: "1 function call, 1 snapshot, 5 JVMs", text: "Each JVM executes one segment of the code, from start to end:", focus: [1, 2, 3]}
+    {duration: 13, title: "1 function call, 1 snapshot, 5 model instances", text: "Each instance executes one segment of the code, from start to end:", focus: [1, 2, 3]}
 ]);
 // ---------------------------------------------------------------- code
 
@@ -75,7 +75,7 @@ function drawCode(focus, boundaries, current, badges) {
     for (const [segment, rows] of Object.entries(blocks)) {
         const {color, jvms} = SEGMENTS[segment], y = CODE_Y + (rows[0] + (segment === "3" ? 2 : 1)) * ROW - 5;
         out += group(badges[segment], jvms.map((jvm, i) => badge(550 - (jvms.length - 1 - i) * 29, y, jvm, color)).join("") +
-            text(550 - jvms.length * 29 + 10, y + 5, "JVM", {size: 14, weight: 600, fill: color, anchor: "end"}));
+            text(550 - jvms.length * 29 + 10, y + 5, "Instance", {size: 14, weight: 600, fill: color, anchor: "end"}));
     }
     // Where a segment ends
     for (const [row, label, amount] of boundaries) {
@@ -125,7 +125,7 @@ function drawJvm(jvm, {started, ended, until, option = "", color, highlighted = 
     const box = rect(600, y, 644, LANE, {stroke: running ? color : LINE, fill: running ? "#1b2c4b" : DARK, r: 8, width: running ? 2.5 : 1.5, dash: started < 0.5 ? "5 5" : ""});
     const status = started < 0.5 ? "not started" : running ? "running" : jvm === 5 ? "completed" : "ended";
     let content = badge(620, y + 20, jvm, started < 0.5 ? LINE : color) +
-        text(639, y + 26, `JVM ${jvm}`, {size: 17, weight: 700, fill: started < 0.5 ? MUTED : WHITE}) +
+        text(639, y + 26, `Instance ${jvm}`, {size: 17, weight: 700, fill: started < 0.5 ? MUTED : WHITE}) +
         text(610, y + (option ? 62 : 50), status, {size: 14, fill: running ? color : MUTED, weight: running ? 700 : 400}) +
         text(610, y + 45, option, {size: 14, weight: 700, fill: AMBER}) +
         path(`M${timeX(from)},${baseline}H${timeX(jvm === 1 ? 10 : 40)}`, {width: 1});
@@ -139,7 +139,7 @@ function drawImage(amount, pulse) {
     return group(amount, path(`M${FORK},${LANES[1] + LANE}V${y}`, {stroke: WHITE}) +
         rect(x - 8, y - 4, 424, 38, {fill: "#24447a", stroke: WHITE, r: 7, width: 1.5 + 2 * pulse}) +
         path(`M${x},${y + 3}h12l6,6v18h-18Zm12,0v6h6`, {stroke: WHITE, width: 1.5}) +
-        text(x + 30, y + 21, "Snapshot image: the entire JVM 1 at 10:00", {size: 17, weight: 700}));
+        text(x + 30, y + 21, "Snapshot image: the entire instance 1 at 10:00", {size: 17, weight: 700}));
 }
 
 /** Starts a JVM from the image. */
@@ -206,7 +206,7 @@ function drawContent(items) {
         ["Event queue", "10:05 new parcels, 10:15 sorting,", "10:25 manual sorting, 10:35 loading"],
         ["Paused processes", "Sorting is waiting in hold(1.minutes),", "its local variable minute is 10"],
         ["Call stack", "Controller is inside of explore(),", "its local variable before is set"],
-        ["The JVM itself", "Loaded classes and compiled code"]
+        ["Java runtime", "Loaded classes and compiled code"]
     ];
     let y = 290, out = rect(600, 246, 644, 438, {fill: DARK, stroke: WHITE, r: 10, width: 2}) +
         path(`M${FORK},${IMAGE_Y + 34}V246`, {stroke: WHITE});
@@ -260,14 +260,14 @@ function currentRow(index, s) {
 }
 
 const EXPLANATIONS = [
-    {title: "The code runs in JVM 1", color: BLUE, lines: ["It is an ordinary kalasim model, and starts", "like any other program."]},
-    {title: "The code runs in JVM 1", color: BLUE, lines: ["The model has to decide now.", "Next, it will call explore()."]},
-    {title: "explore() in JVM 1", color: BLUE, lines: ["1. Write the image.", "2. End this JVM. It is not needed anymore."]},
-    {title: "explore() in JVM 2, 3 and 4", color: GREEN, lines: ["1. Wake up, with everything still in place.", "2. Ask what to do: \u201Ctry this option\u201D", "3. Enter the block with this option."]},
-    {title: "The block in JVM 2, 3 and 4", color: GREEN, lines: ["The same code, but another strategy in", "each JVM. Time passes only in here."]},
-    {title: "The end of the block in JVM 2, 3 and 4", color: GREEN, lines: ["1. Hand over the result.", "2. End this JVM. The code below the block", "    is never executed here."]},
-    {title: "explore() in JVM 5", color: BLUE, lines: ["1. Wake up, with everything still in place.", "2. Ask what to do: \u201Chere are the results\u201D", "3. Skip the block, and return the results."]},
-    {title: "The code after explore() runs in JVM 5", color: BLUE, lines: ["It uses the results, and the simulation", "goes on until the next decision."]},
+    {title: "The code runs in instance 1", color: BLUE, lines: ["It is an ordinary kalasim model, and starts", "like any other program."]},
+    {title: "The code runs in instance 1", color: BLUE, lines: ["The model has to decide now.", "Next, it will call explore()."]},
+    {title: "explore() in instance 1", color: BLUE, lines: ["1. Write the image.", "2. End this instance. It is not needed anymore."]},
+    {title: "explore() in instance 2, 3 and 4", color: GREEN, lines: ["1. Wake up, with everything still in place.", "2. Ask what to do: \u201Ctry this option\u201D", "3. Enter the block with this option."]},
+    {title: "The block in instance 2, 3 and 4", color: GREEN, lines: ["The same code, but another strategy in", "each instance. Time passes only in here."]},
+    {title: "The end of the block in instance 2, 3 and 4", color: GREEN, lines: ["1. Hand over the result.", "2. End this instance. The code below the block", "    is never executed here."]},
+    {title: "explore() in instance 5", color: BLUE, lines: ["1. Wake up, with everything still in place.", "2. Ask what to do: \u201Chere are the results\u201D", "3. Skip the block, and return the results."]},
+    {title: "The code after explore() runs in instance 5", color: BLUE, lines: ["It uses the results, and the simulation", "goes on until the next decision."]},
     {title: "Where does a segment end?", color: WHITE, lines: ["At the call of explore(), at the end of its", "block, or with the simulation."]}
 ];
 
@@ -318,7 +318,7 @@ function render(t) {
             text(1000, LANES[jvm] + 45, `What if we ${["continue", "slow down", "sort by hand"][i]}?`, {size: 22, weight: 600, anchor: "middle"}))).join("");
         if (index === 2) out += group(ease((s - 1.4) / 0.6) * (1 - ease((s - 13.2) / 0.6)), drawContent((s - 2) / 1.15));
 
-        const [clock, label, color] = index < 3 ? [past, "in JVM 1", BLUE] : index < 6 ? [ahead, "in JVM 2, 3 and 4", GREEN] : [rest, "in JVM 5", BLUE];
+        const [clock, label, color] = index < 3 ? [past, "in instance 1", BLUE] : index < 6 ? [ahead, "in instance 2, 3 and 4", GREEN] : [rest, "in instance 5", BLUE];
         const seconds = Math.floor(clock * 60 + 1e-6);
         out += text(1250, 54, `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`,
             {size: 36, weight: 700, anchor: "end", mono: true, fill: color}) + text(1250, 84, label, {size: 17, fill: MUTED, anchor: "end"});
