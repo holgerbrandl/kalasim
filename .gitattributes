@@ -1,2 +1,5 @@
 #https://github.com/github/linguist#overrides
 *.ipynb linguist-language=Kotlin
+
+# expected test output is compared against LF-normalized stdout
+src/test/resources/stdout/** text eol=lf
