@@ -1,8 +1,8 @@
-# Conveyor System
+# Parcel Sorting and Palletizing
 
-Parcels pass 24 conveyors, a turntable, a shuttle, lifts, a sorter and robots before they are loaded on a truck. Each handover is a potential point of congestion. Where do parcels get stuck, and why?
+In a distribution center, parcels are packed, sorted by destination and stacked on pallets. On their way, they pass 24 conveyors, a turntable, a shuttle, lifts, a sorter and robots before they are loaded on a truck. Each handover is a potential point of congestion. Where do parcels get stuck, and why?
 
-![Conveyor system in the browser, during a breakdown of the sorter and a palletizer](conveyor_files/viewer.png){: .center}
+![Parcel sorting and palletizing in the browser, during a breakdown of the sorter and a palletizer](conveyor_files/viewer.png){: .center}
 
 **Summary**
 

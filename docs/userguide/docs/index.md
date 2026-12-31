@@ -11,7 +11,7 @@ providing a statically typed API, dependency injection, enterprise-grade persist
 comprehensive automation capabilities for building digital twins.
 
 [![Two electronics production lines with AGVs in 3D](images/showcase/smt_factory.jpg) **SMT factory** 3D with NVIDIA Omniverse](articles/2026-12-31-omniverse-visualization.md)
-[![Conveyor system with sorter, palletizers and docks](images/showcase/conveyor.jpg) **Conveyor system** In the browser with PixiJS](examples/conveyor.md)
+[![Parcel sorting with conveyors, palletizers and docks](images/showcase/conveyor.jpg) **Parcel sorting and palletizing** In the browser with PixiJS](examples/conveyor.md)
 [![Elevators moving between the floors of an office building](images/showcase/office_tower.jpg) **Office tower** 2D with OPENRNDR](examples/office_tower.md)
 [![Harvesters searching for water deposits around a base](images/showcase/lunar_mining.jpg) **Lunar mining** 2D with OPENRNDR](animation/lunar_mining.md)
 {: .showcase }

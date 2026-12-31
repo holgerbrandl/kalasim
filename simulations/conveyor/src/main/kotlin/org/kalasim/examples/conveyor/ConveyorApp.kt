@@ -13,7 +13,7 @@ import kotlin.time.Duration.Companion.seconds
 import kotlin.time.measureTime
 
 private const val USAGE = """
-Simulates a conveyor system and shows its animation in the browser.
+Simulates parcel sorting and palletizing, and shows its animation in the browser.
 
   --minutes <n>    Simulated time in minutes (default 60)
   --seed <n>       Random seed (default 42)

@@ -114,7 +114,7 @@ nav:
     - Lunar Mining: animation/lunar_mining.md
     - Call Center: examples/callcenter.md
     - SMT Factory: examples/smt_factory.md
-    - Conveyor System: examples/conveyor.md
+    - Parcel Sorting and Palletizing: examples/conveyor.md
     - Adaptive Capacity Planning: examples/adaptive-capacity-planning.md
     - Parcel Hub: examples/parcel_hub.md
 

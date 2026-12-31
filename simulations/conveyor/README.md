@@ -1,6 +1,6 @@
-# Conveyor System
+# Parcel Sorting and Palletizing
 
-A fulfillment center with 24 connected conveyors, simulated with `kalasim` and animated in the browser with [PixiJS](https://pixijs.com/).
+A distribution center with 24 connected conveyors, simulated with `kalasim` and animated in the browser with [PixiJS](https://pixijs.com/).
 
 ![](.README_images/viewer.png)
 
@@ -117,6 +117,24 @@ After that, the browser does all the work. `viewer.js` fetches the full recordin
 The server's thread keeps the JVM alive after `main` returns, which is why `gradlew run` keeps running until you press `Ctrl+C`. Responses are sent with `Cache-Control: no-store`, so reloading the page after a new run always shows the new recording.
 
 For live streaming, you would add another endpoint here (e.g. server-sent events) that sends the events while the simulation runs. The viewer would also need changes, since it currently expects the complete recording up front.
+
+## Record a video
+
+The scripts in `film` turn the default run into a guided tour with captions, a title and an end card. They require Node.js, Google Chrome, Python and [ffmpeg](https://ffmpeg.org).
+
+Start the viewer with `./gradlew run`. Then, in another terminal:
+
+```bash
+cd film
+npm install
+node capture_film.mjs http://localhost:8090/ ../build/film/frames
+
+pip install pillow
+python ../../smt-factory-omniverse/omniverse/compose_film.py ../build/film/frames ../../../docs/userguide/docs/images/logo/kalasim-banner-dark.png ../build/film/parcel_sorting.mp4 "Parcel Sorting and Palletizing" "Simulated with kalasim, animated in the browser with PixiJS"
+```
+
+Rendering the 1,140 frames takes about a minute. Camera, speed and captions are defined by `SCENES` in `capture_film.mjs`. To preview changes, add `60` as last argument to render every 60th frame only.
+
 ## Tests
 
 ```bash

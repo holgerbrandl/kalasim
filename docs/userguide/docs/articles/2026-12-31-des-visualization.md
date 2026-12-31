@@ -6,10 +6,10 @@ A discrete-event simulation is a list of things that happened: a parcel arrived,
 
 There are more answers than ever, from a simple plot to a photorealistic factory. This article gives an overview, and shows four of them with `kalasim`.
 
-![Animated conveyor system in the browser, with parcels queuing up in front of the shuttle](2026-12-31-des-visualization_files/conveyor_congestion.png){: .center}
+![Animated parcel sorting and palletizing process in the browser, with parcels queuing up in front of the shuttle](2026-12-31-des-visualization_files/conveyor_congestion.png){: .center}
 
 <p align="center">
-<i>A simulated <a href="../../examples/conveyor/">conveyor system</a>, replayed in the browser. Can you spot the bottleneck?</i>
+<i><a href="../../examples/conveyor/">Parcel Sorting and Palletizing</a>, simulated with kalasim and replayed in the browser. Can you spot the bottleneck?</i>
 </p>
 
 !!! abstract "In short"
@@ -80,11 +80,11 @@ The key is to record **movements instead of frames**. Between two events, nothin
 {"type":"move","t":7.737,"t1":17.737,"id":"Parcel.2","from":[0,4,0],"to":[10,4,0]}
 ```
 
-This keeps files small, and motion smooth at any speed. One simulated hour of the conveyor system takes up 3 MB. It also allows the viewer to jump to any point in time, which is impossible if it can only follow a running simulation.
+This keeps files small, and motion smooth at any speed. One simulated hour of parcel sorting and palletizing takes up 3 MB. It also allows the viewer to jump to any point in time, which is impossible if it can only follow a running simulation.
 
 Both of our recent examples use this pattern, with different results:
 
-| | [Conveyor system](../examples/conveyor.md) | [SMT factory](../examples/smt_factory.md) |
+| | [Parcel Sorting and Palletizing](../examples/conveyor.md) | [SMT factory](../examples/smt_factory.md) |
 | --- | --- | --- |
 | Viewer | Browser, PixiJS | NVIDIA Omniverse |
 | Trace | JSON lines, one file | CSV, several files |
@@ -121,7 +121,7 @@ There is no trace, and everything is Kotlin. This is convenient for demos, and w
 
 ### 3. Replay in the browser
 
-The [conveyor system](../examples/conveyor.md) at the top of this page is replayed with [PixiJS](https://pixijs.com/), a library for fast 2D graphics. A single command runs the simulation, starts a small web server, and opens the browser.
+The [parcel sorting and palletizing example](../examples/conveyor.md) at the top of this page is replayed with [PixiJS](https://pixijs.com/), a library for fast 2D graphics. A single command runs the simulation, starts a small web server, and opens the browser.
 
 Because the entire run is known, the viewer works like a video player with additional features. It can jump to a breakdown, trace the route of a parcel, or outline everything that has been waiting for a while. This makes it our preferred tool for finding out *why* something happens.
 
@@ -179,9 +179,9 @@ And if you are not sure, record a trace. It costs a few lines in the model, and 
 | --- | --- |
 | Plots and timelines | [Visualization](../visualization.md), [Monitors](../monitors.md) |
 | OPENRNDR | [Animation](../animation.md), [office tower](../examples/office_tower.md), [lunar mining](../animation/lunar_mining.md) |
-| Browser replay with PixiJS | [Conveyor system](../examples/conveyor.md), [source code](https://github.com/holgerbrandl/kalasim/tree/master/simulations/conveyor) |
+| Browser replay with PixiJS | [Parcel Sorting and Palletizing](../examples/conveyor.md), [source code](https://github.com/holgerbrandl/kalasim/tree/master/simulations/conveyor) |
 | 3D with Omniverse | [Article](2026-12-31-omniverse-visualization.md), [SMT factory](../examples/smt_factory.md), [source code](https://github.com/holgerbrandl/kalasim/tree/master/simulations/smt-factory-omniverse) |
 
 ---
 
-*This article was written by an AI (Claude), with some help from the maintainer of the `kalasim` repository. The AI also wrote the conveyor example and its viewer, and ran the experiments behind the reported results.*
+*This article was written by an AI (Claude), with some help from the maintainer of the `kalasim` repository. The AI also wrote the parcel sorting and palletizing example and its viewer, and ran the experiments behind the reported results.*

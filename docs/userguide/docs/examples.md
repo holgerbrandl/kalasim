@@ -28,7 +28,7 @@ Elaborate
 * [Emergency Room](examples/emergency_room.md) - Patients arrive unpredictably, injuries differ in severity, and doctors and operating rooms are limited. Who should be treated first, and which room should be prepared?
 * [Lunar Mining](animation/lunar_mining.md) - A fleet of autonomous robots searches the moon for water deposits, and ships the water to a base with very thirsty astronauts. Includes a process animation.
 * [SMT Factory](examples/smt_factory.md) - Circuit boards pass a line of tightly coupled machines, which are supplied by automated guided vehicles. Demonstrates how blocking, starvation and collision-free traffic emerge from a chain of resources.
-* [Conveyor System](examples/conveyor.md) - Parcels pass 24 conveyors, a turntable, a shuttle, lifts, a sorter and robots on their way to the truck. Demonstrates handovers without deadlocks, and an animation in the browser.
+* [Parcel Sorting and Palletizing](examples/conveyor.md) - Parcels pass 24 conveyors, a turntable, a shuttle, lifts, a sorter and robots on their way to the truck. Demonstrates handovers without deadlocks, and an animation in the browser.
 
 Speculative Exploration
 

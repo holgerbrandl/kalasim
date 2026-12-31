@@ -69,7 +69,7 @@ class Breakdown(
 }
 
 /**
- * A fulfillment center, in which parcels are identified, packed, sorted by destination, palletized and shipped.
+ * A distribution center, in which parcels are identified, packed, sorted by destination, palletized and shipped.
  *
  * All conveyors consist of zones, which are modelled as resources with a capacity of 1. Items claim the next zone (or
  * handling device) before they leave the current one. Accumulation, blocking and starvation are thus not modelled

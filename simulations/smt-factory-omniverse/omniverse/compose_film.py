@@ -1,7 +1,9 @@
 """Adds title and end card to the rendered images, and encodes them as mp4.
 
     pip install pillow   # ffmpeg needs to be installed, too
-    python compose_film.py <directory with images> <kalasim-banner-dark.png> <output.mp4>
+    python compose_film.py <directory with images> <kalasim-banner-dark.png> <output.mp4> [<title> <subtitle>]
+
+Title and subtitle default to the SMT factory. The script is also used for the film of the parcel sorting example.
 """
 
 import subprocess
@@ -68,7 +70,11 @@ def main():
         sys.exit(f"error: there are only {len(images)} images in {sys.argv[1]}")
     banner, output = Path(sys.argv[2]), Path(sys.argv[3])
 
-    title = card(banner, "SMT Factory Simulation", ["Simulated with kalasim, rendered in NVIDIA Omniverse", "www.kalasim.org"])
+    headline, subtitle = "SMT Factory Simulation", "Simulated with kalasim, rendered in NVIDIA Omniverse"
+    if len(sys.argv) == 6:
+        headline, subtitle = sys.argv[4:]
+
+    title = card(banner, headline, [subtitle, "www.kalasim.org"])
     end = card(banner, "Made with kalasim", ["www.kalasim.org"])
 
     encoder = subprocess.Popen(

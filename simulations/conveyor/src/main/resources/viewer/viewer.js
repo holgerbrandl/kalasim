@@ -548,6 +548,10 @@ async function main() {
 
     const scene = new Scene(app, recording);
     const panel = new Panel(recording, seek);
+    const update = () => {
+        scene.render(time);
+        panel.update(time, scene.selected);
+    };
     setPlaying(isPlaying);
 
     app.ticker.add(ticker => {
@@ -556,9 +560,11 @@ async function main() {
             seek(time + Math.min(ticker.elapsedMS, 250) / 1000 * Number($("speed").value));
             if (time >= duration) setPlaying(false);
         }
-        scene.render(time);
-        panel.update(time, scene.selected);
+        update();
     });
+
+    // Allows scripts to control the animation, see film/capture_film.mjs
+    window.viewer = {app, scene, seek, update};
 
     $("play").addEventListener("click", () => setPlaying(!isPlaying));
     $("seek").addEventListener("input", event => seek(Number(event.target.value)));
