@@ -1,3 +1,8 @@
+---
+description: Simulate a factory with kalasim, export what happened, and generate an animated 3D scene for NVIDIA Omniverse from it.
+image: articles/2026-12-31-omniverse-visualization_files/social_preview.jpg
+---
+
 # From Simulation to 3D Factory: Visualize a Model with NVIDIA Omniverse
 
 *Simulate with kalasim, export what happened, and generate the 3D scene from it. December 31, 2026*
@@ -126,7 +131,7 @@ This is where a scene helps most:
 * **It is not evidence.** A scene shows one run, and a convincing picture does not make a model right. To compare options, use many runs and their [metrics](../monitors.md), and [validate the model with historical data](2026-12-20-predict-operational-decisions.md#validate-against-history).
 * **Not everything is simulated.** In the example, the placement head repeats a fixed motion while its machine is working. The simulation knows when a board is processed, but not where each component is placed.
 * **It is not live.** The trace covers a completed run. A live connection would need an extension for Omniverse that receives the same events.
-* **It is not always worth the effort.** To debug a process, a [2D animation](../animation.md) or a [plot](../visualization.md) is often faster.
+* **It is not always worth the effort.** To debug a process, a [2D animation](../animation.md) or a [plot](../visualization.md) is often faster. See the [overview of visualization approaches](2026-12-31-des-visualization.md).
 
 ## Visualize your own process
 

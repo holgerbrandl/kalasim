@@ -11,7 +11,7 @@ A chute fails in a busy parcel sorting hub, and its parcels start to recirculate
 * Diverting parcels has the lowest expected cost, 39% below continuing as usual. For a short outage, continuing is cheapest.
 * The same pattern is found in [many industries](#where-else-this-applies), from baggage handling to semiconductor fabs.
 
-The complete model is available in [`ParcelHub.kt`](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/parcels/ParcelHub.kt). The [case study](../articles/2026-12-29-parcel-hub-case-study.md) extends it to an entire warehouse.
+The complete model is available in [`ParcelHub.kt`](https://github.com/holgerbrandl/kalasim/blob/master/modules/explore/src/test/kotlin/org/kalasim/explore/examples/parcels/ParcelHub.kt). The [case study](../articles/2026-12-20-parcel-hub-case-study.md) extends it to an entire warehouse.
 
 ## Industrial engineering context
 

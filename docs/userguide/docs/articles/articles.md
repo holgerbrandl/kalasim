@@ -17,13 +17,14 @@ News, articles, and tutorials centering simulation best practices, success stori
 
 ## Latest articles
 
+* [Discrete-Event Simulation Visualization in 2026](2026-12-31-des-visualization.md): An overview from plots to browser replays and 3D factories, and how an animation helps to find a bottleneck.
 * [From Simulation to 3D Factory: Visualize a Model with NVIDIA Omniverse](2026-12-31-omniverse-visualization.md): A workflow that turns a simulation run into an animated 3D scene, without building it by hand.
 * [Agentic Simulation Development: From Requirements to Evidence](2026-12-29-agentic-simulation-development.md): A step-by-step guide for people who know their process. Describe it in eight steps, let Claude build the model from a template, and compare your options.
-* [Case Study: From a Parcel Hub to an Entire Warehouse](2026-12-29-parcel-hub-case-study.md): How to respond when a chute breaks down, from a single conveyor to a warehouse with 480,000 parcels per shift.
 
 ## 2026
 
 * [Predict the Impact of Operational Decisions in Hours, Not Months](2026-12-20-predict-operational-decisions.md): What looking ahead is worth, shown in a complete example for a packing station, and how to check a model with your own data.
+* [Case Study: From a Parcel Hub to an Entire Warehouse](2026-12-20-parcel-hub-case-study.md): How to respond when a chute breaks down, from a single conveyor to a warehouse with 480,000 parcels per shift.
 * [What Can You Predict in a Wafer Fab?](2026-10-05-simulation-in-semiconductor-manufacturing.md): Where simulation helps chip makers to decide, where it fails, and what published results from real fabs show.
 
 ## 2024

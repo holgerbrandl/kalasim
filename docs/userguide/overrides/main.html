@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{# Link previews (LinkedIn etc.) for pages with an `image` in their front matter. The path is relative to docs/ #}
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.meta and page.meta.image %}
+    {% set title = page.meta.title or page.title %}
+    {% set description = page.meta.description or config.site_description %}
+    {% set image = config.site_url ~ page.meta.image %}
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="kalasim">
+    <meta property="og:title" content="{{ title | striptags | e }}">
+    <meta property="og:description" content="{{ description | e }}">
+    <meta property="og:url" content="{{ page.canonical_url }}">
+    <meta property="og:image" content="{{ image }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ title | striptags | e }}">
+    <meta name="twitter:description" content="{{ description | e }}">
+    <meta name="twitter:image" content="{{ image }}">
+  {% endif %}
+{% endblock %}

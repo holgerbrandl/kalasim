@@ -101,6 +101,22 @@ Further types are `despawn`, `rotate`, `process` and `kpi`. Times are in seconds
 
 The layout of conveyors and machines is part of the recording, so most changes in `ConveyorPlant.kt` do not require changes of the viewer.
 
+## Application Architecture
+
+`ConveyorApp.kt` uses the small HTTP server built into the JDK (`com.sun.net.httpserver.HttpServer`), so there is no web framework or Node involved.
+
+1. **Simulate first:** `main` runs the whole simulation and writes the result to `build/recordings/conveyor.jsonl`.
+2. **Start the server:** `serveViewer()` listens on `localhost:8090`. If that port is taken, `createServer()` picks any free one. It binds to the loopback address only, so other machines can't reach it.
+3. **Answer requests:** a single handler serves two kinds of content:
+   - `/recording.jsonl` is the recording, read from disk on each request.
+   - Everything else is a static viewer file (`index.html`, `viewer.js`, `style.css`, PixiJS) from `src/main/resources/viewer`, loaded from the classpath. `/` maps to `index.html`, and unknown paths return 404.
+4. **Open the browser:** `openBrowser()` opens the URL using Java's `Desktop` API, or prints it if that fails.
+
+After that, the browser does all the work. `viewer.js` fetches the full recording once, and PixiJS animates it locally. Play, pause, seek and speed never contact the server.
+
+The server's thread keeps the JVM alive after `main` returns, which is why `gradlew run` keeps running until you press `Ctrl+C`. Responses are sent with `Cache-Control: no-store`, so reloading the page after a new run always shows the new recording.
+
+For live streaming, you would add another endpoint here (e.g. server-sent events) that sends the events while the simulation runs. The viewer would also need changes, since it currently expects the complete recording up front.
 ## Tests
 
 ```bash

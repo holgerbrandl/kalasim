@@ -3,7 +3,9 @@
 There are two type of visualizations
 
 * **Statistical plots** to inspect distributions, trends and outliers. That's what described in this chapter
-* **Process rendering** to actually show simulation entities, their state or position changes on a 2D (or even 3D) grid as rendered movie. This may also involve interactive controls to adjust simulation parameters. Such functionality is planned but not yet implemented in `kalasim`
+* **Process rendering** to actually show simulation entities, their state or position changes in 2D or 3D. See [animation](animation.md)
+
+For an overview of all approaches, see the article [Discrete-Event Simulation Visualization in 2026](articles/2026-12-31-des-visualization.md).
 
 Examples
 * [Movie Theater](examples/movie_theater.md)

@@ -7,8 +7,24 @@
     <link href="https://kalasim.org/" rel="self" />
     <link href="https://kalasim.org/" />
     <id>urn:uuid:5c32a224-9258-48d2-90d1-3fef0d8345ab</id>
-    <updated>2026-12-31T12:00:00Z</updated>
+    <updated>2026-12-31T15:00:00Z</updated>
 
+
+    <entry>
+        <title>Discrete-Event Simulation Visualization in 2026</title>
+        <link href="https://kalasim.org/articles/2026-12-31-des-visualization/"/>
+        <id>urn:uuid:8d0f6c1e-5b57-4a53-9b0e-6f1c2f7a93d4</id>
+        <updated>2026-12-31T15:00:00Z</updated>
+        <summary>From plots to browser replays and 3D factories</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Which approaches exist, what each is good for, and how to use them with kalasim.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
 
     <entry>
         <title>From Simulation to 3D Factory: Visualize a Model with NVIDIA Omniverse</title>
@@ -59,22 +75,6 @@
     </entry>
 
     <entry>
-        <title>Case Study: From a Parcel Hub to an Entire Warehouse</title>
-        <link href="https://kalasim.org/articles/2026-12-29-parcel-hub-case-study/"/>
-        <id>urn:uuid:ddc67ac1-0e48-46dd-8627-ea9c9abeffeb</id>
-        <updated>2026-12-29T09:00:00Z</updated>
-        <summary>Eight questions, two models, and what happens when a chute breaks down</summary>
-        <content type="xhtml">
-            <div xmlns="http://www.w3.org/1999/xhtml">
-                <p>How to respond when a chute breaks down, from a single conveyor to a warehouse with 480,000 parcels per shift.</p>
-            </div>
-        </content>
-        <author>
-            <name>Claude (AI), with Holger Brandl</name>
-        </author>
-    </entry>
-
-    <entry>
         <title>Predict the Impact of Operational Decisions in Hours, Not Months</title>
         <link href="https://kalasim.org/articles/2026-12-20-predict-operational-decisions/"/>
         <id>urn:uuid:c5b09cd4-92cc-4a9e-a18f-9c959ad875fa</id>
@@ -83,6 +83,22 @@
         <content type="xhtml">
             <div xmlns="http://www.w3.org/1999/xhtml">
                 <p>For operations managers, planners and simulation professionals: what looking ahead is worth, and how to check a model with your own data.</p>
+            </div>
+        </content>
+        <author>
+            <name>Claude (AI), with Holger Brandl</name>
+        </author>
+    </entry>
+
+    <entry>
+        <title>Case Study: From a Parcel Hub to an Entire Warehouse</title>
+        <link href="https://kalasim.org/articles/2026-12-20-parcel-hub-case-study/"/>
+        <id>urn:uuid:ddc67ac1-0e48-46dd-8627-ea9c9abeffeb</id>
+        <updated>2026-12-20T08:00:00Z</updated>
+        <summary>Eight questions, two models, and what happens when a chute breaks down</summary>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>How to respond when a chute breaks down, from a single conveyor to a warehouse with 480,000 parcels per shift.</p>
             </div>
         </content>
         <author>

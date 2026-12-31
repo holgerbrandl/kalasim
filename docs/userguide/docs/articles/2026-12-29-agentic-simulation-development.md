@@ -133,7 +133,7 @@ It pays off right away. In the text, a bike goes "back to step 3" after a failed
 
 On this level, the process contains decisions, and you want to improve the *rule*, and not only the number of mechanics. Describe each decision with four things: **when** it is made, **what is known** at that time, **which options** there are, and **what a wrong decision costs**. What is known matters most. A model that uses the number of customers who will come later finds a brilliant rule that nobody can follow.
 
-The [packing station](2026-12-20-predict-operational-decisions.md) and the [parcel hub](2026-12-29-parcel-hub-case-study.md) are examples of this level.
+The [packing station](2026-12-20-predict-operational-decisions.md) and the [parcel hub](2026-12-20-parcel-hub-case-study.md) are examples of this level.
 
 #### Which level do you need?
 
@@ -380,7 +380,7 @@ If the model does not match, a requirement is missing or wrong. Correct it, and 
 
 ## Two larger examples
 
-* **[A parcel hub](2026-12-29-parcel-hub-case-study.md)** follows the same eight steps, for a sorting conveyor that breaks down. It grows from a single conveyor to an entire warehouse with 480,000 parcels per shift.
+* **[A parcel hub](2026-12-20-parcel-hub-case-study.md)** follows the same eight steps, for a sorting conveyor that breaks down. It grows from a single conveyor to an entire warehouse with 480,000 parcels per shift.
 * **[A packing station](2026-12-20-predict-operational-decisions.md)** decides every 30 minutes how many people to call, and looks into possible futures before it does.
 
 The rest of this article is about what happens behind the scenes.

@@ -1,6 +1,6 @@
 # Case Study: From a Parcel Hub to an Entire Warehouse
 
-*Eight questions, two models, and what happens when a chute breaks down. December 29, 2026*
+*Eight questions, two models, and what happens when a chute breaks down. December 20, 2026*
 
 A chute fails in a busy sorting hub. Its parcels cannot leave the conveyor, so they keep circling. Should the hub continue as usual, slow down, or sort the affected parcels by hand?
 
@@ -101,13 +101,13 @@ Sorting 3% of the parcels by hand almost eliminates the missed ones. Throttling 
 
 The averages hide the most important finding, though:
 
-![Missed parcels per shift for the three strategies, for 20 simulated shifts](2026-12-29-parcel-hub-case-study_files/warehouse_missed.png)
+![Missed parcels per shift for the three strategies, for 20 simulated shifts](2026-12-20-parcel-hub-case-study_files/warehouse_missed.png)
 
 In most shifts, all parcels leave in time if the hub just continues. In the worst one, more than 11,000 are left behind. A manager who has not seen such a shift yet may conclude that nothing has to be done.
 
 This is what happens on that day:
 
-![Failed chutes, parcels on the conveyor and staged parcels during the worst shift](2026-12-29-parcel-hub-case-study_files/warehouse_shift.png)
+![Failed chutes, parcels on the conveyor and staged parcels during the worst shift](2026-12-20-parcel-hub-case-study_files/warehouse_shift.png)
 
 Several chutes are down at the same time, because there is only one technician. With `CONTINUE`, their parcels fill all 200 slots, and nothing else gets in. With `DIVERT`, the same failures are hardly visible on the conveyor.
 
