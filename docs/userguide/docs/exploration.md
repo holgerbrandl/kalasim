@@ -8,6 +8,9 @@ The primary motivation is adaptive planning and control in systems where future 
 
 > **Experimental feature:** Exploration is an optional module. The execution backend uses Azul CRaC with Warp on Linux/WSL. Recorded execution segments can be debugged through deterministic replay on a standard JVM. The API is experimental; replay is not yet a second full exploration engine.
 
+!!! tip "New to `explore()`?"
+    The article [Let Your Simulation Try Every Option Before It Decides](articles/2026-12-31-simulation-snapshots.md) explains the benefits and the main idea with an animation.
+
 ## Document Outline
 
 We follow a progression from industrial engineering concepts to implementation:

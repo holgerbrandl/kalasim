@@ -1,0 +1,12 @@
+html, body { margin: 0; height: 100%; background: #101a2e; color: #f4f5f8; font-family: "Segoe UI", system-ui, sans-serif; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+#stage { flex: 1; min-height: 0; width: 100%; cursor: pointer; }
+text { white-space: pre; }
+.mono { font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace; }
+footer { display: flex; align-items: center; gap: 12px; padding: 6px 12px; background: #0b1322; font-size: 13px; }
+button { min-width: 34px; height: 30px; border: 0; border-radius: 6px; background: #24447a; color: #fff; font-size: 14px; cursor: pointer; }
+button:hover { background: #2073c4; }
+button:focus-visible, input:focus-visible { outline: 2px solid #ffc02e; outline-offset: 2px; }
+#seek { flex: 1; min-width: 60px; accent-color: #5fb4f0; }
+#time { font-variant-numeric: tabular-nums; color: #a9b8d3; }
+.film footer { display: none; }

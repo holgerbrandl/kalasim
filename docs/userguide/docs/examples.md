@@ -32,7 +32,7 @@ Elaborate
 
 Speculative Exploration
 
-These examples use the experimental [exploration](exploration.md) module to evaluate alternative futures from within a running simulation.
+These examples use the experimental [exploration](exploration.md) module to evaluate alternative futures from within a running simulation. An [animated article](articles/2026-12-31-simulation-snapshots.md) explains how it works.
 
 * [Loop Sorter](examples/loop_sorter.md) - A chute of a loop sorter fails, so its parcels keep circulating and take up the space of all others. What would happen if we made a different decision right now?
 * [Adaptive Capacity Planning](examples/adaptive-capacity-planning.md) - A controller periodically adjusts processing capacity under stochastic demand. Nested exploration allows it to anticipate its own next decision.

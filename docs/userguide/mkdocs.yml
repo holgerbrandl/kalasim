@@ -69,6 +69,7 @@ nav:
   - Articles:
       - Overview: articles/articles.md
       - 2026:
+          - Let Your Simulation Try Every Option Before It Decides: articles/2026-12-31-simulation-snapshots.md
           - Discrete-Event Simulation Visualization in 2026: articles/2026-12-31-des-visualization.md
           - "From Simulation to 3D Factory: Visualize a Model with NVIDIA Omniverse": articles/2026-12-31-omniverse-visualization.md
           - Kalasim v1.4: articles/2026-12-29-kalasim-v14.md
